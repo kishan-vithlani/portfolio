@@ -218,6 +218,15 @@
         if(i===0){ d.addEventListener('click',function(e){ var bb=e.target.closest&&e.target.closest('button'); if(bb&&/pencil|skip|stift|berspringen/i.test((bb.getAttribute('aria-label')||'')+bb.textContent)&&!window.__penFrom) window.__penFrom=heroPencilRect()||{cx:frames[0].getBoundingClientRect().left+715*(frames[0].getBoundingClientRect().width/1440),cy:frames[0].getBoundingClientRect().top+376*(frames[0].getBoundingClientRect().width/1440),k:frames[0].getBoundingClientRect().width/1440}; },true);
         d.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(!b) return; if(/pencil|skip|stift|berspringen/i.test((b.getAttribute('aria-label')||'')+b.textContent)&&window.__startDrop) window.__startDrop();
             var tx=(b.getAttribute('aria-label')||'')+b.textContent; if(/scroll down to the doors|zu den T\u00fcren/i.test(tx)||/View Selected Work|Ausgew\u00e4hlte Projekte/i.test(tx)) goTo(1); }); }
+        if(i===0){ /* kvHeroLinks: hero menu + buttons are plain links inside the hero frame, so the page handles them */
+          d.addEventListener('click',function(e){
+            var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+            var h=a.getAttribute('href'), map={'#work':1,'#journey':2,'#contact':4};
+            if(h==='#cv'){ e.preventDefault(); e.stopPropagation();
+              var p=window.KV_LANG==='en'?'assets/cv/Kishan_Vithlani_Product_Designer_CV_EN.pdf':'assets/cv/Kishan_Vithlani_Product_Designer_Lebenslauf_DE.pdf';
+              var x=document.createElement('a'); x.href=p; x.download=p.split('/').pop(); x.target='_blank'; x.rel='noopener'; document.body.appendChild(x); x.click(); x.remove(); }
+            else if(map[h]!==undefined){ e.preventDefault(); e.stopPropagation(); goTo(map[h]); }
+          },true); }
         if(i===4){ d.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#top"]'); if(a){e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'});} },true); }
       }catch(err){}
     });
