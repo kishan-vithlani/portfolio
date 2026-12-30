@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Door (in progress)</title>
+<link href="fonts/local.css" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:#E9E3D6;color:#17191F;font-family:'Space Grotesk',system-ui,sans-serif;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;height:84px;padding:0 72px}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:22px;background:#1E2A44;color:#F4F1EC;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 10px 18px -10px rgba(14,21,48,.7)}
+.back:focus-visible{outline:3px solid #B8893E;outline-offset:3px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 72px 120px;max-width:900px}
+.k{font:500 13px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.18em;color:#5A564E}
+h1{margin:16px 0 0;font-size:72px;line-height:1.04;font-weight:600;letter-spacing:-.035em}
+p{margin:22px 0 0;font-size:20px;line-height:1.5;color:#33342F;max-width:620px}
+.bar{margin-top:34px;width:72px;height:6px;border-radius:3px;background:var(--a)}
+</style></head><body>
+<div class="top"><a class="back" href="#" id="b">&larr; <span id="bt">Back to the doors</span></a></div>
+<main><div class="k" id="k"></div><h1 id="h"></h1><div class="bar"></div><p id="p"></p></main>
+<script>
+var D=[{},
+{t:'Growth & Data',k:'DOOR 02 · GROWTH & DATA',a:'#5E7058',p:'Tracking, analytics and tests, from the website relaunch to the cookie banner experiment. This door is still being built.'},
+{t:'Graphic & Print',k:'DOOR 03 · GRAPHIC & PRINT',a:'#8E452A',p:'Flyers, brochures, magazine covers and trade-fair stands. This door is still being built.'},
+{t:'Research',k:'DOOR 04 · RESEARCH',a:'#43303A',p:'Surveys, user studies and the thesis work behind the apps. This door is still being built.'}];
+var i=+(location.search.match(/d=(\d)/)||[0,1])[1], d=D[i]||D[1];
+document.getElementById('k').textContent=d.k; document.getElementById('h').textContent=d.t; document.getElementById('p').textContent=d.p;
+document.documentElement.style.setProperty('--a',d.a);
+document.getElementById('b').addEventListener('click',function(e){e.preventDefault();try{parent.KV_closeDoor()}catch(x){}});
+</script></body></html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graphic &amp; Print door: designs hanging on a string</title>
+<link rel="stylesheet" href="./door-mobile.css">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+.card{transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.sp{position:absolute;inset:0;display:block;background-size:1500px 1875px;background-position:0 0;background-repeat:no-repeat;opacity:0}
+.card:hover .sp{opacity:1;animation:spx .5s steps(6) infinite,spy 3s steps(6) infinite}
+@keyframes spx{from{background-position-x:0}to{background-position-x:-1500px}}
+@keyframes spy{from{background-position-y:0}to{background-position-y:-1875px}}
+.card:hover{box-shadow:0 26px 34px -14px rgba(0,0,0,.55) !important}
+.card:focus-visible{outline:3px solid #D2AB57;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.card{transition:none !important}.card:hover .sp{animation:none}}
+.sp2{position:absolute;inset:0;display:block;background-size:2880px 3600px;background-position:0 0;background-repeat:no-repeat;opacity:0;transition:opacity .15s}
+.imgbox:hover .sp2{opacity:1;animation:spx2 .5s steps(6) infinite,spy2 3s steps(6) infinite}
+@keyframes spx2{from{background-position-x:0}to{background-position-x:-2880px}}
+@keyframes spy2{from{background-position-y:0}to{background-position-y:-3600px}}
+.lbx:focus-visible,.cta:focus-visible,.imgbox:focus-visible,.vbtn:focus-visible,.back:focus-visible{outline:3px solid #D2AB57;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.imgbox:hover .sp2{animation:none;opacity:0}}
+
+.hv{position:relative;height:570px}
+.hc{position:absolute;display:flex;flex-direction:column;width:252px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 40px -20px rgba(23,25,31,.55),0 3px 6px rgba(23,25,31,.15);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer;outline-offset:4px}
+.hc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hc .hl{order:-1;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#FBF9F4;font-size:14px;font-weight:600;color:#17191F}
+.hc .hl b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#8E452A}
+.hc .hl i{margin-left:auto;font-style:normal;transition:transform .3s}
+.hc1{left:0;top:0;transform:rotate(-4deg);z-index:1;animation:hf 7s ease-in-out infinite}
+.hc2{left:288px;top:46px;transform:rotate(2.5deg);z-index:2;animation:hf 8s ease-in-out -2s infinite}
+.hc3{left:132px;top:206px;transform:rotate(-1.5deg);z-index:3;animation:hf 9s ease-in-out -4s infinite}
+@keyframes hf{50%{translate:0 -9px}}
+.hc:hover,.hc:focus-visible{transform:rotate(0) scale(1.05);z-index:5;box-shadow:0 40px 50px -22px rgba(23,25,31,.65),0 3px 6px rgba(23,25,31,.2)}
+.hc:hover .hl i,.hc:focus-visible .hl i{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.hc{animation:none!important}}
+</style>
+</helmet>
+<div class="scroller" style="position:relative;width:100%;max-width:none;margin:0 auto;background:#ECE6DA;font-family:'Space Grotesk',sans-serif;color:#17191F;overflow:visible">
+
+  <header style="position:relative;display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 72px">
+    <a class="back" href="#" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 14px;border-radius:22px;background:#17191F;color:#F4F1EC;font-size:15px;font-weight:600">
+      <svg width="18" height="22" viewBox="0 0 22 28" aria-hidden="true"><path d="M2 27V12a9 9 0 0 1 18 0v15z" fill="none" stroke="#D2AB57" stroke-width="2"/><circle cx="15" cy="18" r="1.8" fill="#D2AB57"/></svg>
+      <span>{{t.back}}</span>
+    </a>
+    <nav aria-label="Doors" style="display:flex;gap:6px;align-items:center;font-size:15px">
+      <sc-for list="{{doorNav}}" as="n" hint-placeholder-count="4">
+        <span style="padding:10px 16px;border-radius:20px;color:{{n.col}};background:{{n.bg}};font-weight:{{n.fw}}">{{n.label}}</span>
+      </sc-for>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 540px;column-gap:48px;align-items:center;padding:26px 72px 64px">
+    <div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#5A564E">{{t.eyebrow}}</div>
+    <h1 style="margin:14px 0 0;font-size:64px;line-height:1.02;font-weight:600;letter-spacing:-0.04em;max-width:760px">{{t.h1}}</h1>
+    <p style="margin:22px 0 0;max-width:720px;font-size:20px;line-height:1.5;color:#33342F">{{t.lead}}</p>
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+        <span style="padding:7px 13px;border-radius:999px;background:rgba(23,25,31,0.07);font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em">{{f.text}}</span>
+      </sc-for>
+      <span style="margin-left:10px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.1em;color:#8E452A">{{t.toolsPh}}</span>
+    </div>
+    <div style="margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#5A564E">{{t.hint}}</div>
+  </div>
+    <div class="hv" role="group" aria-label="Three design categories. Click one to jump to it">
+      <a class="hc hc1" href="#s-0" data-t="0" aria-label="Go to 01, product design"><img src="../assets/door-graphic/tin_poster.jpg" alt="Energy drink can mockup" width="640" height="800"><span class="hl"><b>01</b> Product design <i>&#8594;</i></span></a>
+      <a class="hc hc2" href="#s-1" data-t="1" aria-label="Go to 02, print media"><img src="../assets/door-graphic/posters_poster.jpg" alt="Two posters in a frame, mockup" width="640" height="800"><span class="hl"><b>02</b> Print media <i>&#8594;</i></span></a>
+      <a class="hc hc3" href="#s-2" data-t="2" aria-label="Go to 03, infographics"><img src="../assets/door-graphic/a4_poster.jpg" alt="Infographic A4 sheets, mockup" width="640" height="800"><span class="hl"><b>03</b> Infographics <i>&#8594;</i></span></a>
+    </div>
+  </section>
+
+  <!-- THREE ROUNDED FRAMES: each frame holds one string; frames slide over each other -->
+  <div style="position:relative;padding:0 24px">
+  <sc-for list="{{sections}}" as="s" hint-placeholder-count="3">
+    <span class="anc" style="display:block;height:0"></span>
+    <div class="stage" style="position:sticky;top:16px;z-index:{{s.z}};height:868px;overflow:hidden;border-radius:30px;background:{{s.bg}};color:{{s.ink}};transform-origin:50% 0;transform:scale(var(--sc,1));box-shadow:inset 0 0 0 1px rgba(23,25,31,0.10),0 28px 44px -26px rgba(23,25,31,0.55)">
+      <div aria-hidden="true" style="position:absolute;inset:0;border-radius:30px;background:#17191F;opacity:var(--dk,0);pointer-events:none;z-index:6"></div>
+      <div style="position:absolute;left:48px;right:48px;top:34px;display:grid;grid-template-columns:minmax(0,1fr) 520px;column-gap:48px;align-items:start;z-index:3">
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.18em;opacity:.75">{{s.label}}</div>
+          <h2 style="margin:8px 0 0;font-size:56px;line-height:1.04;font-weight:600;letter-spacing:-0.035em">{{s.title}}</h2>
+        </div>
+        <div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.5;opacity:.92">{{s.text}} <span style="color:{{s.phCol}};font-style:italic">{{s.ph}}</span></p>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:7px">
+            <sc-for list="{{s.chips}}" as="c" hint-placeholder-count="3">
+              <span style="padding:5px 11px;border-radius:999px;border:1.5px solid {{s.chipBd}};font-size:12.5px;font-weight:500">{{c.t}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div class="track" style="position:absolute;left:0;top:170px;width:{{s.trackW}}px;height:640px;will-change:transform">
+        <svg width="{{s.trackW}}" height="60" viewBox="0 0 {{s.trackW}} 60" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible">
+          <path d="{{s.stringD}}" fill="none" stroke="{{s.string}}" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <sc-for list="{{s.cards}}" as="c" hint-placeholder-count="6">
+          <button class="card" aria-label="{{c.alt}}" onClick="{{c.open}}" style="position:absolute;left:{{c.x}}px;top:{{c.y}}px;width:{{c.w}}px;height:{{c.h}}px;padding:0;border:0;background:transparent;--rot:{{c.rot}}deg;transform:rotate(calc(var(--rot) + var(--sw,0deg) * {{c.k}}));filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))">
+            <span style="position:absolute;left:50%;top:-18px;width:15px;height:38px;margin-left:-7px;border-radius:3px;background:linear-gradient(90deg,#B98A55,#E2BE8A 45%,#A87942);box-shadow:0 2px 3px rgba(0,0,0,.4);z-index:2"></span>
+            <span style="position:absolute;inset:0;border-radius:3px;background:{{c.bg}};overflow:hidden;display:block;text-align:left">
+              <img src="{{c.poster}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+              <span class="sp" style="background-image:url({{c.sprite}})"></span>
+              <span style="position:absolute;right:10px;top:10px;padding:3px 8px;border-radius:999px;background:rgba(10,14,30,.62);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em">HOVER ▶</span>
+              <span style="position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;background:linear-gradient(rgba(8,12,30,0),rgba(8,12,30,.7));color:#fff;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:-.01em">{{c.name}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="position:absolute;left:48px;right:48px;bottom:28px;display:flex;align-items:center;gap:18px;z-index:3">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;opacity:.8">{{s.n}} / 03</span>
+        <div style="flex:1;height:3px;border-radius:2px;background:{{s.chipBd}};opacity:.9;position:relative;overflow:hidden"><div class="bar" style="position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(0);background:{{s.ink}}"></div></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;opacity:.8">{{s.endHint}}</span>
+      </div>
+    </div>
+    <div class="spc" style="height:{{s.travel}}px"></div>
+  </sc-for>
+  </div>
+
+  <!-- CTA -->
+  <section style="position:relative;margin:84px 72px 0;padding:54px 56px;border-radius:18px;background:#17191F;color:#F4F1EC;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center">
+    <div>
+      <h2 style="margin:0;font-size:42px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">{{t.ctaH}}</h2>
+      <p style="margin:14px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:#D5DBE8">{{t.ctaP}}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:280px">
+      <a class="cta" href="mailto:Kishan.vithlani1102@gmail.com" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;background:#D2AB57;color:#17191F;font-size:16px;font-weight:600">{{t.ctaMail}}</a>
+      <a class="cta" href="https://www.linkedin.com/in/kishan-vithlani-1102/" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;border:2px solid #F4F1EC;color:#F4F1EC;font-size:16px;font-weight:600">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 72px 60px;font-size:15px">
+    <a class="back" href="#" style="color:#17191F;font-weight:600;min-height:44px;display:flex;align-items:center">← {{t.back}}</a>
+    <span class="nxw" style="display:flex;align-items:center;gap:12px"><a class="nxt" href="#" data-next="3" style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22">{{t.next}}</a></span>
+  </footer>
+
+  <!-- lightbox -->
+  <sc-if value="{{lb.on}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="{{lb.title}}" style="position:fixed;inset:0;z-index:50;background:rgba(14,15,18,.94);display:flex;align-items:center;justify-content:center">
+      <div style="position:absolute;left:28px;top:22px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;color:#D5DBE8">{{lb.title}} · {{lb.count}}</div>
+      <button class="lbx" onClick="{{lb.close}}" aria-label="Close" style="position:absolute;right:26px;top:18px;width:46px;height:46px;border-radius:50%;border:1.5px solid #D5DBE8;background:transparent;color:#F4F1EC;font-size:22px">✕</button>
+      <button class="lbx" onClick="{{lb.prev}}" aria-label="Previous" style="position:absolute;left:28px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1.5px solid #D5DBE8;background:transparent;color:#F4F1EC;font-size:20px">‹</button>
+      <button class="lbx" onClick="{{lb.next}}" aria-label="Next" style="position:absolute;right:28px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1.5px solid #D5DBE8;background:transparent;color:#F4F1EC;font-size:20px">›</button>
+      <div style="width:{{lb.w}}px;height:{{lb.h}}px;background:{{lb.bg}};border-radius:3px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.6);overflow:hidden">
+        <sc-if value="{{lb.real}}" hint-placeholder-val="{{ false }}">
+          <img src="{{lb.poster}}" alt="{{lb.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+          <span style="position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;background:linear-gradient(rgba(8,12,30,0),rgba(8,12,30,.72));color:#fff;font-size:20px;font-weight:600">{{lb.name}}<span style="display:block;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;font-weight:400;opacity:.85">{{lb.fmt}}</span></span>
+        </sc-if>
+        <sc-if value="{{lb.ph}}" hint-placeholder-val="{{ true }}">
+          <span style="position:absolute;inset:18px;border:1.5px dashed {{lb.fg}};opacity:.45"></span>
+          <span style="position:absolute;left:34px;top:38px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;color:{{lb.fg}}">{{lb.tag}}</span>
+          <span style="position:absolute;left:34px;right:34px;bottom:84px;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:{{lb.fg}}">{{lb.name}}</span>
+          <span style="position:absolute;left:34px;right:34px;bottom:34px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:{{lb.fg}};opacity:.85">{{lb.fmt}}</span>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+const COPY = {
+  back: "Back to the doors",
+  eyebrow: "DOOR 03 · GRAPHIC & PRINT",
+  h1: "Where layout meets the message.",
+  lead: "I have been designing since 2017, starting with a diploma in graphic and semantic web design in Pune. Next to product work I design things you can hold, print media and brand pieces, and I treat them like interfaces: one clear idea, a calm grid, and a message you get in a second. Each string below is one kind of work. Hover a card and the mockup moves; scroll and the string slides by.",
+  toolsPh: "[add your design tools]",
+  hint: "SCROLL TO PULL THE STRING ↓",
+  ctaH: "Need design that looks as good as it works?",
+  ctaP: "I design the screen and the poster. Write to me and we can talk about your brand.",
+  ctaMail: "Kishan.vithlani1102@gmail.com",
+  next: "Next door: Research →"
+};
+const FACTS = ["Designing since 2017", "Flyers · Brochures · Covers", "Trade-fair stands · Social posts", "Brand and card designs"];
+const PH = "#8E452A";
+const FM = { P: [250, 312.5, "PORTRAIT"], S: [250, 312.5, "PORTRAIT"], L: [250, 312.5, "PORTRAIT"] };
+const A = (n) => '../assets/door-graphic/' + n;
+const REAL = [
+  { name: "Energy-Drink-Dose", fmt: "VERPACKUNG · PFAND-DOSE, CODE VERFREMDET", poster: A('tin_poster.jpg'), sprite: A('tin_sprite.jpg'), bg: '#7C8BDC' },
+  { name: "Feuerzeuge für Fahrzeugauktion und Autoankauf", fmt: "WERBEARTIKEL · AUKTIONSPLATTFORM UND AUTOANKAUF", poster: A('lighters_poster.jpg'), sprite: A('lighters_sprite.jpg'), bg: '#F1F2F4' },
+  { name: "Tipp-Kick Spielbox", fmt: "VERPACKUNG MIT SPIELFELD UND TOR", poster: A('tippkick_poster.jpg'), sprite: A('tippkick_sprite.jpg'), bg: '#B9C0D6' },
+  { name: "Messestand", fmt: "3D-ANSICHT", poster: A('messe_poster.jpg'), sprite: A('messe_sprite.jpg'), bg: '#8d8d89' },
+  { name: "Onboarding-Mappe für HR", fmt: "MAPPE MIT EINER TASCHE", poster: A('mappe_poster.jpg'), sprite: A('mappe_sprite.jpg'), bg: '#F1F2F4' },
+  { name: "Schoko-Adventskalender", fmt: "SCHACHTEL · VORDER- UND RÜCKSEITE", poster: A('advent_poster.jpg'), sprite: A('advent_sprite.jpg'), bg: '#9FD9E6' },
+  { name: "Weihnachtskarte", fmt: "KARTE · AUSSEN UND INNEN", poster: A('card_poster.jpg'), sprite: A('card_sprite.jpg'), bg: '#DDD7CB' },
+  { name: "Poloshirt zum 10-jährigen Firmenjubiläum", fmt: "TEXTIL · VORDERSEITE", poster: A('polo_poster.jpg'), sprite: A('polo_sprite.jpg'), bg: '#E6E6E6' }
+];
+const REAL2 = [
+  { name: "Plakate", fmt: "POSTER · ZWEI MOTIVE IM RAHMEN", poster: A('posters_poster.jpg'), sprite: A('posters_sprite.jpg'), bg: '#E4DFD5' },
+  { name: "Autohaus-Magazine", fmt: "MAGAZIN-TITEL · ZWEI AUSGABEN", poster: A('mags_poster.jpg'), sprite: A('mags_sprite.jpg'), bg: '#C9D2E6' },
+  { name: "Roll-ups BBM Lokal", fmt: "ROLL-UP · DREI MOTIVE, CODES VERFREMDET", poster: A('rollups_poster.jpg'), sprite: A('rollups_sprite.jpg'), bg: '#E6E7E8' },
+  { name: "Dreiseitige Broschüre (Wickelfalz)", fmt: "BROSCHÜRE · TITEL, INNEN, RÜCKSEITE", poster: A('bro_poster.jpg'), sprite: A('bro_sprite.jpg'), bg: '#DDD3C4' },
+  { name: "Anzeige Full Service Remarketing", fmt: "MAGAZINANZEIGE · CODE VERFREMDET", poster: A('spread_a_poster.jpg'), sprite: A('spread_a_sprite.jpg'), bg: '#CDD6E8' },
+  { name: "Anzeige Flotten-Remarketing", fmt: "MAGAZINANZEIGE · CODE VERFREMDET", poster: A('spread_b_poster.jpg'), sprite: A('spread_b_sprite.jpg'), bg: '#CDD6E8' },
+  { name: "Empfehlungs-Flyer Aachen", fmt: "FLYER · CODE UND KONTAKT VERFREMDET", poster: A('empf_poster.jpg'), sprite: A('empf_sprite.jpg'), bg: '#E2DCCC' },
+  { name: "Anzeige Autoankauf 2026", fmt: "MAGAZINANZEIGE · CODE UND KONTAKT VERFREMDET", poster: A('spread_c_poster.jpg'), sprite: A('spread_c_sprite.jpg'), bg: '#CFE5D1' },
+  { name: "Flyer Autoankauf und Händlerservice", fmt: "FLYER · VORDER- UND RÜCKSEITE", poster: A('flyers_poster.jpg'), sprite: A('flyers_sprite.jpg'), bg: '#D9DDE5' },
+];
+const REAL3 = [
+  { name: "Messewand-Banner Kreislaufwirtschaft", fmt: "GROSSFLÄCHEN-BANNER · MESSESTAND", poster: A('wall_poster.jpg'), sprite: A('wall_sprite.jpg'), bg: '#DCDFE8' },
+  { name: "LinkedIn-Post Body-Cam", fmt: "SOCIAL MEDIA · BEITRAG IM SMARTPHONE", poster: A('li_poster.jpg'), sprite: A('li_sprite.jpg'), bg: '#CFDFF0' },
+  { name: "Bauzaunbanner Baustellenkameras", fmt: "AUSSENWERBUNG · BANNER AM BAUZAUN", poster: A('fence_poster.jpg'), sprite: A('fence_sprite.jpg'), bg: '#C9DAE9' },
+  { name: "Infografik Kalkpellets", fmt: "INFOGRAFIK · DIN A4", poster: A('a4_poster.jpg'), sprite: A('a4_sprite.jpg'), bg: '#DDD5C6' },
+];
+const SECTIONS = [
+  { id: "phys", n: "01", label: "01 · PRODUCT DESIGN", title: "Product design you can hold",
+    text: "Packaging, promotional items, textiles and a trade-fair stand, shown as mockups.", ph: "[Placeholder: say which of these were printed and produced, and what your part was.]",
+    chips: ["Verpackung", "Werbeartikel", "Textil", "Messe"],
+    bg: "#0E2257", ink: "#F4F1EC", string: "#D2AB57", chipBd: "rgba(244,241,236,.35)", phCol: "#F0B38F", real: REAL, endHint: "NEXT STRING ↓" },
+  { id: "print", n: "02", label: "02 · PRINT MEDIA", title: "Print media that sells cars",
+    text: "Posters, magazines, roll-ups, brochures, ads and flyers, shown as mockups. QR codes and contact details are altered.", ph: "[Placeholder: say which of these were printed, and what your part was.]",
+    chips: ["Plakate", "Magazine", "Roll-ups", "Broschüre", "Anzeigen", "Flyer"],
+    bg: "#E6DCCB", ink: "#2A2118", string: "#2A2118", chipBd: "rgba(42,33,24,.35)", phCol: "#B5604B", real: REAL2, endHint: "NEXT STRING ↓" },
+  { id: "brand", n: "03", label: "03 · INFOGRAPHICS", title: "Infographics that explain",
+    text: "Large-format banners, a social post and an A4 sheet: complex topics turned into clear visuals, shown as mockups.", ph: "[Placeholder: add which of these were made for clients and what your part was.]",
+    chips: ["Messebanner", "Social Media", "Bauzaunbanner", "Infografik A4"],
+    bg: "#DAD6EE", ink: "#241F3D", string: "#241F3D", chipBd: "rgba(36,31,61,.35)", phCol: "#B5604B", real: REAL3, endHint: "TO THE END ↓" }
+];
+const PITCH = 310, PAD = 120, VW = 1440;
+function stringPath(n, w) {
+  let d = "M0 14"; const sag = 10;
+  const pts = Math.ceil(w / 170);
+  for (let i = 0; i < pts; i++) { const x0 = i * 170, x1 = x0 + 170; d += " Q" + (x0 + 85) + " " + (14 + sag) + " " + x1 + " 14"; }
+  return d;
+}
+class Component extends DCLogic {
+  componentDidMount() {
+    this._on = () => { if (this._raf) return; this._raf = requestAnimationFrame(() => { this._raf = 0; this.slide(); }); };
+    this._last = {};
+    document.addEventListener('scroll', this._on, true);
+    window.addEventListener('resize', this._on);
+    this._key = (e) => {
+      const l = this.state && this.state.lb; if (!l) return;
+      if (e.key === 'Escape') this.setState({ lb: null });
+      if (e.key === 'ArrowRight') this.step(1);
+      if (e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('keydown', this._key);
+    this._hero = (e) => {
+      const a = e.target.closest && e.target.closest('a.hc'); if (!a) return;
+      e.preventDefault();
+      const i = +a.getAttribute('data-t'), an = document.querySelectorAll('.anc')[i]; if (!an) return;
+      const to = Math.max(0, an.getBoundingClientRect().top + window.scrollY - 16 + 2), from = window.scrollY;
+      const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (rm) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
+      const dur = Math.min(2200, 900 + Math.abs(to - from) * 0.25), t0 = performance.now();
+      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const step = (now) => { const k = Math.min(1, (now - t0) / dur); window.scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' }); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    document.addEventListener('click', this._hero);
+    this._on();
+    Array.prototype.forEach.call(document.querySelectorAll('a.back'),(a)=>a.addEventListener('click',(e)=>{e.preventDefault();try{window.parent.KV_closeDoor()}catch(x){}}));
+  }
+  componentWillUnmount() {
+    document.removeEventListener('click', this._hero); document.removeEventListener('scroll', this._on, true); window.removeEventListener('resize', this._on); window.removeEventListener('keydown', this._key);
+  }
+  slide() {
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+    const ancs = document.querySelectorAll('.anc'), spcs = document.querySelectorAll('.spc');
+    const vh = window.innerHeight || 900, T = 16;
+    stages.forEach((st, i) => {
+      st.style.height = Math.max(640, vh - 2 * T) + 'px';
+      const track = st.querySelector('.track'), bar = st.querySelector('.bar');
+      const vw = st.clientWidth || 1392;
+      const tw = parseFloat(track.style.width) || track.scrollWidth;
+      const travel = Math.max(0, tw - vw + 56);
+      spcs[i].style.height = travel + 'px';
+      const p = Math.max(0, Math.min(1, (T - ancs[i].getBoundingClientRect().top) / Math.max(1, travel)));
+      const tx = -p * travel;
+      track.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0)';
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      const dx = tx - (this._last[i] == null ? tx : this._last[i]); this._last[i] = tx;
+      const sw = rm ? 0 : Math.max(-7, Math.min(7, -dx * 0.35));
+      track.style.setProperty('--sw', sw.toFixed(2) + 'deg');
+      clearTimeout(this['_t' + i]);
+      this['_t' + i] = setTimeout(() => track.style.setProperty('--sw', '0deg'), 120);
+      const nx = stages[i + 1]; let q = 0;
+      if (nx) { const nt = nx.getBoundingClientRect().top; q = Math.max(0, Math.min(1, (vh - nt) / Math.max(1, vh - T))); }
+      st.style.setProperty('--sc', (1 - 0.04 * q).toFixed(4));
+      st.style.setProperty('--dk', (0.22 * q).toFixed(3));
+    });
+  }
+  all() { const out = []; this._cards.forEach((c) => out.push(c)); return out; }
+  step(dir) {
+    const l = this.state && this.state.lb; if (!l) return;
+    const same = this._cards.filter((c) => c.si === l.si);
+    const j = (l.ci + dir + same.length) % same.length;
+    this.setState({ lb: { si: l.si, ci: j } });
+  }
+  renderVals() {
+    const s0 = this.state || {};
+    const cards = [];
+    const sections = SECTIONS.map((s, si) => {
+      const defs = s.real ? s.real.map((r) => ({ real: true, w: 250, h: 312.5, r })) : s.shapes.split('').map((k) => ({ real: false, w: FM[k][0], h: FM[k][1], fm: FM[k][2] }));
+      const list = defs.map((d, ci) => {
+        const x = PAD + ci * PITCH, y = 40 + (ci % 2) * 18;
+        const c = { si, ci, x, y, w: d.w, h: d.h, rot: [-2.5, 1.8, -1.2, 2.6, -2, 1.4][ci % 6], k: [1, 0.8, 1.1, 0.9, 1.2, 0.85][ci % 6],
+          real: d.real, ph: !d.real, bd: '0', top: 24 + ci * 14, z: ci + 1, num: String(ci + 1).padStart(2, '0'), total: String(defs.length).padStart(2, '0') };
+        if (d.real) { Object.assign(c, { bg: d.r.bg, fg: '#fff', name: d.r.name, fmt: d.r.fmt, sprite: d.r.sprite, poster: d.r.poster, tag: '', alt: d.r.name + ", hover to preview, click to open" }); }
+        else { Object.assign(c, { bg: s.cbg[ci % 6], fg: s.cfg[ci % 6], tag: "PLACEHOLDER " + String(ci + 1).padStart(2, '0'), name: s.name + " " + String(ci + 1).padStart(2, '0'), fmt: d.fm + " · REPLACE WITH YOUR DESIGN", sprite: '', poster: '', alt: s.title + " placeholder " + (ci + 1) + ", opens large" }); }
+        c.open = () => this.setState({ lb: { si, ci } });
+        cards.push(c);
+        return c;
+      });
+      const trackW = PAD + list.length * PITCH + 160;
+      return { ...s, z: si + 1, cards: list, trackW, stringD: stringPath(list.length, trackW), travel: trackW,
+        chips: s.chips.map((t) => ({ t })) };
+    });
+    this._cards = cards;
+    const l = s0.lb; let lb = { on: false };
+    if (l) {
+      const same = cards.filter((c) => c.si === l.si); const c = same[l.ci];
+      if (c.real) {
+        const asp = c.w / c.h; const hh = Math.min(680, 920 / asp);
+        lb = { on: true, real: true, ph: false, title: SECTIONS[l.si].title.toUpperCase(), count: (l.ci + 1) + ' / ' + same.length, bg: c.bg, poster: c.poster, name: c.name, fmt: c.fmt, fg: '#fff', tag: '',
+          w: Math.round(hh * asp), h: Math.round(hh), close: () => this.setState({ lb: null }), prev: () => this.step(-1), next: () => this.step(1) };
+      } else {
+        const sc = 1.65; const sz = Math.min(1, 640 / (c.h * sc));
+        lb = { on: true, real: false, ph: true, title: SECTIONS[l.si].title.toUpperCase(), count: (l.ci + 1) + ' / ' + same.length, bg: c.bg, fg: c.fg, tag: c.tag, name: c.name, fmt: c.fmt, poster: '',
+          w: Math.round(c.w * sc * sz), h: Math.round(c.h * sc * sz), close: () => this.setState({ lb: null }), prev: () => this.step(-1), next: () => this.step(1) };
+      }
+    }
+    return {
+      t: COPY, facts: FACTS.map((text) => ({ text })), sections, lb,
+      doorNav: [
+        { label: "UX/UI & Product", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Growth & Data", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Graphic & Print", col: '#F4F1EC', bg: '#17191F', fw: 600 },
+        { label: "Research", col: '#4A4A46', bg: 'transparent', fw: 500 }
+      ]
+    };
+  }
+}
+</script>
+<script src="./door-extras.js"></script>
+</body>
+</html>

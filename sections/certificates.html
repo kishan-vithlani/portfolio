@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I have earned it: certificates diary and kind words</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+.hit:focus-visible,.btn:focus-visible,.pen:focus-visible,.tcard:focus-visible{outline:3px solid #B8893E;outline-offset:4px}
+.foil{background:linear-gradient(100deg,#9A7129 0%,#F3D9A0 22%,#C99A47 45%,#FFF1C9 58%,#B8893E 78%,#8C6422 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.sheetpage{transition:transform 1.0s cubic-bezier(0.45,0.1,0.2,1)}
+.tc{transition:transform 0.35s cubic-bezier(0.3,0.7,0.3,1),box-shadow 0.35s ease}
+@keyframes cursDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-10px)}}
+.curs{animation:cursDrift 7s ease-in-out infinite}
+.sweep{transition:background-position 0.9s cubic-bezier(0.3,0.7,0.2,1)}
+@media (prefers-reduced-motion: reduce){.curs{animation:none !important}.sheetpage,.tc,.sweep,.bookmove,.fade{transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:radial-gradient(1200px 760px at 50% 18%,#E6E2DB 0%,#D6D0C8 55%,#C4BDB3 100%);font-family:'Space Grotesk',sans-serif;color:#1B1F2A">
+
+  <!-- Figma-like frame label -->
+  <div class="fade" style="position:absolute;left:130px;top:34px;font:500 12px 'IBM Plex Mono',monospace;color:#6E685F;letter-spacing:0.06em;opacity:{{hiOp}};transition:opacity 0.3s ease">{{t.frameName}}</div>
+
+  <!-- the frame -->
+  <div style="position:absolute;left:130px;top:58px;width:1180px;height:720px;border-radius:16px;background:linear-gradient(180deg,#FFFFFF 0%,#F8F4EC 100%);box-shadow:0 40px 60px -24px rgba(40,30,20,0.55),0 10px 20px rgba(40,30,20,0.18),inset 0 1px 0 #fff;overflow:hidden">
+
+    <!-- hero text -->
+    <div style="position:absolute;left:56px;top:92px;width:600px">
+      <div style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:0.16em;color:#7A5A22">{{t.eyebrow}}</div>
+      <h2 style="margin:12px 0 0;font-size:76px;line-height:1;letter-spacing:-0.04em;font-weight:600;background:linear-gradient(180deg,#2A3350 0%,#1B1F2A 55%,#0F1218 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#1B1F2A">{{t.h2}}</h2>
+      <p style="margin:18px 0 0;font-size:19px;line-height:1.5;color:#55504A;max-width:430px">{{t.lead}}</p>
+      <div style="margin-top:28px;display:flex;gap:14px">
+        <button class="btn" onClick="{{openBook}}" style="height:50px;padding:0 28px;border:0;border-radius:25px;background:linear-gradient(180deg,#B5593A,#8E452A);color:#fff;font:600 16px 'Space Grotesk',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 8px 14px rgba(120,50,20,0.4)">{{t.b1}}</button>
+        <button class="btn" onClick="{{closeBook}}" style="height:50px;padding:0 26px;border-radius:25px;border:1.5px solid rgba(27,31,42,0.25);background:linear-gradient(180deg,#FFFFFF,#F1EDE5);color:#1B1F2A;font:500 16px 'Space Grotesk',sans-serif;box-shadow:0 2px 4px rgba(40,30,20,0.12)">{{t.b2}}</button>
+      </div>
+    </div>
+
+    <!-- Figma-style multiplayer cursor -->
+    <div class="fade curs" style="position:absolute;left:300px;top:392px;opacity:{{hiOp}};transition:opacity 0.3s ease;pointer-events:none;z-index:5">
+      <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true" style="filter:drop-shadow(0 3px 3px rgba(20,16,60,0.35))"><path d="M3 2 L3 22 L8.5 17.2 L12.4 25.6 L16 24 L12.2 15.8 L19.5 15.5 Z" fill="#7A5CF0" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div style="position:absolute;left:20px;top:24px;white-space:nowrap;padding:5px 12px;border-radius:4px 14px 14px 14px;background:linear-gradient(180deg,#8D70F7,#6A4BE0);color:#fff;font:600 13px 'Space Grotesk',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 6px 10px rgba(60,40,160,0.35)">{{t.curs}}</div>
+    </div>
+
+    <!-- hero right: soft stage under the diary -->
+    <div style="position:absolute;left:770px;top:34px;width:400px;height:440px;border-radius:26px;background:radial-gradient(closest-side at 50% 45%,rgba(30,42,68,0.10),rgba(30,42,68,0.0) 100%)"></div>
+    <div style="position:absolute;left:845px;top:446px;width:260px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,20,10,0.4),rgba(30,20,10,0));filter:blur(5px);opacity:{{stageShadow}};transition:opacity 0.6s ease"></div>
+
+    <!-- three testimonials -->
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+      <div class="tc" style="position:absolute;left:{{c.left}}px;top:510px;width:348px;height:190px;border-radius:16px;background:linear-gradient(160deg,#FFFFFF 0%,#F9F5ED 60%,#F0EADD 100%);box-shadow:{{c.shadow}};transform:translateY({{c.ty}}px);overflow:hidden">
+        <div style="position:absolute;left:18px;top:16px;width:44px;height:44px;border-radius:50% 50% 50% 4px;background:linear-gradient(150deg,{{c.bg2}},{{c.bg}});box-shadow:0 5px 8px rgba(20,16,10,0.35),inset 0 1px 0 rgba(255,255,255,0.45);border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font:600 14px 'Space Grotesk',sans-serif;color:#fff">{{c.ini}}</div>
+        <div style="position:absolute;left:74px;top:17px;right:16px">
+          <div style="font-size:18px;font-weight:600;line-height:1.2">{{c.name}}</div>
+          <div style="margin-top:3px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:0.03em;color:#6E685F;line-height:1.35">{{c.role}}</div>
+        </div>
+        <div style="position:absolute;left:20px;right:20px;top:74px;font-size:15px;line-height:1.5;color:#232630">“{{c.text}}”</div>
+        <div class="sweep" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,0.75) 46%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:{{c.glossPos}}% 0;mix-blend-mode:soft-light"></div>
+        <div style="position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 rgba(120,100,70,0.14);pointer-events:none"></div>
+        <button class="tcard" aria-label="{{c.aria}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" onFocus="{{c.enter}}" onBlur="{{c.leave}}" style="position:absolute;inset:0;border:0;background:transparent;padding:0;cursor:default"></button>
+      </div>
+    </sc-for>
+
+    <!-- THE DIARY -->
+    <div style="position:absolute;inset:0;perspective:2600px;perspective-origin:72% 30%;pointer-events:none;z-index:30">
+      <div class="bookmove" style="position:absolute;left:0;top:0;width:300px;height:400px;transform-origin:0 0;transform:translate({{bookX}}px,{{bookY}}px) scale({{bookK}});transition:transform 1.1s cubic-bezier(0.45,0.1,0.2,1);transform-style:preserve-3d;pointer-events:none">
+
+        <!-- page block (thickness) -->
+        <div style="position:absolute;left:0;top:6px;width:300px;height:388px;border-radius:2px 8px 8px 2px;background:#EDE5D2;box-shadow:5px 0 0 #E4DAC3,10px 0 0 #D9CEB3,15px 0 0 #CFC3A5,0 22px 30px -8px rgba(20,12,4,0.55);transform:translateZ(-3px)"></div>
+        <!-- inside of the back cover: leather rim, endpaper -->
+        <div style="position:absolute;left:0;top:-4px;width:312px;height:408px;border-radius:3px 12px 12px 3px;background:linear-gradient(135deg,#7A4A2A,#4A2A14);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);transform:translateZ(-6px)"></div>
+        <div style="position:absolute;left:4px;top:4px;width:296px;height:392px;background:linear-gradient(160deg,#F2E8D0,#E4D6B4);box-shadow:inset 0 0 40px rgba(110,80,30,0.25);transform:translateZ(-4px);display:flex;align-items:center;justify-content:center">
+          <div style="font-family:Caveat,cursive;font-size:34px;color:#7A5A22;transform:rotate(-4deg)">{{t.end}}</div>
+        </div>
+
+        <!-- the sheets -->
+        <sc-for list="{{sheets}}" as="p" hint-placeholder-count="4">
+          <div class="sheetpage" style="position:absolute;left:0;top:0;width:300px;height:400px;transform-origin:0 50%;transform-style:preserve-3d;transform:translateZ({{p.z}}px) rotateY({{p.rot}}deg)">
+            <!-- front: the certificate -->
+            <div style="position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:linear-gradient(160deg,#FFFDF8,#F7F1E4);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 40px rgba(130,100,50,0.12)">
+              <div style="position:absolute;left:36px;top:34px;width:248px;height:178px;background:#F4EFE4;{{p.bgcss}};background-size:contain;background-repeat:no-repeat;background-position:center;border:1px solid rgba(60,40,10,0.35);box-shadow:0 10px 16px -4px rgba(60,40,10,0.4),0 2px 4px rgba(60,40,10,0.25)">
+                <div style="position:absolute;inset:8px;border:1.5px dashed rgba(110,80,30,0.45);display:flex;align-items:center;justify-content:center;text-align:center;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:0.12em;color:#8C6A30;opacity:{{p.phOp}}">CERTIFICATE PHOTO</div>
+                <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,0.35) 0%,rgba(255,255,255,0) 38%);pointer-events:none"></div>
+              </div>
+              <div style="position:absolute;left:36px;right:22px;top:236px">
+                <div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:0.14em;color:#7A5A22">{{p.kicker}}</div>
+                <div style="margin-top:8px;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-0.01em">{{p.title}}</div>
+                <div style="margin-top:8px;font:500 12px 'IBM Plex Mono',monospace;color:#6E685F">{{p.sub}}</div>
+              </div>
+              <!-- binding holes -->
+              <sc-for list="{{holes}}" as="h" hint-placeholder-count="13"><div style="position:absolute;left:11px;top:{{h.y}}px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6a5f4d,#2a241a);box-shadow:inset 0 1px 2px rgba(0,0,0,0.6),0 1px 0 rgba(255,255,255,0.9)"></div></sc-for>
+              <div style="position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,rgba(60,40,10,0.22) 0%,rgba(60,40,10,0) 9%);pointer-events:none"></div>
+            </div>
+            <!-- back: the note page on the left -->
+            <div style="position:absolute;inset:0;border-radius:8px 2px 2px 8px;background:linear-gradient(200deg,#FFFDF8,#F4EDDC);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 40px rgba(130,100,50,0.14);overflow:hidden">
+              <div style="position:absolute;left:30px;right:40px;top:120px;bottom:30px;background:repeating-linear-gradient(180deg,transparent 0px,transparent 29px,rgba(70,100,150,0.28) 29px,rgba(70,100,150,0.28) 30px)"></div>
+              <div style="position:absolute;left:44px;top:40px;width:120px;height:26px;background:rgba(233,197,126,0.75);transform:rotate(-3deg);box-shadow:0 2px 3px rgba(0,0,0,0.2)"></div>
+              <div style="position:absolute;left:34px;top:56px;font-family:Caveat,cursive;font-size:64px;line-height:1;color:#1E2A44;transform:rotate(-3deg)">{{p.month}}</div>
+              <div style="position:absolute;left:36px;top:130px;right:44px;font-family:Caveat,cursive;font-size:30px;line-height:30px;color:#43303A;transform:rotate(-1deg)">{{p.note}}</div>
+              <sc-for list="{{holes}}" as="h" hint-placeholder-count="13"><div style="position:absolute;right:11px;top:{{h.y}}px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6a5f4d,#2a241a);box-shadow:inset 0 1px 2px rgba(0,0,0,0.6),0 1px 0 rgba(255,255,255,0.9)"></div></sc-for>
+              <div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(60,40,10,0.22) 0%,rgba(60,40,10,0) 9%);pointer-events:none"></div>
+            </div>
+          </div>
+        </sc-for>
+
+        <!-- the cover -->
+        <div class="sheetpage" style="position:absolute;left:0;top:-4px;width:312px;height:408px;transform-origin:0 50%;transform-style:preserve-3d;transform:translateZ({{coverZ}}px) rotateY({{coverRot}}deg)">
+          <!-- outside: leather -->
+          <div style="position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(rgba(0,0,0,0.16) 1px,transparent 1.5px) 0 0/5px 5px,radial-gradient(rgba(255,255,255,0.07) 1px,transparent 1.5px) 2px 2px/5px 5px,linear-gradient(135deg,#9A5E34 0%,#7A4524 40%,#4C2812 100%);box-shadow:inset 0 0 0 1.5px rgba(255,220,170,0.18),inset 0 2px 0 rgba(255,225,180,0.35),inset 0 -6px 14px rgba(0,0,0,0.45),0 18px 28px -6px rgba(20,10,4,0.55)">
+            <div style="position:absolute;left:26px;top:20px;right:20px;bottom:20px;border:2px dashed rgba(240,205,140,0.7);border-radius:6px"></div>
+            <div style="position:absolute;left:0;right:0;top:112px;text-align:center">
+              <div class="foil" style="font:700 12px 'IBM Plex Mono',monospace;letter-spacing:0.4em;filter:drop-shadow(0 1px 0 rgba(0,0,0,0.6))">{{t.cvKicker}}</div>
+              <div class="foil" style="margin-top:14px;font:700 28px 'Space Grotesk',sans-serif;letter-spacing:0.06em;line-height:1.1;white-space:nowrap;filter:drop-shadow(0 2px 1px rgba(0,0,0,0.55))">{{t.cv1}}</div>
+              <div style="margin:18px auto 0;width:90px;height:2px;background:linear-gradient(90deg,transparent,#E9C57E,transparent)"></div>
+              <div class="foil" style="margin-top:14px;font:600 15px 'Space Grotesk',sans-serif;letter-spacing:0.18em;filter:drop-shadow(0 1px 0 rgba(0,0,0,0.5))">{{t.cvName}}</div>
+            </div>
+            <!-- elastic band -->
+            <div style="position:absolute;right:34px;top:0;bottom:0;width:15px;background:linear-gradient(90deg,#1B1512,#3A2C25 45%,#120D0B);box-shadow:3px 0 6px rgba(0,0,0,0.5),inset 0 0 0 1px rgba(255,255,255,0.06)"></div>
+            <!-- bookmark ribbon -->
+            <div style="position:absolute;left:88px;bottom:-36px;width:18px;height:54px;background:linear-gradient(90deg,#A83C2A,#D4573F 50%,#8E2E1F);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 4px 6px rgba(0,0,0,0.4)"></div>
+            <div style="position:absolute;inset:0;border-radius:4px 14px 14px 4px;background:linear-gradient(115deg,rgba(255,255,255,0.28) 0%,rgba(255,255,255,0) 32%);pointer-events:none"></div>
+            <div style="position:absolute;inset:0;border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,rgba(0,0,0,0.38) 0%,rgba(0,0,0,0) 8%);pointer-events:none"></div>
+            <div class="sweep" style="position:absolute;inset:0;border-radius:4px 14px 14px 4px;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 32%,rgba(255,240,210,0.5) 46%,rgba(255,255,255,0) 58%);background-size:260% 100%;background-position:{{coverGloss}}% 0;mix-blend-mode:soft-light"></div>
+          </div>
+          <!-- inside: endpaper -->
+          <div style="position:absolute;inset:0;border-radius:14px 4px 4px 14px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(135deg,#7A4A2A,#4A2A14);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12)">
+            <div style="position:absolute;left:8px;top:8px;right:8px;bottom:8px;background:linear-gradient(200deg,#F2E8D0,#E4D6B4);box-shadow:inset 0 0 40px rgba(110,80,30,0.25);display:flex;align-items:center;justify-content:center">
+              <div style="text-align:center;font-family:Caveat,cursive;color:#7A5A22"><div style="font-size:34px;transform:rotate(-3deg)">{{t.ex1}}</div><div style="font-size:26px;margin-top:6px;transform:rotate(-2deg)">{{t.ex2}}</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- spiral wire: each loop comes out of a hole on one page and goes into the next -->
+        <sc-for list="{{rings}}" as="r" hint-placeholder-count="13">
+          <div style="position:absolute;left:-18px;top:{{r.y}}px;width:36px;height:22px;transform:translateZ(40px) rotate(-7deg);pointer-events:none;filter:drop-shadow(0 3px 1.5px rgba(0,0,0,0.5))">
+            <svg width="36" height="22" viewBox="0 0 36 22" aria-hidden="true">
+              <defs><linearGradient id="wire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#B9BDC4"/><stop offset="1" stop-color="#6A6E76"/></linearGradient></defs>
+              <circle cx="3" cy="16" r="3.4" fill="#1F1A12"/><circle cx="33" cy="16" r="3.4" fill="#1F1A12"/>
+              <path d="M3 16 C 6 -2, 30 -2, 33 16" fill="none" stroke="url(#wire)" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M6 12 C 10 2, 26 2, 30 12" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </sc-for>
+
+        <!-- click areas -->
+        <button class="hit" aria-label="{{rightAria}}" onClick="{{rightClick}}" onMouseEnter="{{bookEnter}}" onMouseLeave="{{bookLeave}}" onFocus="{{bookEnter}}" onBlur="{{bookLeave}}" style="position:absolute;left:0;top:-4px;width:312px;height:408px;border:0;background:transparent;padding:0;border-radius:6px;transform:translateZ(60px);pointer-events:auto"></button>
+        <button class="hit" aria-label="{{t.prevPage}}" onClick="{{goPrev}}" tabindex="{{leftTab}}" style="position:absolute;left:-312px;top:-4px;width:312px;height:408px;border:0;background:transparent;padding:0;border-radius:6px;transform:translateZ(60px);pointer-events:{{leftPe}}"></button>
+      </div>
+    </div>
+
+    <!-- diary controls -->
+    <div class="fade" style="position:absolute;left:560px;width:540px;top:462px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:40;opacity:{{dimOp}};transition:opacity 0.5s ease;pointer-events:{{dimPe}}">
+      <button class="btn" aria-label="{{t.prevPage}}" onClick="{{goPrev}}" style="width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(27,31,42,0.35);background:#fff;color:#1B1F2A;font-size:16px;box-shadow:0 3px 6px rgba(40,30,20,0.18)">←</button>
+      <span style="font:500 12px 'IBM Plex Mono',monospace;color:#4F4A42;min-width:140px;text-align:center">{{counter}}</span>
+      <button class="btn" aria-label="{{t.nextPage}}" onClick="{{goNext}}" style="width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(180deg,#E9C57E,#B8893E);color:#2A1D07;font-size:16px;box-shadow:0 4px 8px rgba(120,80,20,0.4)">→</button>
+      <button class="btn" aria-label="{{t.close}}" onClick="{{closeBook}}" style="height:36px;padding:0 16px;border-radius:18px;border:1.5px solid rgba(27,31,42,0.35);background:#fff;color:#1B1F2A;font:500 13px 'Space Grotesk',sans-serif;margin-left:6px">{{t.close}} ✕</button>
+    </div>
+
+    <!-- WIREFRAME: no text at all -->
+    <div class="fade" style="position:absolute;inset:0;background:#F3EFE7;opacity:{{skOp}};transition:opacity 0.35s ease;pointer-events:none;z-index:60">
+      <div style="position:absolute;left:56px;top:112px;width:330px;height:0;border-top:6px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:56px;top:150px;width:400px;height:0;border-top:6px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:56px;top:214px;width:420px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:56px;top:240px;width:360px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:56px;top:266px;width:300px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:56px;top:312px;width:170px;height:50px;border:2.5px dashed #4C4943;border-radius:25.0px;box-sizing:border-box;"></div><div style="position:absolute;left:240px;top:312px;width:170px;height:50px;border:2.5px dashed #4C4943;border-radius:25.0px;box-sizing:border-box;"></div><div style="position:absolute;left:830px;top:66px;width:285px;height:380px;border:2.5px dashed #4C4943;border-radius:12px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px));"></div><div style="position:absolute;left:814px;top:82px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:110px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:138px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:166px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:194px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:222px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:250px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:278px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:306px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:334px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:362px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:814px;top:390px;width:32px;height:0;border-top:3px solid #4C4943"></div><div style="position:absolute;left:44px;top:510px;width:348px;height:190px;border:2.5px dashed #4C4943;border-radius:14px;box-sizing:border-box;"></div><div style="position:absolute;left:62px;top:526px;width:44px;height:44px;border:2.5px dashed #4C4943;border-radius:22px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px));"></div><div style="position:absolute;left:118px;top:538px;width:150px;height:0;border-top:5px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:118px;top:556px;width:200px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:64px;top:602px;width:300px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:64px;top:626px;width:260px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:64px;top:650px;width:220px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:416px;top:510px;width:348px;height:190px;border:2.5px dashed #4C4943;border-radius:14px;box-sizing:border-box;"></div><div style="position:absolute;left:434px;top:526px;width:44px;height:44px;border:2.5px dashed #4C4943;border-radius:22px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px));"></div><div style="position:absolute;left:490px;top:538px;width:150px;height:0;border-top:5px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:490px;top:556px;width:200px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:436px;top:602px;width:300px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:436px;top:626px;width:260px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:436px;top:650px;width:220px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:788px;top:510px;width:348px;height:190px;border:2.5px dashed #4C4943;border-radius:14px;box-sizing:border-box;"></div><div style="position:absolute;left:806px;top:526px;width:44px;height:44px;border:2.5px dashed #4C4943;border-radius:22px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px));"></div><div style="position:absolute;left:862px;top:538px;width:150px;height:0;border-top:5px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:862px;top:556px;width:200px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:808px;top:602px;width:300px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:808px;top:626px;width:260px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:808px;top:650px;width:220px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div>
+    </div>
+  </div>
+
+  <!-- selection outline, handles, size label -->
+  <div class="fade" style="position:absolute;left:130px;top:58px;width:1180px;height:720px;border:1.5px solid #1E2A44;border-radius:16px;pointer-events:none;opacity:{{hiOp2}};transition:opacity 0.3s ease"></div>
+  <sc-for list="{{handles}}" as="h" hint-placeholder-count="4"><div style="position:absolute;left:{{h.x}}px;top:{{h.y}}px;width:10px;height:10px;background:#fff;border:1.5px solid #1E2A44;border-radius:2px;pointer-events:none"></div></sc-for>
+  <div class="fade" style="position:absolute;left:660px;top:790px;padding:2px 8px;border-radius:5px;background:#1E2A44;color:#fff;font:500 11px 'IBM Plex Mono',monospace;opacity:{{hiOp}};transition:opacity 0.3s ease">1180 × 720</div>
+
+  <!-- bottom row -->
+  <div class="fade" style="position:absolute;left:330px;width:700px;top:832px;text-align:center;font-family:Caveat,cursive;font-size:25px;color:#4F3F1F;opacity:{{hiOp}};transition:opacity 0.3s ease;pointer-events:none">{{t.figmaNote}}</div>
+  <div style="position:absolute;right:130px;top:820px;display:none;align-items:center;gap:14px;z-index:70;flex-direction:row-reverse">
+    <button class="pen" aria-label="{{t.penAria}}" aria-pressed="{{penOn}}" onMouseDown="{{penDown}}" onMouseUp="{{penUp}}" onMouseLeave="{{penUp}}" onTouchStart="{{penDown}}" onTouchEnd="{{penUp}}" onKeyDown="{{penKeyDown}}" onKeyUp="{{penKeyUp}}" style="width:58px;height:58px;border-radius:50%;border:0;background:#F2B35E;box-shadow:0 10px 22px -6px rgba(14,21,48,0.5),0 0 0 6px {{penRing}};display:flex;align-items:center;justify-content:center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F232D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
+    </button>
+    <div class="fade" style="font-family:Caveat,cursive;font-size:28px;line-height:1;color:#4F3F1F;transform:rotate(-3deg);opacity:{{hiOp}};transition:opacity 0.3s ease">{{t.pen}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceOpen":{"editor":"boolean","default":false},"forcePage":{"editor":"number","default":0},"forceSketch":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+const COPY_EN = {
+  frameName: "Frame 1  ·  Home", name: "Kishan Vithlani", n1: "Work", n2: "Story", n3: "Notes", n4: "Contact", cta: "Say hello",
+  eyebrow: "CERTIFICATES AND KIND WORDS", h2: "I've earned it.",
+  lead: "Courses I finished and notes people left on my desk. Open the diary, then read what they said.",
+  b1: "Open the diary", b2: "Close the diary",
+  certKicker: "CERTIFICATE OF COMPLETION", cvKicker: "KISHAN'S", cv1: "CERTIFICATES", cvName: "COURSE DIARY",
+  end: "to be continued...", ex1: "Always learning,", ex2: "never finished.",
+  prevPage: "Previous page", nextPage: "Next page", close: "Close",
+  curs: "Kishan · designing in Figma", figmaNote: "Drawn like a Figma frame, my day-to-day design tool.", pen: "hold for the wireframe", penAria: "Hold to see this section as a wireframe"
+};
+const COPY_DE = {
+  frameName: "Frame 1  ·  Startseite", name: "Kishan Vithlani", n1: "Projekte", n2: "Werdegang", n3: "Stimmen", n4: "Kontakt", cta: "Hallo sagen",
+  eyebrow: "ZERTIFIKATE UND NETTE WORTE", h2: "Das habe ich mir verdient.",
+  lead: "Kurse, die ich abgeschlossen habe, und Worte, die Menschen mir hinterlassen haben. Schlagen Sie das Tagebuch auf und lesen Sie selbst.",
+  b1: "Tagebuch öffnen", b2: "Tagebuch schließen",
+  certKicker: "ABSCHLUSSZERTIFIKAT", cvKicker: "KISHANS", cv1: "ZERTIFIKATE", cvName: "KURS-TAGEBUCH",
+  end: "Fortsetzung folgt ...", ex1: "Immer am Lernen,", ex2: "nie fertig.",
+  prevPage: "Vorherige Seite", nextPage: "Nächste Seite", close: "Schließen",
+  curs: "Kishan · designt in Figma", figmaNote: "Gezeichnet wie ein Figma-Frame, mein tägliches Design-Tool.", pen: "zum Wireframe gedrückt halten", penAria: "Gedrückt halten, um diesen Bereich als Wireframe zu sehen"
+};
+const DE_CERT = [
+  { month: "Mai 2020", note: "Webentwicklung von Grund auf." },
+  { month: "Sep. 2020", note: "Grafikdesign, richtig gelernt." },
+  { month: "Sep. 2021", note: "Oberflächen in C++, ein neuer Blickwinkel." },
+  { month: "Nov. 2022", note: "Figma, mein tägliches Werkzeug." }
+];
+const DE_ROLE = { "Co-Founder, IMERO GmbH": "Mitgründer, IMERO GmbH", "Chief Marketing Officer": "Chief Marketing Officer", "Team Lead Marketing Team, Copart Deutschland GmbH": "Teamleiter Marketing, Copart Deutschland GmbH" };
+const LANG = () => { try { return (window.parent && window.parent.KV_LANG) || window.KV_LANG || 'de'; } catch (e) { return window.KV_LANG || 'de'; } };
+const LC = () => LANG() === 'en' ? COPY_EN : COPY_DE;
+const CERTS = [
+  { img: "../assets/cert-web-developer-bootcamp.jpg", title: "Web Developer Bootcamp", date: "05/2020", month: "May 2020", note: "Web development from the ground up." },
+  { img: "../assets/cert-digital-design-masterclass.jpg", title: "Digital Design Masterclass for Graphic Designers", date: "09/2020", month: "Sep 2020", note: "Graphic design, learned properly." },
+  { img: "../assets/cert-qt5-gui.jpg", title: "Qt 5 C++ GUI Development for Beginners", date: "09/2021", month: "Sep 2021", note: "Interfaces in C++, a new angle." },
+  { img: "../assets/cert-uiux-figma.jpg", title: "UI/UX Design with Figma", date: "11/2022", month: "Nov 2022", note: "Figma, my daily tool." }
+];
+const PEOPLE = [
+  { name: "Dr. Benedict Mayer", ini: "BM", role: "Co-Founder, IMERO GmbH", bg: "#8E452A", bg2: "#C8764F",
+    text: "We were amazed by Kishan's design ideas for giving every product a digital dimension. He is creative, intelligent, incredibly productive, and a pleasure to work with." },
+  { name: "Sophie", ini: "S", role: "Chief Marketing Officer", bg: "#43303A", bg2: "#765565",
+    text: "Kishan led the design side of our website relaunch. He listened to the team, backed his decisions with how people actually used the site, and delivered what he promised, on time." },
+  { name: "Dmitrij", ini: "D", role: "Team Lead Marketing Team, Copart Deutschland GmbH", bg: "#9A7129", bg2: "#D2A54F",
+    text: "Kishan understands what marketing needs. He turns a brief into clear, polished designs, asks the right questions early, and always delivers on time." }
+];
+const N = CERTS.length;
+class Component extends DCLogic {
+  isOpen() { const s = this.state || {}; return s.open === undefined ? !!this.props.forceOpen : s.open; }
+  curPage() { const s = this.state || {}; if (s.page !== undefined) return s.page; const f = Number(this.props.forcePage); return isNaN(f) ? 0 : f; }
+  renderVals() {
+    const s = this.state || {};
+    window.__kvRerender = () => this.setState({ _lg: (this._lgn = (this._lgn || 0) + 1) });
+    const EN = LANG() === 'en';
+    const open = this.isOpen(), page = this.curPage();
+    const hover = s.hover === undefined ? -1 : s.hover;
+    const bh = !!s.bookHover;
+    const pen = !!s.pen || !!this.props.forceSketch;
+    const setOpen = (v) => this.setState({ open: v, page: v ? (this.curPage()) : 0 });
+    const turn = (d) => { const p = Math.max(0, Math.min(N, this.curPage() + d)); this.setState({ page: p }); };
+    const sheets = CERTS.map((c0, i) => {
+      const c = EN ? c0 : Object.assign({}, c0, DE_CERT[i]);
+      const turned = open && page > i;
+      return { bgcss: c.img ? ('background-image:url(' + c.img + ')') : '', phOp: c.img ? 0 : 1, title: c.title, date: c.date, month: c.month, note: c.note,
+        kicker: (EN ? 'CERTIFICATE ' : 'ZERTIFIKAT ') + String(i + 1).padStart(2, '0'), sub: 'Udemy  ·  ' + c.date,
+        rot: turned ? -180 : 0, z: turned ? (i + 1) * 0.6 : (N - i) * 0.6 + 1 };
+    });
+    const coverRot = open ? -180 : (bh ? -14 : 0);
+    const holes = [], rings = [];
+    for (let k = 0; k < 13; k++) { holes.push({ y: 26 + k * 28 }); rings.push({ y: 15 + k * 28 }); }
+    const people = PEOPLE.map((p, i) => ({
+      left: 44 + i * (348 + 24), name: p.name, ini: p.ini, role: EN ? p.role : (DE_ROLE[p.role] || p.role), bg: p.bg, bg2: p.bg2, text: p.text,
+      ty: hover === i ? -5 : 0, glossPos: hover === i ? 0 : 100,
+      shadow: hover === i ? '0 26px 36px -14px rgba(30,20,10,0.5),0 6px 12px rgba(30,20,10,0.18),0 3px 0 #E3DBCB' : '0 14px 22px -12px rgba(30,20,10,0.42),0 4px 8px rgba(30,20,10,0.14),0 3px 0 #E8E1D2',
+      aria: (EN ? 'Testimonial from ' : 'Stimme von ') + p.name,
+      enter: () => this.setState({ hover: i }), leave: () => { if ((this.state || {}).hover === i) this.setState({ hover: -1 }); }
+    }));
+    const handles = [[125, 53], [1305, 53], [125, 773], [1305, 773]].map((h) => ({ x: h[0], y: h[1] }));
+    return {
+      t: LC(), sheets, holes, rings, cards: people, handles,
+      skOp: pen ? 1 : 0, hiOp: pen ? 0 : 1, hiOp2: pen ? 0.35 : 1,
+      penOn: pen ? 'true' : 'false', penRing: pen ? 'rgba(242,179,94,0.5)' : 'rgba(242,179,94,0.0)',
+      bookX: 830, bookY: 64, bookK: 0.95,
+      coverRot, coverZ: open ? 0.2 : 8, coverGloss: bh && !open ? 0 : 100,
+      stageShadow: open ? 0 : 1, dimOp: open ? 1 : 0, dimPe: open ? 'auto' : 'none',
+      counter: EN ? (page === 0 ? 'Cover opened' : (page >= N ? 'The end' : 'Certificate ' + String(page + 1).padStart(2, '0') + ' of ' + String(N).padStart(2, '0'))) : (page === 0 ? 'Einband geöffnet' : (page >= N ? 'Das Ende' : 'Zertifikat ' + String(page + 1).padStart(2, '0') + ' von ' + String(N).padStart(2, '0'))),
+      rightAria: EN ? (open ? (page >= N ? 'Close the diary' : 'Turn to the next page') : 'Open the certificates diary') : (open ? (page >= N ? 'Tagebuch schließen' : 'Zur nächsten Seite blättern') : 'Zertifikate-Tagebuch öffnen'),
+      rightClick: () => { if (!this.isOpen()) setOpen(true); else if (this.curPage() >= N) setOpen(false); else turn(1); },
+      goPrev: () => turn(-1), goNext: () => { if (this.curPage() >= N) setOpen(false); else turn(1); },
+      leftPe: open ? 'auto' : 'none', leftTab: open ? '0' : '-1',
+      bookEnter: () => this.setState({ bookHover: true }), bookLeave: () => this.setState({ bookHover: false }),
+      openBook: () => setOpen(true), closeBook: () => setOpen(false),
+      penDown: () => this.setState({ pen: true }), penUp: () => this.setState({ pen: false }),
+      penKeyDown: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) { if (e.preventDefault) e.preventDefault(); this.setState({ pen: true }); } },
+      penKeyUp: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) this.setState({ pen: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX/UI door: the page behind the door</title>
+<link rel="stylesheet" href="./door-mobile.css">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce){.proj,.sk,.fl{transition:none !important;animation:none !important}}
+.sk:focus-visible,.cta:focus-visible,.back:focus-visible{outline:3px solid #B8893E;outline-offset:3px}
+</style>
+<style>
+.hv{position:relative;height:460px}
+.hc{position:absolute;display:flex;flex-direction:column;width:404px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 40px -20px rgba(23,25,31,.55),0 3px 6px rgba(23,25,31,.15);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer;outline-offset:4px}
+.hc img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hc .hl{order:-1;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#FBF9F4;font-size:14px;font-weight:600;color:#1E2A44}
+.hc .hl b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#B8893E}
+.hc .hl i{margin-left:auto;font-style:normal;transition:transform .3s}
+.hc1{left:0;top:0;transform:rotate(-4deg);z-index:1;animation:hf 7s ease-in-out infinite}
+.hc2{left:98px;top:92px;transform:rotate(2.5deg);z-index:2;animation:hf 8s ease-in-out -2s infinite}
+.hc3{left:30px;top:184px;transform:rotate(-1.5deg);z-index:3;animation:hf 9s ease-in-out -4s infinite}
+@keyframes hf{50%{translate:0 -9px}}
+.hc:hover,.hc:focus-visible{transform:rotate(0) scale(1.05);z-index:5;box-shadow:0 40px 50px -22px rgba(23,25,31,.65),0 3px 6px rgba(23,25,31,.2)}
+.hc:hover .hl i,.hc:focus-visible .hl i{transform:translateX(5px)}
+.proj.hit{animation:hit 1.4s ease .5s}
+@keyframes hit{0%,100%{box-shadow:inset 0 0 0 1px rgba(30,42,68,.10),0 26px 40px -24px rgba(23,25,31,.45)}35%{box-shadow:inset 0 0 0 3px #B8893E,0 26px 40px -24px rgba(23,25,31,.45)}}
+@media (prefers-reduced-motion:reduce){.hc{animation:none!important}.proj.hit{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;width:100%;max-width:1440px;margin:0 auto;background:#E9E3D6;font-family:'Space Grotesk',sans-serif;color:#17191F;overflow-x:clip">
+
+  <!-- soft window light -->
+  <div style="position:absolute;left:0;right:0;top:0;height:900px;background:radial-gradient(60% 70% at 78% 0%,rgba(255,248,230,0.85),rgba(255,248,230,0) 70%);pointer-events:none"></div>
+
+  <!-- top bar -->
+  <header style="position:relative;display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 72px">
+    <a class="back" href="#" onClick="{{goBack}}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 14px;border-radius:22px;background:#1E2A44;color:#F4F1EC;font-size:15px;font-weight:600;box-shadow:0 10px 18px -10px rgba(14,21,48,0.7)">
+      <svg width="18" height="22" viewBox="0 0 22 28" aria-hidden="true"><path d="M2 27V12a9 9 0 0 1 18 0v15z" fill="none" stroke="#D2AB57" stroke-width="2"/><circle cx="15" cy="18" r="1.8" fill="#D2AB57"/></svg>
+      <span>{{t.back}}</span>
+    </a>
+    
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 520px;column-gap:56px;padding:34px 72px 56px;align-items:center">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#5A564E">{{t.eyebrow}}</div>
+      <h1 style="margin:16px 0 0;font-size:66px;line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:#17191F">{{t.h1}}</h1>
+      <p style="margin:22px 0 0;max-width:640px;font-size:20px;line-height:1.5;color:#33342F">{{t.lead}}</p>
+      <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+        <a class="cta" href="#projects" style="display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:#1E2A44;color:#F4F1EC;font-size:16px;font-weight:600;box-shadow:0 12px 20px -10px rgba(14,21,48,0.7)">{{t.cta1}}</a>
+        <a class="cta" href="mailto:Kishan.vithlani1102@gmail.com" style="display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;border:2px solid #1E2A44;color:#1E2A44;font-size:16px;font-weight:600">{{t.cta2}}</a>
+      </div>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+          <span style="padding:7px 13px;border-radius:999px;background:rgba(30,42,68,0.08);font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#1E2A44">{{f.text}}</span>
+        </sc-for>
+      </div>
+    </div>
+    <!-- three real designs: click one and the page glides to its project frame -->
+    <div class="hv" role="group" aria-label="Three designs. Click one to jump to its project">
+      <a class="hc hc1" href="#p-0" data-t="0" aria-label="Go to project 01, vehicle detail page"><img src="../assets/door-ux/lot-details.jpg" alt="Vehicle detail page on a laptop and a phone" width="1440" height="810"><span class="hl"><b>01</b> Vehicle detail <i>&#8594;</i></span></a>
+      <a class="hc hc2" href="#p-1" data-t="1" aria-label="Go to project 02, corporate website relaunch"><img src="../assets/door-ux/website-then-now.jpg" alt="Old and new website of a car buying service" width="1440" height="810"><span class="hl"><b>02</b> Website relaunch <i>&#8594;</i></span></a>
+      <a class="hc hc3" href="#p-2" data-t="2" aria-label="Go to project 03, car-selling web app concept"><img src="../assets/door-ux/car-app.jpg" alt="Car-selling web app concept on an iPhone" width="1440" height="810"><span class="hl"><b>03</b> Web app concept <i>&#8594;</i></span></a>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section aria-label="Results at a glance" style="position:relative;padding:0 72px">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px">
+      <sc-for list="{{tiles}}" as="m" hint-placeholder-count="4">
+        <div style="padding:24px 26px 22px;border-radius:12px;background:#FBF9F4;box-shadow:inset 0 0 0 1px rgba(30,42,68,0.10),0 18px 26px -18px rgba(23,25,31,0.4)">
+          <div style="font-size:54px;line-height:1;font-weight:600;letter-spacing:-0.04em;color:#1E2A44">{{m.big}}</div>
+          <div style="margin-top:10px;font-size:17px;font-weight:600;line-height:1.25">{{m.label}}</div>
+          <div style="margin-top:6px;font-size:14px;line-height:1.4;color:#4A4A46">{{m.ctx}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#5A564E">{{t.foot}}</div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="position:relative;padding:76px 72px 0">
+    <h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hProcess}}</h2>
+    <div style="margin-top:26px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:18px">
+      <div style="position:absolute;left:18px;right:18px;top:17px;height:2px;background:linear-gradient(90deg,#1E2A44,#B8893E)"></div>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+        <div style="position:relative">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1E2A44;color:#F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:14px;box-shadow:0 0 0 6px #E9E3D6">{{s.n}}</div>
+          <div style="margin-top:14px;font-size:19px;font-weight:600">{{s.title}}</div>
+          <div style="margin-top:6px;font-size:14.5px;line-height:1.45;color:#3E3E3A">{{s.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SKILL FILTER -->
+  <section style="position:relative;padding:76px 72px 0">
+    <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hSkills}}</h2>
+      <span style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22;transform:rotate(-1deg)">{{t.skillHint}}</span>
+    </div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+      <sc-for list="{{skills}}" as="k" hint-placeholder-count="9">
+        <button class="sk" aria-pressed="{{k.pressed}}" onClick="{{k.pick}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #1E2A44;background:{{k.bg}};color:{{k.fg}};font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;transition:background 0.2s,color 0.2s">
+          <span>{{k.label}}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0.75">{{k.count}}</span>
+        </button>
+      </sc-for>
+      <button class="sk" onClick="{{clear}}" style="min-height:44px;padding:0 14px;border:0;background:transparent;color:#5A564E;font-size:14px;text-decoration:underline;opacity:{{clearOp}}">{{t.clear}}</button>
+    </div>
+    <div style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;color:#4A4A46"><span style="color:#17191F;font-weight:500">{{t.tools}}</span> {{t.toolsList}}</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="position:relative;padding:84px 72px 0">
+    <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 30px"><h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hProjects}}</h2><span style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22;transform:rotate(-1deg)">{{t.stackHint}}</span></div>
+    <div style="display:flex;flex-direction:column;gap:200px;padding-bottom:80px">
+      <sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+        <span class="pa" id="p-{{p.idx}}" style="display:block;height:0;margin:0 0 -200px"></span>
+        <article class="proj" style="position:sticky;top:{{p.top}}px;z-index:{{p.z}};transform-origin:50% 0;transform:scale(var(--sc,1));filter:{{p.filt}};transition:filter 0.35s ease;min-height:712px;box-sizing:border-box;display:grid;grid-template-columns:560px minmax(0,1fr);column-gap:44px;padding:30px;border-radius:16px;background:#FBF9F4;box-shadow:inset 0 0 0 1px rgba(30,42,68,0.10),0 26px 40px -24px rgba(23,25,31,0.45)">
+          <div aria-hidden="true" style="position:absolute;inset:0;border-radius:16px;background:#17191F;opacity:var(--dk,0);pointer-events:none;z-index:3"></div>
+          <div>
+            <div style="position:relative;width:560px;height:340px;border-radius:12px;overflow:hidden;background:{{p.vbg}};box-shadow:inset 0 0 0 1px rgba(30,42,68,0.10)">
+              <sc-if value="{{p.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="pv" data-s="{{p.vsrc}}" data-p="{{p.vposter}}" autoplay muted loop playsinline preload="auto" aria-label="{{p.valt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{p.vfit}};background:{{p.vbg}}"></video></sc-if><sc-if value="{{p.a1}}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 303 214" aria-hidden="true"><rect width="303" height="214" fill="#FBF9F4"/><rect width="303" height="22" fill="#ECE7DC"/><circle cx="12" cy="11" r="3" fill="#C9C2B3"/><circle cx="23" cy="11" r="3" fill="#C9C2B3"/><circle cx="34" cy="11" r="3" fill="#C9C2B3"/><rect x="70" y="5" width="160" height="12" rx="6" fill="#FBF9F4"/><rect x="14" y="30" width="14" height="14" rx="3" fill="#1E2A44"/><rect x="36" y="35" width="70" height="5" rx="2" fill="#BFC5D2"/><rect x="14" y="54" width="176" height="104" rx="5" fill="#CFC8B8"/><path d="M40 138l30-34 24 26 18-16 36 24z" fill="#B7AF9E"/><circle cx="150" cy="78" r="9" fill="#E3DDCF"/><rect x="14" y="166" width="38" height="28" rx="3" fill="#DDD6C6"/><rect x="58" y="166" width="38" height="28" rx="3" fill="#DDD6C6"/><rect x="102" y="166" width="38" height="28" rx="3" fill="#DDD6C6"/><rect x="146" y="166" width="38" height="28" rx="3" fill="#DDD6C6"/><rect x="200" y="54" width="90" height="62" rx="6" fill="#FFFFFF" stroke="#D9D2C4"/><rect x="210" y="64" width="40" height="5" rx="2" fill="#BFC5D2"/><rect x="210" y="76" width="62" height="11" rx="2" fill="#1E2A44"/><rect x="210" y="95" width="70" height="14" rx="4" fill="#D2AB57"/><rect x="200" y="124" width="90" height="70" rx="6" fill="#EFE9DC"/><rect x="210" y="134" width="30" height="4" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="250" y="134" width="30" height="4" rx="2" fill="#BFC5D2"/><rect x="210" y="146" width="30" height="4" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="250" y="146" width="30" height="4" rx="2" fill="#BFC5D2"/><rect x="210" y="158" width="30" height="4" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="250" y="158" width="30" height="4" rx="2" fill="#BFC5D2"/><rect x="210" y="170" width="30" height="4" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="250" y="170" width="30" height="4" rx="2" fill="#BFC5D2"/></svg></sc-if><sc-if value="{{p.a2}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 303 214" aria-hidden="true"><rect width="303" height="214" fill="#EFE9DC"/><rect x="14" y="16" width="190" height="130" rx="6" fill="#FBF9F4" stroke="#D9D2C4"/><rect x="14" y="16" width="190" height="14" rx="6" fill="#ECE7DC"/><rect x="24" y="38" width="14" height="14" rx="3" fill="#1E2A44"/><rect x="130" y="43" width="20" height="4" rx="2" fill="#BFC5D2"/><rect x="156" y="43" width="20" height="4" rx="2" fill="#BFC5D2"/><rect x="24" y="60" width="170" height="52" rx="4" fill="#1E2A44"/><rect x="34" y="70" width="80" height="7" rx="2" fill="#F3EFE6"/><rect x="34" y="83" width="60" height="7" rx="2" fill="#F3EFE6"/><rect x="34" y="98" width="38" height="10" rx="3" fill="#D2AB57"/><rect x="24" y="120" width="52" height="20" rx="3" fill="#EFE9DC"/><rect x="82" y="120" width="52" height="20" rx="3" fill="#EFE9DC"/><rect x="140" y="120" width="52" height="20" rx="3" fill="#EFE9DC"/><rect x="150" y="146" width="20" height="14" fill="#C9C2B3"/><rect x="120" y="160" width="80" height="6" rx="3" fill="#C9C2B3"/><rect x="196" y="40" width="90" height="164" rx="14" fill="#1E2A44"/><rect x="201" y="48" width="80" height="148" rx="10" fill="#F8F5EE"/><rect x="209" y="56" width="12" height="12" rx="3" fill="#1E2A44"/><rect x="250" y="60" width="22" height="4" rx="2" fill="#BFC5D2"/><rect x="209" y="76" width="64" height="40" rx="4" fill="#1E2A44"/><rect x="215" y="83" width="40" height="5" rx="2" fill="#F3EFE6"/><rect x="215" y="93" width="30" height="5" rx="2" fill="#F3EFE6"/><rect x="215" y="103" width="22" height="8" rx="2" fill="#D2AB57"/><rect x="209" y="124" width="64" height="18" rx="3" fill="#EFE9DC"/><rect x="209" y="148" width="64" height="18" rx="3" fill="#EFE9DC"/><rect x="209" y="172" width="64" height="18" rx="3" fill="#EFE9DC"/><path d="M178 178l10-10m0 0h-8m8 0v8" stroke="#B8893E" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></sc-if><sc-if value="{{p.a3}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 303 214" aria-hidden="true"><rect width="303" height="214" fill="#EFE9DC"/><rect x="104" y="12" width="95" height="190" rx="16" fill="#1E2A44"/><rect x="109" y="21" width="85" height="172" rx="11" fill="#F8F5EE"/><path d="M118 52v-8h8M185 44h8v8M118 120v8h8M193 120v8h-8" stroke="#B8893E" stroke-width="2.4" fill="none" stroke-linecap="round" transform="translate(-8,0)"/><path d="M122 100l8-14q2-3 6-3h28q4 0 6 3l8 14q6 1 6 7v8q0 3-3 3h-5a7 7 0 0 1-14 0h-26a7 7 0 0 1-14 0h-5q-3 0-3-3v-8q0-6 6-7z" fill="#BFC5D2" transform="translate(-2,-4)"/><circle cx="138" cy="118" r="5" fill="#1E2A44" transform="translate(-2,-4)"/><circle cx="172" cy="118" r="5" fill="#1E2A44" transform="translate(-2,-4)"/><rect x="120" y="142" width="62" height="5" rx="2" fill="#1E2A44" opacity="0.55"/><path d="M122 168c8-12 12 8 20-2s10 8 18-2 8 6 18 0" stroke="#1E2A44" stroke-width="1.8" fill="none" stroke-linecap="round"/><line x1="120" y1="176" x2="184" y2="176" stroke="#BFC5D2" stroke-width="1.2"/><rect x="26" y="70" width="64" height="40" rx="8" fill="#FFFFFF" stroke="#D9D2C4"/><rect x="34" y="78" width="22" height="16" rx="2" fill="#BFC5D2"/><rect x="34" y="99" width="46" height="4" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="213" y="104" width="64" height="40" rx="8" fill="#FFFFFF" stroke="#D9D2C4"/><circle cx="231" cy="124" r="9" fill="#5E7058"/><path d="M226.5 124.5l3 3 5.5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="120" width="22" height="4" rx="2" fill="#1E2A44" opacity="0.5"/></svg></sc-if><sc-if value="{{p.a4}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 303 214" aria-hidden="true"><rect width="303" height="214" fill="#FBF9F4"/><circle cx="34" cy="34" r="14" fill="#1E2A44"/><circle cx="68" cy="34" r="14" fill="#B8893E"/><circle cx="102" cy="34" r="14" fill="#5E7058"/><circle cx="136" cy="34" r="14" fill="#8E452A"/><circle cx="170" cy="34" r="14" fill="#BFC5D2"/><text x="270" y="42" text-anchor="end" font-family="Space Grotesk,sans-serif" font-size="30" font-weight="600" fill="#1E2A44">Aa</text><rect x="20" y="66" width="86" height="26" rx="6" fill="#1E2A44"/><rect x="36" y="76" width="54" height="6" rx="2" fill="#F3EFE6"/><rect x="116" y="66" width="86" height="26" rx="6" fill="none" stroke="#1E2A44" stroke-width="1.8"/><rect x="132" y="76" width="54" height="6" rx="2" fill="#1E2A44"/><rect x="212" y="66" width="70" height="26" rx="6" fill="#EFE9DC"/><rect x="224" y="76" width="46" height="6" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="20" y="106" width="262" height="1" fill="#D9D2C4"/><rect x="20" y="122" width="40" height="8" rx="2" fill="#BFC5D2"/><rect x="20" y="138" width="40" height="8" rx="2" fill="#BFC5D2" opacity="0.7"/><rect x="20" y="154" width="40" height="8" rx="2" fill="#BFC5D2" opacity="0.45"/><rect x="72" y="118" width="100" height="46" rx="7" fill="#EFE9DC"/><rect x="82" y="128" width="50" height="6" rx="2" fill="#1E2A44" opacity="0.7"/><rect x="82" y="140" width="76" height="4" rx="2" fill="#BFC5D2"/><rect x="82" y="150" width="60" height="4" rx="2" fill="#BFC5D2"/><rect x="186" y="124" width="40" height="22" rx="11" fill="#5E7058"/><circle cx="215" cy="135" r="8" fill="#F3EFE6"/><rect x="238" y="124" width="22" height="22" rx="5" fill="#1E2A44"/><path d="M243 135l4 4 7-8" stroke="#F3EFE6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="186" y="164" width="96" height="22" rx="5" fill="none" stroke="#BFC5D2" stroke-dasharray="4 3"/></svg></sc-if><sc-if value="{{p.a5}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 303 214" aria-hidden="true"><rect width="303" height="22" fill="#ECE7DC"/><circle cx="12" cy="11" r="3" fill="#C9C2B3"/><circle cx="23" cy="11" r="3" fill="#C9C2B3"/><circle cx="34" cy="11" r="3" fill="#C9C2B3"/><rect x="70" y="5" width="160" height="12" rx="6" fill="#FBF9F4"/><rect x="16" y="34" width="16" height="16" rx="3" fill="#1E2A44"/><rect x="190" y="39" width="22" height="5" rx="2" fill="#BFC5D2"/><rect x="222" y="39" width="22" height="5" rx="2" fill="#BFC5D2"/><rect x="254" y="39" width="33" height="5" rx="2" fill="#BFC5D2"/><rect x="16" y="62" width="271" height="76" rx="5" fill="#1E2A44"/><rect x="30" y="76" width="112" height="9" rx="2" fill="#F3EFE6"/><rect x="30" y="91" width="84" height="9" rx="2" fill="#F3EFE6"/><rect x="30" y="112" width="52" height="14" rx="3" fill="#D2AB57"/><circle cx="228" cy="100" r="30" fill="#D2AB57" opacity="0.28"/><circle cx="250" cy="86" r="14" fill="#F3EFE6" opacity="0.22"/><rect x="16" y="150" width="83" height="50" rx="4" fill="#EFE9DC"/><rect x="110" y="150" width="83" height="50" rx="4" fill="#EFE9DC"/><rect x="204" y="150" width="83" height="50" rx="4" fill="#EFE9DC"/><rect x="24" y="158" width="40" height="5" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="118" y="158" width="40" height="5" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="212" y="158" width="40" height="5" rx="2" fill="#1E2A44" opacity="0.5"/><rect x="24" y="170" width="64" height="4" rx="2" fill="#BFC5D2"/><rect x="118" y="170" width="64" height="4" rx="2" fill="#BFC5D2"/><rect x="212" y="170" width="64" height="4" rx="2" fill="#BFC5D2"/><rect x="236" y="26" width="52" height="0" fill="none"/></svg></sc-if>
+              <sc-if value="{{p.chip}}" hint-placeholder-val="{{ true }}"><div style="position:absolute;right:14px;top:14px;padding:5px 12px;border-radius:999px;background:#F8F5EE;border:1.5px {{p.chipDash}} #1E2A44;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#1E2A44">{{p.chipText}}</div></sc-if>
+            </div>
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{p.skills}}" as="s" hint-placeholder-count="4">
+                <span style="padding:6px 12px;border-radius:999px;background:{{s.bg}};color:{{s.fg}};font-size:13px;font-weight:500;transition:background 0.2s,color 0.2s">{{s.label}}</span>
+              </sc-for>
+            </div>
+            <div style="margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#4A4A46">{{t.toolsShort}} {{p.tools}}</div>
+          </div>
+          <div style="min-width:0">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.16em;color:#7A5A22">{{p.n}} · {{p.label}}</div>
+            <h3 style="margin:10px 0 0;font-size:38px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">{{p.title}}</h3>
+            <div style="margin-top:10px;font-size:15px;line-height:1.45;color:#4A4A46">{{p.meta}}</div>
+            <div style="margin-top:22px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#8E452A;padding-top:3px">{{t.problem}}</div>
+                <div style="font-size:16px;line-height:1.5;color:{{p.phCol}}">{{p.problem}}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#1E2A44;padding-top:3px">{{t.solution}}</div>
+                <div style="font-size:16px;line-height:1.5;color:{{p.phCol}}">{{p.solution}}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#4E5C49;padding-top:3px">{{t.result}}</div>
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px">
+                    <sc-for list="{{p.results}}" as="r" hint-placeholder-count="3">
+                      <div style="padding:10px 16px 11px;border-radius:10px;background:{{r.bg}};border:1.5px {{r.dash}} {{r.bd}}">
+                        <div style="font-size:{{r.size}}px;line-height:1;font-weight:600;letter-spacing:-0.03em;color:{{r.fg}}">{{r.big}}</div>
+                        <div style="margin-top:6px;font-size:13px;line-height:1.3;color:#3E3E3A;max-width:190px">{{r.small}}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:10px;font-size:13px;line-height:1.45;color:#5A564E">{{p.note}}</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.06em;color:#5A564E">{{p.link}}</div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="position:relative;margin:84px 72px 0;padding:54px 56px;border-radius:18px;background:#1E2A44;color:#F4F1EC;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;box-shadow:0 30px 50px -26px rgba(14,21,48,0.8)">
+    <div>
+      <h2 style="margin:0;font-size:42px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">{{t.ctaH}}</h2>
+      <p style="margin:14px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:#D5DBE8">{{t.ctaP}}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:280px">
+      <a class="cta" href="mailto:Kishan.vithlani1102@gmail.com" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;background:#D2AB57;color:#1B1405;font-size:16px;font-weight:600">{{t.ctaMail}}</a>
+      <a class="cta" href="https://www.linkedin.com/in/kishan-vithlani-1102/" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;border:2px solid #F4F1EC;color:#F4F1EC;font-size:16px;font-weight:600">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 72px 60px;font-size:15px">
+    <a class="back" href="#" onClick="{{goBack}}" style="color:#1E2A44;font-weight:600;min-height:44px;display:flex;align-items:center">← {{t.back}}</a>
+    <span class="nxw" style="display:flex;align-items:center;gap:12px"><a class="nxt" href="#" data-next="1" style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22">{{t.next}}</a></span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+const COPY = {
+  back: "Back to the doors",
+  eyebrow: "DOOR 01 · UX/UI & PRODUCT",
+  h1: "UX/UI & Product Design, built on research and measured in results.",
+  lead: "Product Designer (UX/UI) at the world's leading online vehicle auction platform since 2023, with 6+ years of design experience. Below are five projects. Each one shows the problem, my solution and the result.",
+  cta1: "See the projects ↓", cta2: "Email me",
+  foot: "Mobile users, relative and rough figures: mobile relaunch versus before, measured within about a month. Conversion rose after the relaunch and may be partly due to it.",
+  hProcess: "How I work", hSkills: "Skills, and where I used them", skillHint: "Pick a skill, the projects light up.",
+  clear: "Show all", tools: "Tools:", toolsList: "Figma (components, variants, Auto Layout, prototyping, design tokens) · Adobe XD · Adobe Creative Cloud · Claude Design · Microsoft Clarity · GA4 · Jira · Confluence · Drupal · HTML, CSS, JavaScript",
+  toolsShort: "TOOLS:", hProjects: "Five projects, one story each", stackHint: "Scroll down: each project slides over the last one. Scroll up to unwrap.",
+  problem: "PROBLEM", solution: "SOLUTION", result: "RESULT",
+  ctaH: "Hiring for a Senior Product Designer or Senior UX/UI role?",
+  ctaP: "I design for the user and check it against the numbers. Write to me and we can talk about your product.",
+  ctaMail: "Kishan.vithlani1102@gmail.com",
+  next: "Next door: Growth & Data →"
+};
+const FACTS = ["6+ years designing", "M.Sc. Web Science", "Figma · Drupal · Jira"];
+const TILES = [
+  { big: "+40%", label: "Scroll depth", ctx: "Website relaunch, mobile users" },
+  { big: "+1 min", label: "Time on site", ctx: "Website relaunch, mobile users" },
+  { big: "≥10%", label: "Conversion up", ctx: "Returning members buying cars at auction" },
+  { big: "100%", label: "Lighthouse accessibility", ctx: "Website relaunch, ahead of the EAA" }
+];
+const STEPS = [
+  { title: "Research", text: "Talk to users, read the data, find what really blocks them." },
+  { title: "Define", text: "Write the problem down in one sentence before drawing." },
+  { title: "Design", text: "Flows, wireframes, then interface and interaction in Figma." },
+  { title: "Test", text: "Clickable prototypes, usability checks, accessibility checks." },
+  { title: "Hand off & measure", text: "Clean handoff to developers, then watch the numbers." }
+];
+const SKILLS = [
+  { id: "research", label: "User research & journey mapping" },
+  { id: "wire", label: "Wireframing & prototyping" },
+  { id: "ui", label: "UI & interaction design" },
+  { id: "system", label: "Design systems & components" },
+  { id: "resp", label: "Responsive & mobile-first" },
+  { id: "a11y", label: "Accessibility (WCAG, EAA)" },
+  { id: "data", label: "Data-informed design" },
+  { id: "handoff", label: "Developer handoff & Agile" },
+  { id: "cms", label: "CMS-ready design (Drupal)" }
+];
+const PH = "#8E452A";
+const PROJECTS = [
+  { n: "01", label: "WEB PLATFORM · BIDDING", title: "Vehicle detail page for an online auction platform", video: true, vsrc: '../assets/door-ux/lot-details.mp4', vposter: '../assets/door-ux/lot-details.jpg', vbg: '#EEF2FB', skills: ["ui", "resp"], tools: "Figma",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · redesign of the vehicle lot page, together with the team",
+    problem: "The old lot page held a lot of vehicle information, but none of it was easy to see, and users had to scroll a long way. To bid, they had to scroll back to the top after reading the details further down.",
+    solution: "Together with the team, we built the page around the bid: a sticky bidding box that follows the scroll, key details highlighted with icons, horizontal scrolling tables instead of long vertical lists, and a clear navigation path in the footer.",
+    results: [{ big: "More bids", small: "bidding always in reach" }, { big: "Better UX", small: "much less scrolling" }, { big: "Deeper views", small: "more lot details read" }],
+    note: "", link: "" },
+  { n: "02", label: "WEBSITE", title: "Website relaunch for a used and damaged car buying service", video: true, vsrc: '../assets/door-ux/website-then-now.mp4', vposter: '../assets/door-ux/website-then-now.jpg', vbg: '#ECFCF4', vfit: 'contain', valt: 'Then and now: the previous website on an old monitor and the relaunched website on a modern laptop, both scrolling',
+    skills: ["research", "ui", "system", "resp", "a11y", "data", "handoff", "cms"], tools: "Figma · Drupal · Microsoft Clarity · Jira",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · responsive, accessible pages and landing pages",
+    problem: "After the first relaunch, visitors still spent little time on the site. Microsoft Clarity showed why: oversized images, poor mobile optimisation, too much scrolling, unclear flows and hard back navigation.",
+    solution: "I reworked images and content and relaunched the mobile experience. I added reading time to blog posts and built reusable Drupal sections, so content creators can build pages without breaking the design. Builds are tested against Figma through Jira.",
+    results: [{ big: "+40%", small: "scroll depth" }, { big: "+1 min", small: "time on site" }, { big: "≥10%", small: "conversion, returning members buying cars" }],
+    note: "Accessibility and measurement details: see the Growth & Data door.", link: "Case study · soon" },
+  { n: "03", label: "WEB APP · CONCEPT", title: "Car-selling web app (concept)", video: true, vsrc: '../assets/door-ux/car-app.mp4', vposter: '../assets/door-ux/car-app.jpg', vbg: '#E3F3D9', vfit: 'contain', valt: 'The car-selling web app prototype on an iPhone, walking through ten screens from welcome to vehicle pick-up', chipText: "CONCEPT", chipDash: "dashed",
+    skills: ["research", "wire", "ui"], tools: "Figma",
+    meta: "Complete prototype designed in Figma · concept for a car buying service",
+    problem: "Selling a car meant manual signatures, document and vehicle checks by phone only, and a price based on what the seller said about the car. A market scan found nothing similar.",
+    solution: "A fully digital flow: the seller photographs the car, so the price can be checked against the pictures, and both sides sign the contract digitally.",
+    results: [{ big: "Concept", small: "a complete Figma prototype, never made live" }],
+    note: "A design concept that never went live, so there are no usage metrics. Screens are redrawn, with no real data.", link: "Prototype walk-through · soon" },
+  { n: "04", label: "DESIGN SYSTEM", title: "Design system and Figma library", video: true, vsrc: '../assets/door-ux/design-library.mp4', vposter: '../assets/door-ux/design-library.jpg', vfit: 'contain', vbg: '#F2EDE2', valt: 'The internal Brand Design Hub on a MacBook: graphic areas, brand and web design for the company\'s auction, car-buying and partner brands',
+    skills: ["system", "ui", "handoff", "cms"], tools: "Figma · Drupal · Jira",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · company-wide",
+    problem: "Several digital platforms had to look and behave the same way, and every new page risked drifting away from the design.",
+    solution: "I built the design system and a company-wide design library page, plus reusable Drupal sections for content creators. Builds are checked against Figma through Jira tickets.",
+    results: [{ big: "[number]", small: "Add one metric, if you have it, for example components or pages built from it", ph: true }],
+    note: "", link: "Case study · soon" },
+  { n: "05", label: "WEBSITE · LIVE", title: "Corporate website for a circular-economy materials marketplace", video: true, vsrc: '../assets/door-ux/materials-site.mp4', vposter: '../assets/door-ux/materials-site.jpg', vbg: '#E8EFF7', valt: 'The wireframe in Adobe XD, followed by the live website', chipText: "LIVE", chipDash: "solid",
+    skills: ["wire", "ui"], tools: "Adobe XD · Adobe Creative Cloud",
+    meta: "Working student, UX/UI design in online marketing · circular-economy marketplace for industrial by-products, Düsseldorf · 01/2021 – 11/2021",
+    problem: "The company needed a complete corporate website with a clear customer journey across all pages.",
+    solution: "I took it from wireframes through high-fidelity Adobe XD prototypes to go-live, and tuned the customer journey page by page.",
+    results: [{ big: "Live", small: "wireframe to go-live" }],
+    note: "", link: "" }
+];
+class Component extends DCLogic {
+  componentDidMount() {
+    this._on = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => { this._raf = 0; this.stack(); });
+    };
+    this._hero = (e) => {
+      const a = e.target.closest && e.target.closest('a.hc'); if (!a) return;
+      e.preventDefault();
+      const i = +a.getAttribute('data-t'), an = document.getElementById('p-' + i), card = document.querySelectorAll('.proj')[i];
+      if (!an || !card) return;
+      const stick = parseFloat(getComputedStyle(card).top) || 84;
+      const to = Math.max(0, an.getBoundingClientRect().top + window.scrollY - stick + 2), from = window.scrollY;
+      const done = () => { card.classList.remove('hit'); void card.offsetWidth; card.classList.add('hit'); };
+      if (this._mq && this._mq.matches) { window.scrollTo({ top: to, behavior: 'instant' }); done(); return; }
+      const dur = Math.min(1900, 900 + Math.abs(to - from) * 0.28), t0 = performance.now();
+      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const step = (now) => { const k = Math.min(1, (now - t0) / dur); window.scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' }); if (k < 1) requestAnimationFrame(step); else done(); };
+      requestAnimationFrame(step);
+    };
+    document.addEventListener('click', this._hero);
+    window.addEventListener('scroll', this._on, { passive: true });
+    window.addEventListener('resize', this._on);
+    this._on();
+    try {
+      this._mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this._rm = () => { Array.prototype.slice.call(document.querySelectorAll('video.pv')).forEach((v) => { if (this._mq.matches) v.pause(); else v.play().catch(() => {}); }); };
+      this._rm(); this._mq.addEventListener('change', this._rm);
+    } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { document.removeEventListener('click', this._hero); } catch (e) {}
+    window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on);
+    try { this._mq.removeEventListener('change', this._rm); } catch (e) {}
+  }
+  stack() {
+    const els = Array.prototype.slice.call(document.querySelectorAll('.proj'));
+    const vh = window.innerHeight || 900;
+    els.forEach((el, i) => {
+      const nx = els[i + 1]; let q = 0;
+      if (nx) {
+        const nt = nx.getBoundingClientRect().top;
+        const stuck = parseFloat(getComputedStyle(nx).top) || 84;
+        q = Math.max(0, Math.min(1, (vh - nt) / Math.max(1, vh - stuck)));
+      }
+      el.style.setProperty('--sc', (1 - 0.05 * q).toFixed(4));
+      el.style.setProperty('--dk', (0.2 * q).toFixed(3));
+    });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const f = s.f || '';
+    const sk = SKILLS.map((k) => {
+      const on = f === k.id;
+      return { ...k, count: PROJECTS.filter((p) => p.skills.includes(k.id)).length, pressed: on ? 'true' : 'false',
+        bg: on ? '#1E2A44' : 'transparent', fg: on ? '#F4F1EC' : '#1E2A44',
+        pick: () => this.setState({ f: on ? '' : k.id }) };
+    });
+    const projects = PROJECTS.map((p, idx) => {
+      const match = !f || p.skills.includes(f);
+      const ph = !!p.ph;
+      return {
+        ...p, idx: idx, hasVideo: !!p.video, vsrc: p.vsrc || '../assets/door-ux/lot-details.mp4', vposter: p.vposter || '../assets/door-ux/lot-details.jpg', vfit: p.vfit || 'cover', vbg: p.vbg || '#EFE9DC', valt: p.valt || 'Lot details page shown on a laptop and a phone, scrolling through the redesigned page with the sticky bidding box', a1: !!p.a1, a2: !!p.a2, a3: !!p.a3, a4: !!p.a4, a5: !!p.a5,
+        chip: !!p.chipText, chipDash: p.chipDash || 'solid',
+        top: 84 + idx * 12, z: idx + 1, filt: match ? 'none' : 'grayscale(1) contrast(0.85)',
+        phCol: ph ? PH : '#23262E',
+        skills: p.skills.map((id) => {
+          const sd = SKILLS.find((x) => x.id === id); const hit = f === id;
+          return { label: sd.label, bg: hit ? '#1E2A44' : 'rgba(30,42,68,0.08)', fg: hit ? '#F4F1EC' : '#1E2A44' };
+        }),
+        results: p.results.map((r) => ({ ...r,
+          bg: r.ph ? 'transparent' : 'rgba(30,42,68,0.06)', bd: r.ph ? PH : 'rgba(30,42,68,0.0)', dash: r.ph ? 'dashed' : 'solid',
+          fg: r.ph ? PH : '#1E2A44', size: String(r.big).length > 6 ? 24 : 38 }))
+      };
+    });
+    return {
+      goBack: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.parent.KV_closeDoor(); } catch (x) {} },
+      goNext: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.parent.KV_enterDoor(1); } catch (x) {} },
+      t: COPY, facts: FACTS.map((text) => ({ text })),
+      tiles: TILES, steps: STEPS.map((x, i) => ({ ...x, n: String(i + 1) })),
+      skills: sk, projects, clear: () => this.setState({ f: '' }), clearOp: f ? 1 : 0,
+      doorNav: [
+        { label: "UX/UI & Product", col: '#F4F1EC', bg: '#1E2A44', fw: 600 },
+        { label: "Growth & Data", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Graphic & Print", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Research", col: '#4A4A46', bg: 'transparent', fw: 500 }
+      ]
+    };
+  }
+}
+</script>
+
+<script src="./door-extras.js"></script>
+</body>
+</html>

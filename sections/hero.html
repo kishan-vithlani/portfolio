@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero prototype 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+#kvScr[data-off="1"]{opacity:0!important;transition:none!important}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fall{0%{transform:translate(-245px,-180px) rotate(70deg);opacity:0}8%{opacity:1}55%{transform:translate(0,0) rotate(-14deg)}68%{transform:translate(8px,-34px) rotate(-6deg)}82%{transform:translate(0,0) rotate(-14deg)}92%{transform:translate(0,-8px) rotate(-14deg)}100%{transform:translate(0,0) rotate(-14deg);opacity:1}}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,-3px)}75%{transform:translate(-2px,-1px)}100%{transform:translate(0,0)}}
+@keyframes scan{0%{transform:translateY(-8%)}100%{transform:translateY(108%)}}
+@keyframes bars{0%,100%{width:30%}50%{width:90%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes pulse{0%{transform:scale(0.92);opacity:0.9}100%{transform:scale(1.35);opacity:0}}
+.caret{display:inline-block;width:3px;margin-left:5px;animation:blink 1s steps(1) infinite;vertical-align:-0.1em}
+.lang button{min-width:44px;min-height:44px;border:0;background:transparent;font:500 14px 'IBM Plex Mono',monospace;color:inherit;opacity:0.65;border-radius:999px}
+.lang button[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,0.22)}
+.ring{animation:pulse 1.6s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.caret,.ring,.vid,.bar{animation:none !important}}
+</style>
+</helmet>
+<div id="heroRoot" onWheel="{{wheel}}" style="position:relative;width:1440px;height:810px;overflow:hidden;background:#0C1624;font-family:'Space Grotesk',sans-serif;color:#EEF0E9">
+
+  <!-- LAYER 1: WIREFRAME VIDEO (your clip, chalk render) -->
+  <video id="kvWire" src="../assets/hero-wire.mp4" muted playsinline preload="auto" aria-label="Wireframe film: Kishan typing at his laptop" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 50%;transform:translateX({{vx}}px) scale({{vs}})"></video>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,36,0.78) 0%,rgba(12,22,36,0) 26%,rgba(12,22,36,0) 72%,rgba(12,22,36,0.85) 100%);pointer-events:none"></div>
+
+
+  <div style="position:absolute;left:56px;right:56px;top:28px;display:flex;align-items:center;justify-content:space-between">
+    <div style="font-weight:600;font-size:17px">Kishan Vithlani</div>
+    <button onClick="{{skip}}" style="min-height:44px;padding:0 18px;border:1px solid #EEF0E9;border-radius:999px;background:transparent;font-size:14px;font-weight:500;color:#EEF0E9">{{t.skip}}</button>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:104px;text-align:center;font-size:56px;line-height:1.05;letter-spacing:-0.03em;font-weight:600;opacity:{{shhOp}};transition:opacity 0.6s;pointer-events:none">{{t.shh}}</div>
+
+  <div style="position:absolute;left:{{bx}}px;top:{{by}}px;width:104px;height:16px;opacity:{{ba}};transform:rotate({{br}}deg);transform-origin:50% 50%;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))">
+    <svg width="104" height="20" viewBox="0 0 176 34" style="position:absolute;left:0;top:-2px" aria-hidden="true">
+      <defs><linearGradient id="hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A60"/><stop offset=".42" stop-color="#E5432D"/><stop offset="1" stop-color="#B92F1D"/></linearGradient>
+      <linearGradient id="hF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5F7"/><stop offset=".5" stop-color="#AEB4BC"/><stop offset="1" stop-color="#7C828B"/></linearGradient>
+      <linearGradient id="hW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D6A6"/><stop offset="1" stop-color="#D9AE72"/></linearGradient>
+      <linearGradient id="hE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2D0"/><stop offset="1" stop-color="#E98BA3"/></linearGradient></defs>
+      <rect x="0" y="6.5" width="17" height="21" rx="5" fill="url(#hE)"/>
+      <rect x="17" y="4.5" width="17" height="25" fill="url(#hF)"/>
+      <path d="M22 4.5V29.5M27 4.5V29.5" stroke="#6f757d" stroke-width=".7" opacity=".6"/>
+      <rect x="34" y="5" width="100" height="24" rx="1.5" fill="url(#hB)"/>
+      <rect x="34" y="5" width="100" height="3.6" fill="#FFB09F" opacity=".55"/>
+      <rect x="34" y="25.6" width="100" height="3.4" fill="#7E1E10" opacity=".35"/>
+      <rect x="42" y="11.5" width="82" height="11" rx="2" fill="#FBEFD9"/>
+      <text x="83" y="19.4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="2" fill="#7E1E10">KV HB</text>
+      <polygon points="134,7 162,12.4 162,21.6 134,27" fill="url(#hW)"/>
+      <polygon points="161,12.5 176,17 161,21.5" fill="#34343b"/>
+    </svg>
+  </div>
+  <div style="position:absolute;left:900px;top:455px;width:360px;white-space:nowrap;font-family:Caveat,cursive;font-size:36px;line-height:1;color:#F2B35E;transform:rotate(-4deg);pointer-events:none;opacity:{{psstOp}};transition:opacity 0.5s">{{t.hint}}</div>
+  <div style="position:absolute;left:947px;top:503px;width:130px;height:130px;display:{{hotDisp}}">
+    <div class="ring" style="position:absolute;inset:0;border:2px solid #F2B35E;border-radius:50%"></div>
+    <button onClick="{{pickBrush}}" aria-label="{{t.brushAria}}" style="position:absolute;inset:0;border:0;background:transparent;border-radius:50%"></button>
+  </div>
+  <div style="position:absolute;left:56px;bottom:40px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#D5DBE8">{{t.eyebrow}}</div>
+
+  <!-- LAYER 2: COLOUR VIDEO, painted in from the brush -->
+  <div style="position:absolute;inset:0;clip-path:{{clip}};background:#0C1624">
+    <div style="position:absolute;inset:0;transform:perspective(1400px) translateX({{camX}}px) rotateY({{camD}}deg) scale(1.05);transition:{{camT}}">
+      <video id="kvCol" src="../assets/hero-colour.mp4" muted playsinline preload="auto" aria-label="Film: Kishan turns his chair and smiles" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 50%;transform:translateX({{vx}}px) scale({{vs}})"></video>
+      <div style="position:absolute;inset:0;transform-origin:0 50%;transform:translateX({{vx}}px) scale({{vs}});pointer-events:none">
+        <canvas id="kvScr" width="364" height="282" aria-hidden="true" style="position:absolute;left:699px;top:317px;width:182px;height:141px;opacity:{{scrOp}};transition:opacity .6s;mix-blend-mode:multiply;filter:blur(.45px)"></canvas>
+      </div>
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,36,0) 45%,rgba(12,22,36,0.72) 72%,rgba(12,22,36,0.88) 100%);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,36,0.55) 0%,rgba(12,22,36,0) 18%,rgba(12,22,36,0) 80%,rgba(12,22,36,0.6) 100%);pointer-events:none"></div>
+
+    <!-- drag layer: turn the chair -->
+    <div onMouseDown="{{dragStart}}" onMouseMove="{{dragMove}}" onMouseUp="{{dragEnd}}" onMouseLeave="{{dragEnd}}" onTouchStart="{{dragStart}}" onTouchMove="{{dragMove}}" onTouchEnd="{{dragEnd}}" style="position:absolute;left:0;top:90px;width:820px;bottom:90px;cursor:grab;touch-action:pan-y"></div>
+
+
+    <div style="position:absolute;left:56px;right:56px;top:28px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-weight:600;font-size:17px;color:#F1EEE8">Kishan Vithlani</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500">
+        <a href="#work" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#F1EEE8">{{t.work}}</a>
+        <a href="#journey" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#F1EEE8">{{t.journey}}</a>
+        <a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:#F1EEE8">{{t.contact}}</a>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:930px;top:150px;width:460px;display:flex;flex-direction:column;gap:14px;color:#F1EEE8">
+      <div style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;background:rgba(216,184,119,0.16);border:1px solid rgba(216,184,119,0.55);color:#E8D2A0;padding:7px 13px;border-radius:999px">{{t.eyebrow2}}</div>
+      <div style="font-size:46px;line-height:1.05;letter-spacing:-0.03em;font-weight:600;min-height:100px"><sc-for list="{{w1}}" as="w" hint-placeholder-count="4"><span style="display:inline-block;margin-right:0.26em;opacity:{{w.op}};transform:translateY({{w.ty}}px);filter:blur({{w.bl}}px);transition:opacity 0.6s ease,transform 0.7s cubic-bezier(.2,.7,.2,1),filter 0.6s ease">{{w.t}}</span></sc-for></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#C9CFDB;min-height:28px"><span style="display:inline-block;opacity:{{o2}};transform:translateY({{ty2}}px);filter:blur({{bl2}}px);transition:opacity 0.7s ease,transform 0.8s cubic-bezier(.2,.7,.2,1),filter 0.7s ease">{{t.l2}}</span></div>
+      <div style="font-size:34px;line-height:1.1;letter-spacing:-0.02em;font-weight:600;color:#E3C688;min-height:40px">{{role}}<span class="caret" style="height:32px;background:#E3C688;display:{{c3}}"></span></div>
+      <p style="margin:4px 0 0;font-size:17px;line-height:1.55;color:#D5DBE8;max-width:460px">{{t.line}}</p>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <a href="#work" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;background:#D8B877;color:#1B1F2A;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap">{{t.ctaWork}}</a>
+        <a href="#cv" style="display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:10px;border:1.5px solid #F1EEE8;color:#F1EEE8;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap">{{t.ctaCv}}</a>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:56px;bottom:118px;display:flex;align-items:center;gap:12px">
+      <div style="font-family:Caveat,cursive;font-size:28px;line-height:1;color:#E3C688;transform:rotate(-2deg);opacity:{{dragHintOp}};transition:opacity 0.5s">{{t.drag}}</div>
+    </div>
+    <button onClick="{{scrollGo}}" aria-label="{{t.scrollAria}}" style="opacity:{{scrollOp}};transition:opacity 0.6s;position:absolute;left:0;right:0;margin:0 auto;width:420px;bottom:22px;min-height:44px;border:0;background:transparent;color:#E3C688;font-family:Caveat,cursive;font-size:28px;line-height:1;animation:bob 2.2s ease-in-out infinite">{{t.scroll}} ↓</button>
+  </div>
+
+  <!-- WIREFRAME OF THE CURRENT SCREEN: only while the pencil is held -->
+  <div style="position:absolute;inset:0;opacity:{{skOp}};transition:opacity 0.3s ease;pointer-events:none;background:#0C1624;overflow:hidden">
+    <video id="kvSk" src="../assets/hero-sketch.mp4" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 50%;transform:translateX({{vx}}px) scale({{vs}})"></video>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,36,0) 50%,rgba(12,22,36,0.7) 74%,rgba(12,22,36,0.85) 100%)"></div>
+    <div style="position:absolute;left:56px;right:56px;top:28px;display:flex;align-items:center;justify-content:space-between;color:#EEF0E9"><div style="font-weight:600;font-size:17px">Kishan Vithlani</div><div style="display:flex;gap:28px;font-size:15px;font-weight:500"><span>{{t.work}}</span><span>{{t.journey}}</span><span>{{t.contact}}</span></div></div>
+    <div style="position:absolute;left:930px;top:150px;width:460px;display:flex;flex-direction:column;gap:14px;color:#EEF0E9">
+      <div style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;border:1.5px dashed rgba(238,240,233,0.7);padding:7px 13px;border-radius:999px">{{t.eyebrow2}}</div>
+      <div style="font-size:46px;line-height:1.05;letter-spacing:-0.03em;font-weight:600;min-height:100px">{{sl1}}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:#C9CFDB;min-height:28px">{{sl2}}</div>
+      <div style="font-size:34px;line-height:1.1;letter-spacing:-0.02em;font-weight:600;color:#F2B35E;min-height:40px">{{role}}</div>
+      <div style="height:7px;width:420px;background:repeating-linear-gradient(90deg,rgba(238,240,233,0.5) 0 6px,transparent 6px 10px)"></div>
+      <div style="height:7px;width:360px;background:repeating-linear-gradient(90deg,rgba(238,240,233,0.5) 0 6px,transparent 6px 10px)"></div>
+      <div style="display:flex;gap:12px;margin-top:8px"><div style="min-height:52px;padding:0 24px;border:1.5px dashed #EEF0E9;border-radius:10px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;white-space:nowrap">{{t.ctaWork}}</div><div style="min-height:52px;padding:0 22px;border:1.5px dashed #EEF0E9;border-radius:10px;display:inline-flex;align-items:center;font-size:16px;white-space:nowrap">{{t.ctaCv}}</div></div>
+    </div>
+  </div>
+
+  <!-- PENCIL: press and hold -->
+  <div style="position:absolute;left:56px;bottom:36px;display:{{penDisp}};align-items:center;gap:14px">
+    <button aria-label="{{t.pencilAria}}" aria-pressed="{{penOn}}" onMouseDown="{{penDown}}" onMouseUp="{{penUp}}" onMouseLeave="{{penUp}}" onTouchStart="{{penDown}}" onTouchEnd="{{penUp}}" onKeyDown="{{penKeyDown}}" onKeyUp="{{penKeyUp}}" style="width:64px;height:64px;border-radius:50%;border:0;background:#F2B35E;box-shadow:0 10px 24px -6px rgba(0,0,0,0.6),0 0 0 6px {{penRing}};display:flex;align-items:center;justify-content:center">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B1F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
+    </button>
+    <div style="font-family:Caveat,cursive;font-size:28px;line-height:1;color:#E3C688;transform:rotate(-3deg)">{{t.pencilHint}}</div>
+  </div>
+
+  <button onClick="{{replay}}" style="position:absolute;right:20px;bottom:16px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #7A86A6;background:rgba(12,22,36,0.85);color:#EEF0E9;font:500 13px 'IBM Plex Mono',monospace">{{t.replay}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startStage":{"editor":"enum","options":["wire","fall","color","back"],"default":"wire"},"instant":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":810}}'>
+const COPY_EN = {
+  l1: "Hi, I'm Kishan Vithlani.",
+  l2: "I am a creative",
+  seq: ["Product Designer (UX/UI)", "User Experience Designer", "User Interface Designer", "Growth Designer", "Graphic Designer", "Product Designer (UX/UI)"],
+  t: {
+    shh: "Shh. He is in the zone.", skip: "Skip intro", hint: "psst, pick up the pencil", brushAria: "Pick up the pencil to start the colour version",
+    eyebrow: "THE DESIGNER BEHIND THE SCREEN", eyebrow2: "DESIGNING SINCE 2017",
+    work: "Work", journey: "Journey", contact: "Contact", replay: "↻ replay demo",
+    line: "I don't stop at launch. I watch what people actually do, then improve it.",
+    ctaWork: "View Selected Work", ctaCv: "Download CV",
+    l2: "I am a creative", pencilHint: "hold for the wireframe", pencilAria: "Hold to see this screen as a wireframe sketch",
+    drag: "drag to nudge the camera angle", scroll: "scroll down, he gets back to work", scrollAria: "Scroll down to the doors"
+  }
+};
+const COPY_DE = {
+  l1: "Hallo, ich bin Kishan Vithlani.",
+  l2: "Ich arbeite als",
+  seq: ["Product Designer (UX/UI)", "User Experience Designer", "User Interface Designer", "Growth Designer", "Graphic Designer", "Product Designer (UX/UI)"],
+  line2: "Ich höre nicht beim Launch auf. Ich beobachte, was Menschen wirklich tun, und verbessere dann weiter.",
+  tail: "Recherche, Wireframes, Prototypen, Tests, Iteration.",
+  t: {
+    shh: "Pst. Er ist gerade im Flow.", skip: "Intro überspringen", hint: "psst, nehmen Sie den Stift", brushAria: "Stift aufnehmen, um die farbige Version zu starten",
+    eyebrow: "DER DESIGNER HINTER DEM BILDSCHIRM", eyebrow2: "DESIGN SEIT 2017",
+    work: "Projekte", journey: "Werdegang", contact: "Kontakt",
+    line: "Ich höre nicht beim Launch auf. Ich beobachte, was Menschen wirklich tun, und verbessere dann weiter.",
+    ctaWork: "Projekte ansehen", ctaCv: "Lebenslauf laden",
+    l2: "Ich arbeite als", pencilHint: "zum Wireframe gedrückt halten", pencilAria: "Gedrückt halten, um diesen Bildschirm als Wireframe-Skizze zu sehen",
+    drag: "ziehen, um den Kamerawinkel zu verändern", scroll: "weiterscrollen, dann macht er sich wieder an die Arbeit", scrollAria: "Nach unten scrollen zu den Türen",
+    replay: "↻ Demo wiederholen"
+  }
+};
+const LANG = () => { try { return (window.parent && window.parent.KV_LANG) || window.KV_LANG || 'de'; } catch (e) { return window.KV_LANG || 'de'; } };
+const LC = () => LANG() === 'en' ? COPY_EN : COPY_DE;
+// Clip map (seconds): typing 0-3.4 | turn to camera 3.5-4.9 | smile 4.9-5.45 | turn back 6.0-7.2 | typing again 7.4-9.9
+// Clip map v2 (seconds, kv_colour8): original take 0-10.0 | headphones-down typing loop 17.54-31.04 | headphones-on typing loop 10.0-16.75
+const T = { typeA: 17.5417, typeB: 31.0417, turnFrom: 1.92, smile: 5.79, hpAt: 9.5833, hpA: 10.0, hpB: 16.75 };
+const HEAD = { x: 693, y: 352 };          // head centre on the 1440x810 stage
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ease = (k) => k * k * (3 - 2 * k);
+const WOB = [0, 34, -18, 40, -30, 22, -36, 28, -14, 30, -22, 12];
+class Component extends DCLogic {
+  componentDidMount() { this._tok = 0; this._rt = 0; this._it = 0; this._seg = null; this._mode = 'wire'; this.driver(); this.start(); }
+  componentWillUnmount() { this._tok = -1; this._it = -1; this._dead = true; }
+  stage() { return (this.state && this.state.stage) || 'wire'; }
+  vw() { return document.getElementById('kvWire'); }
+  vc() { return document.getElementById('kvCol'); }
+  reduce() { return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  stageScale() { const el = document.getElementById('heroRoot'); const r = el ? el.getBoundingClientRect() : null; return r ? { k: (r.width / 1440) || 1, l: r.left, t: r.top } : { k: 1, l: 0, t: 0 }; }
+  driver() {
+    const tick = () => {
+      if (this._dead) return;
+      const seg = this._seg, v = seg && seg.v;
+      if (v && v.readyState >= 2) {
+        if (seg.mode === 'loop' && v.currentTime >= seg.to) { v.currentTime = seg.from; }
+        else if (seg.mode === 'once' && v.currentTime >= seg.to) {
+          try { v.pause(); } catch (e) {}
+          const cb = seg.cb; this._seg = null; if (cb) cb();
+        }
+      }
+      if (v && this._cues) { for (const q of this._cues) { if (!q.d && v === q.v && v.currentTime >= q.t) { q.d = 1; q.fn(); } } }
+      if (this._pen) { const vc = this.vc(), sk = document.getElementById('kvSk'); if (vc && sk) { if (Math.abs(sk.currentTime - vc.currentTime) > 0.12) { try { sk.currentTime = vc.currentTime; } catch (e) {} } if (!vc.paused && sk.paused) { try { sk.play(); } catch (e) {} } if (vc.paused && !sk.paused) { try { sk.pause(); } catch (e) {} } } }
+      { const cv = document.getElementById('kvScr'), vc = this.vc(); if (cv && vc) { const t = vc.currentTime; const off = (t > 1.95 && t < 9.9) || vc.readyState < 2; if (off !== (cv.dataset.off === '1')) cv.dataset.off = off ? '1' : '0'; } }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  async whenReady(v) { for (let i = 0; i < 80 && v && v.readyState < 2; i++) await sleep(100); return v; }
+  async playSeg(v, from, to, mode, cb) {
+    if (!v) return;
+    await this.whenReady(v);
+    try { v.currentTime = from; } catch (e) {}
+    this._seg = { v, from, to, mode, cb };
+    try { await v.play(); } catch (e) {}
+  }
+  seekPause(v, t) { if (!v) return; this._seg = null; try { v.pause(); v.currentTime = t; } catch (e) {} }
+  anim(ms, fn) {
+    return new Promise((res) => {
+      const st = Date.now();
+      const step = () => {
+        if (this._dead) return res();
+        const k = Math.min(1, (Date.now() - st) / ms);
+        fn(k);
+        if (k < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  // the brush really falls out of the laptop screen, bounces and settles on the desk
+  async dropBrush(tokIt) {
+    const X0 = 715, Y0 = 376, X1 = 960, Y1 = 560;
+    await this.anim(1000, (k) => {
+      this.setState({ bx: X0 + (X1 - X0) * k, by: Y0 + (Y1 - Y0) * k * k, br: 80 + (-14 - 80) * ease(k), ba: Math.min(1, k / 0.12) });
+    });
+    await this.anim(420, (k) => { this.setState({ bx: X1, by: Y1 - 40 * 4 * k * (1 - k), br: -14 + 10 * Math.sin(k * Math.PI) }); });
+    await this.anim(260, (k) => { this.setState({ by: Y1 - 9 * 4 * k * (1 - k), br: -14 }); });
+    this.setState({ by: Y1, br: -14, ba: 1 });
+  }
+  async start() {
+    const it = ++this._it;
+    const alive = () => it === this._it;
+    const ss = this.props.startStage;
+    const vw = this.vw(), vc = this.vc();
+    await this.whenReady(vw); await this.whenReady(vc);
+    this.setState({ bx: 960, by: 560, br: -14, ba: 0, wipe: 0, gw: 0, g2: false, role: '' });
+    if (ss && ss !== 'wire') {
+      if (ss === 'fall') { this.setState({ stage: 'fall', psst: true, ba: 1, loopDone: false, face: false }); this.seekPause(vw, 1.6); }
+      else if (ss === 'color') { this.setState({ stage: 'color', psst: true, wipe: 1, loopDone: false, face: true }); this._mode = 'face'; this.seekPause(vc, 5.79); this.showAll(); this.setState({ faced: true }); }
+      else { this.setState({ stage: 'color', psst: true, wipe: 1, loopDone: true, face: false }); this._mode = 'work'; this.seekPause(vc, 9.5833); this.showAll(); this.setState({ work: true }); }
+      return;
+    }
+    this._mode = 'wire';
+    this.setState({ stage: 'wire', psst: false, loopDone: false, face: false });
+    if (this.reduce()) { this.seekPause(vw, 1.6); this.setState({ stage: 'fall', psst: true, ba: 1 }); return; }
+    if (vw) { vw.loop = true; try { vw.currentTime = 0; await vw.play(); } catch (e) {} }
+    await sleep(2600); if (!alive()) return;
+    this.setState({ stage: 'fall' });
+    await this.dropBrush(it); if (!alive()) return;
+    await sleep(500); if (!alive()) return;
+    this.setState({ psst: true });
+  }
+  async toColour() {
+    const s = this.stage();
+    if (s === 'color') return;
+    const vw = this.vw(), vc = this.vc();
+    const t0 = 1.0;
+    this.setState({ stage: 'color', ba: 0, psst: false, gw: 0, g2: false, role: '', typing: false, work: false });
+    this._mode = 'turning';
+    if (vw) { try { vw.pause(); } catch (e) {} }
+    this._seg = null;
+    this.anim(this.reduce() ? 1 : 3000, (k) => this.setState({ wipe: ease(k) }));
+    if (this.reduce()) { this.seekPause(vc, 10.0); this._mode = 'work'; this.showAll(); this.setState({ work: true }); return; }
+    // v2: he keeps typing while the titles run once; then he turns, smiles and waits; scrolling sends him back to work with headphones on
+    this._faced = false; this._left = false; this._busy = false;
+    this._cues = null;
+    this._mode = 'work'; this.setState({ work: true });
+    this.playSeg(vc, T.typeA, T.typeB, 'loop');
+    this.greet();
+    await sleep(1600);
+    this.typeRoles();
+  }
+  showAll() { this._scrRun = (this._scrRun || 0) + 1; setTimeout(() => this.scrStatic(), 60); const c = LC(); this.setState({ gw: 99, g2: true, role: c.seq[c.seq.length - 1], typing: false }); }
+  // the greeting rises in word by word while he is already turning (no typewriter, he is not typing)
+  async greet() {
+    const tok = ++this._tok;
+    const alive = () => tok === this._tok;
+    const c = LC(), n = c.l1.split(' ').length;
+    for (let i = 1; i <= n; i++) { if (!alive()) return; this.setState({ gw: i }); await sleep(200); }
+    await sleep(250); if (!alive()) return;
+    this.setState({ g2: true });
+  }
+  animateTo(t1, ms, done) {
+    const vc = this.vc(); if (!vc) return;
+    this._seg = null; try { vc.pause(); } catch (e) {}
+    const t0 = vc.currentTime, st = Date.now();
+    const step = () => {
+      if (this._dead || this._drag) return;
+      const k = Math.min(1, (Date.now() - st) / ms);
+      try { vc.currentTime = t0 + (t1 - t0) * ease(k); } catch (x) {}
+      if (k < 1) requestAnimationFrame(step); else if (done) done();
+    };
+    requestAnimationFrame(step);
+  }
+  // ---- laptop screen: a document that is typed while he types (texture, not meant to be read)
+  scrDraw(caret) {
+    const cv = document.getElementById('kvScr'); if (!cv) return;
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const txt = this._scrT || '', x0 = 26, maxW = W - 2 * x0 - 6;
+    let y = 46, x = x0, lineH = 13.5, caretX = x0, caretY = y;
+    g.textBaseline = 'alphabetic';
+    const lines = txt.split('\n');
+    lines.forEach((ln, li) => {
+      const title = li === 0;
+      g.font = (title ? '700 15px' : '400 9.5px') + ' Arial, Helvetica, sans-serif';
+      g.fillStyle = title ? 'rgba(22,34,58,0.5)' : 'rgba(34,50,78,0.4)';
+      const words = ln.split(' '); let cur = '';
+      const flush = (t) => { g.fillText(t, x0, y); caretX = x0 + g.measureText(t).width; caretY = y; };
+      if (!ln.length) { caretX = x0; caretY = y; }
+      words.forEach((w, wi) => {
+        const t = cur ? cur + ' ' + w : w;
+        if (g.measureText(t).width > maxW && cur) { flush(cur); y += title ? 20 : lineH; cur = w; } else cur = t;
+      });
+      if (cur) flush(cur);
+      if (li < lines.length - 1) y += title ? 22 : lineH;
+    });
+    if (caret) { g.fillStyle = 'rgba(20,30,50,0.9)'; g.fillRect(Math.round(caretX + 1), caretY - (this._scrT && this._scrT.indexOf('\n') < 0 ? 13 : 9), 1.2, this._scrT && this._scrT.indexOf('\n') < 0 ? 16 : 11); }
+  }
+  scrText() { const c = LC(), de = LANG() !== 'en'; return c.seq[0] + '\n\n' + (de ? c.line2 : 'I don\u2019t stop at launch. I watch what people actually do, then improve it.') + '\n\n\u2022 User experience designer\n\u2022 User interface designer\n\u2022 Growth designer\n\u2022 Graphic designer\n\n' + (de ? c.tail : 'Research, wireframes, prototypes, testing, iteration.'); }
+  scrStatic() { this._scrOn = false; this._scrT = this.scrText(); this.scrDraw(true); }
+  async scrType(alive) {
+    const full = this.scrText(); this._scrT = ''; this._scrOn = true;
+    const me = this._scrRun = (this._scrRun || 0) + 1;
+    this.scrDraw(true);
+    for (let i = 1; i <= full.length; i++) {
+      if (!alive() || me !== this._scrRun) return;
+      this._scrT = full.slice(0, i); this.scrDraw(true);
+      const ch = full[i - 1];
+      await sleep(ch === ' ' ? 90 + Math.random() * 90 : ch === '\n' ? 260 : 38 + Math.random() * 40);
+    }
+    // finished: caret keeps blinking until typing ends
+    let on = true;
+    while (alive() && me === this._scrRun) { on = !on; this.scrDraw(on); await sleep(520); }
+    this._scrT = full; this.scrDraw(false);
+  }
+  // the job titles type and erase once, and stop on "Graphic Designer"; then he turns to the audience
+  async typeRoles() {
+    const tok = ++this._rt;
+    const alive = () => tok === this._rt;
+    const list = LC().seq;
+    this.setState({ role: '', typing: true });
+    this.scrType(alive);
+    await sleep(400);
+    for (let n = 0; n < list.length; n++) {
+      const word = list[n];
+      for (let i = 1; i <= word.length; i++) { if (!alive()) return; this.setState({ role: word.slice(0, i) }); await sleep(55); }
+      if (n === list.length - 1) break;
+      await sleep(1300); if (!alive()) return;
+      for (let i = word.length - 1; i >= 0; i--) { if (!alive()) return; this.setState({ role: word.slice(0, i) }); await sleep(28); }
+      await sleep(250);
+    }
+    if (!alive()) return;
+    await sleep(900); if (!alive()) return;
+    this.setState({ typing: false });
+    this.faceAudience();
+  }
+  // typing stops, he rotates the chair to the audience, smiles and holds until the visitor scrolls
+  faceAudience() {
+    const vc = this.vc(); if (!vc) return;
+    this._busy = true; this._mode = 'turning'; this.setState({ work: false });
+    this.playSeg(vc, T.turnFrom, T.smile, 'once', () => { this._faced = true; this._busy = false; this._mode = 'face'; this.setState({ faced: true, work: true }); });
+  }
+  // scrolled on: chair turns back, headphones go on, back to typing
+  async leave() {
+    if (!this._faced || this._busy || this._left) return;
+    this._left = true; this._busy = true; this._mode = 'turning';
+    this.setState({ faced: false, work: false });
+    const vc = this.vc(); const final = LC().seq[LC().seq.length - 1];
+    this.playSeg(vc, T.smile, T.hpAt, 'once', () => { this._busy = false; this._mode = 'done'; this.setState({ work: true }); });
+    const cur = (this.state && this.state.role) || '';
+    const tok = ++this._rt; const alive = () => tok === this._rt;
+    if (cur !== final) {
+      for (let i = cur.length - 1; i >= 0; i--) { this.setState({ role: cur.slice(0, i) }); await sleep(18); }
+      for (let i = 1; i <= final.length; i++) { if (!alive()) return; this.setState({ role: final.slice(0, i) }); await sleep(30); }
+    }
+  }
+  renderVals() {
+    const s = this.state || {};
+    const st = this.stage();
+    const c = LC();
+    window.__kvRerender = () => this.setState({ _lg: (this._lgn = (this._lgn || 0) + 1) });
+    const colour = st === 'color';
+    const clientX = (e) => (e && e.touches && e.touches[0]) ? e.touches[0].clientX : (e ? e.clientX : 0);
+    const p = s.wipe === undefined ? 0 : s.wipe;
+    const cc = -320 + p * 2500;
+    const pts = ['-10px -30px'];
+    for (let k = 0; k < WOB.length; k++) { const y = -30 + k * 80; pts.push(Math.round(cc - 0.55 * y + WOB[k]) + 'px ' + y + 'px'); }
+    pts.push('-10px 900px');
+    const gw = s.gw === undefined ? 0 : s.gw;
+    const words = c.l1.split(' ');
+    const g2 = !!s.g2;
+    const pen = !!s.pen;
+    const penDown = () => {
+      if (this.stage() !== 'color') return;
+      this._pen = true; this.setState({ pen: true });
+      const vc = this.vc(), sk = document.getElementById('kvSk');
+      if (vc && sk) { try { sk.currentTime = vc.currentTime; if (!vc.paused) sk.play(); } catch (e) {} }
+    };
+    const penUp = () => {
+      if (!this._pen) return;
+      this._pen = false; this.setState({ pen: false });
+      const sk = document.getElementById('kvSk'); if (sk) { try { sk.pause(); } catch (e) {} }
+    };
+    return {
+      t: c.t,
+      w1: words.map((w, i) => ({ t: w, op: i < gw ? 1 : 0, ty: i < gw ? 0 : 16, bl: i < gw ? 0 : 6 })),
+      o2: g2 ? 1 : 0, ty2: g2 ? 0 : 12, bl2: g2 ? 0 : 5,
+      sl1: gw >= words.length ? c.l1 : '', sl2: g2 ? c.l2 : '',
+      role: s.role === undefined ? '' : s.role,
+      c3: s.typing ? 'inline-block' : 'none',
+      clip: p >= 1 ? 'none' : 'polygon(' + pts.join(',') + ')',
+      shhOp: st === 'wire' ? 1 : 0,
+      bx: s.bx === undefined ? 960 : s.bx, by: s.by === undefined ? 560 : s.by, br: s.br === undefined ? -14 : s.br, ba: s.ba === undefined ? 0 : s.ba,
+      psstOp: (s.psst && st === 'fall') ? 1 : 0,
+      hotDisp: (s.psst && st === 'fall') ? 'block' : 'none',
+      vx: -100 * p, vs: 1 + 0.08 * p,
+      camD: s.camD || 0, camX: s.camX || 0, camT: s.camT || 'none',
+      scrollOp: s.faced ? 1 : 0,
+      scrOp: (colour && s.work && !s.faced) ? 1 : 0,
+      dragHintOp: (colour && p >= 1 && s.work) ? 1 : 0,
+      skOp: (colour && pen) ? 1 : 0,
+      penDisp: 'none',
+      penOn: pen ? 'true' : 'false',
+      penRing: pen ? 'rgba(242,179,94,0.5)' : 'rgba(242,179,94,0)',
+      penDown, penUp,
+      penKeyDown: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) { if (e.preventDefault) e.preventDefault(); penDown(); } },
+      penKeyUp: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) penUp(); },
+      noop: () => {},
+      pickBrush: () => this.toColour(),
+      skip: () => this.toColour(),
+      wheel: (e) => { if (this.stage() === 'color' && e && e.deltaY > 0) this.leave(); },
+      scrollGo: () => this.leave(),
+      dragStart: (e) => { if (this.stage() !== 'color') return; this._drag = true; this._x0 = clientX(e); this.setState({ camT: 'none' }); },
+      dragMove: (e) => {
+        if (!this._drag) return;
+        const sc = this.stageScale();
+        const q = Math.min(1, Math.max(-1, (clientX(e) - this._x0) / sc.k / 260));
+        this.setState({ camD: q * 3.2, camX: q * -14 });
+      },
+      dragEnd: () => { if (!this._drag) return; this._drag = false; this.setState({ camD: 0, camX: 0, camT: 'transform 0.9s cubic-bezier(0.3,0.7,0.2,1)' }); },
+      replay: () => { this._seg = null; this._drag = false; this._mode = 'wire'; this.setState({ role: '', typing: false, gw: 0, g2: false, work: false, pen: false, psst: false, face: false, stage: 'wire', wipe: 0, ba: 0 }); this._tok++; this._rt++; this._stop = false; this._pen = false; this._cues = null; this._faced = false; this._left = false; this._busy = false; this.setState({ faced: false }); this.start(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

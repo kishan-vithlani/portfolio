@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer: Let us talk, same desk, press the lamp switch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.lnk:hover{color:#8E452A}
+.btn:focus-visible,.pen:focus-visible,.chain:focus-visible,.stamp:focus-visible,.x:focus-visible,.scrbtn:focus-visible,a:focus-visible{outline:3px solid #B8893E;outline-offset:4px;border-radius:6px}
+button,input,textarea{font-family:inherit}
+.ln:focus{outline:3px solid #B8893E;outline-offset:2px}
+.ln::placeholder{color:#7A6C52}
+@keyframes glow{0%,100%{opacity:0.85}50%{opacity:1}}
+@keyframes pop{0%{transform:translateY(6px) rotate(-3deg);opacity:0}100%{transform:translateY(0) rotate(-3deg);opacity:1}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.fade{transition:opacity 0.7s ease}
+.slowO{transition:opacity 0.8s ease}
+@keyframes screenOn{0%{opacity:0;filter:brightness(2.4) blur(1.5px)}35%{opacity:1;filter:brightness(1.7)}60%{opacity:0.82;filter:brightness(1.2)}100%{opacity:1;filter:brightness(1)}}
+@keyframes swPulse{0%{transform:scale(0.6);opacity:0.9}100%{transform:scale(1.5);opacity:0}}
+.slow{transition:opacity 0.7s ease,filter 0.7s ease,background 0.7s ease}
+@media (prefers-reduced-motion: reduce){.slowO{transition:none !important}[style*="nudge"],[style*="glow"]{animation:none !important}[style*="swPulse"]{animation:none !important}.fade,.slow,.pull{transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:760px;overflow:hidden;background:#242B35;font-family:'Space Grotesk',sans-serif;color:#F1ECE4">
+
+  <!-- the same room as the hero, at the end of the day: lamp off -->
+  <div class="slow" style="position:absolute;left:379px;top:0;width:1061px;height:760px;background-image:url(../assets/footer-lamp-off.jpg);background-size:1351px 760px;background-position:-190px 0;background-repeat:no-repeat;filter:brightness(0.62) saturate(0.85)"></div>
+  <!-- lamp on -->
+  <div class="slowO" style="position:absolute;left:379px;top:0;width:1061px;height:760px;background-image:url(../assets/footer-lamp-on.jpg);background-size:1351px 760px;background-position:-190px 0;background-repeat:no-repeat;opacity:{{lampOp}}"></div>
+  <div style="position:absolute;left:379px;top:0;width:220px;height:760px;background:linear-gradient(90deg,#242B35 0%,rgba(36,43,53,0.85) 35%,rgba(36,43,53,0) 100%)"></div>
+  <div class="slowO" style="position:absolute;inset:0;background:radial-gradient(300px 240px at 828px 250px,rgba(255,200,120,0.30),rgba(255,200,120,0) 70%);mix-blend-mode:screen;opacity:{{lampOp}};pointer-events:none"></div>
+  <div class="slowO" style="position:absolute;inset:0;background:radial-gradient(640px 520px at 640px 330px,rgba(255,206,140,0.24),rgba(255,206,140,0) 72%);mix-blend-mode:screen;pointer-events:none;opacity:{{pOp}};animation:glow 4s ease-in-out infinite"></div>
+  <div class="slowO" style="position:absolute;inset:0;clip-path:polygon(800px 262px,858px 256px,1030px 540px,820px 560px);background:linear-gradient(170deg,rgba(255,214,150,0.30) 0%,rgba(255,214,150,0) 100%);filter:blur(14px);mix-blend-mode:screen;opacity:{{lampOp}};pointer-events:none"></div>
+
+  <!-- the laptop screen: asleep, then my digital card -->
+  <div style="position:absolute;left:0;top:0;width:320px;height:240px;transform-origin:0 0;transform:matrix3d(0.224837,-0.082815,0.000000,-0.000288,0.016624,0.507055,0.000000,0.000056,0.000000,0.000000,1.000000,0.000000,850.833313,297.666656,0.000000,1.000000);pointer-events:none">
+    <div class="slowO" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#16203A,#080B14);opacity:{{sleepOp}}"></div>
+    <div class="slowO" style="position:absolute;inset:0;overflow:hidden;background:#FBF8F1;opacity:{{lampOp}};animation:{{cardAnim}};font-family:'Space Grotesk',sans-serif">
+      <div style="position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,#2B3A5E,#1E2A44)"></div>
+      <div style="position:absolute;left:12px;top:9px;width:8px;height:8px;border-radius:50%;background:#E5705A"></div><div style="position:absolute;left:25px;top:9px;width:8px;height:8px;border-radius:50%;background:#E8BE5A"></div><div style="position:absolute;left:38px;top:9px;width:8px;height:8px;border-radius:50%;background:#6FB47A"></div>
+      <div style="position:absolute;left:62px;top:5px;right:12px;height:16px;border-radius:8px;background:rgba(255,255,255,0.14)"></div>
+      <div style="position:absolute;left:18px;top:46px;width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,#EBC981,#B8893E);box-shadow:0 6px 10px rgba(30,42,68,0.35);display:flex;align-items:center;justify-content:center;font:700 24px 'Space Grotesk',sans-serif;color:#2A1D07">KV</div>
+      <div style="position:absolute;left:86px;top:50px;right:8px"><div style="white-space:nowrap;font-size:25px;line-height:1.05;font-weight:700;letter-spacing:-0.02em;color:#10131C">{{t.name}}</div><div style="margin-top:8px;font:600 13.5px 'IBM Plex Mono',monospace;color:#4A453D">{{t.role}}</div></div>
+      <div style="position:absolute;left:20px;right:20px;top:124px;height:0;border-top:2px solid rgba(30,42,68,0.18)"></div>
+      <div style="position:absolute;left:20px;top:138px;font:700 16.5px 'Space Grotesk',sans-serif;color:#1E2A44;white-space:nowrap;letter-spacing:-0.01em">{{t.mail}}</div>
+      <button class="scrbtn" onClick="{{openContact}}" aria-label="{{t.b1}}" style="position:absolute;left:20px;top:176px;height:46px;padding:0 30px;border:0;border-radius:23px;background:linear-gradient(180deg,#C0613F,#8E452A);color:#fff;font:700 19px 'Space Grotesk',sans-serif;display:flex;align-items:center;box-shadow:0 5px 9px rgba(120,50,20,0.4),inset 0 1px 0 rgba(255,255,255,0.35);pointer-events:{{scrPE}}">{{t.b1}}</button>
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(30,42,68,0.045) 2px 3px);pointer-events:none"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0) 34%);pointer-events:none"></div>
+    </div>
+  </div>
+  <div class="slowO" style="position:absolute;left:0;top:0;width:320px;height:240px;transform-origin:0 0;transform:matrix3d(0.224837,-0.082815,0.000000,-0.000288,0.016624,0.507055,0.000000,0.000056,0.000000,0.000000,1.000000,0.000000,850.833313,297.666656,0.000000,1.000000);box-shadow:0 0 90px 30px rgba(190,225,255,0.55);opacity:{{glowOp}};pointer-events:none;mix-blend-mode:screen"></div>
+
+  <!-- left: words and ways to reach me -->
+  <div style="position:absolute;left:80px;top:56px;width:470px;opacity:{{leftOp}};transition:opacity 0.35s ease;pointer-events:{{leftPE}}">
+    <div style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:0.18em;color:#E1B866">{{t.eyebrow}}</div>
+    <h2 style="margin:14px 0 0;text-wrap:balance;font-size:54px;line-height:1.04;letter-spacing:-0.035em;font-weight:600;color:#F7F2EA">{{t.h2a}} {{t.h2b}}</h2>
+    <p style="margin:18px 0 0;font-size:18px;line-height:1.5;color:#D3CDC2;max-width:410px">{{t.lead}}</p>
+    <div style="margin-top:24px;display:flex;gap:14px">
+      <button class="btn" onClick="{{openContact}}" style="display:flex;align-items:center;height:50px;padding:0 28px;border-radius:25px;border:0;background:linear-gradient(180deg,#B5593A,#8E452A);color:#fff;font:600 16px 'Space Grotesk',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 8px 14px rgba(0,0,0,0.45)">{{t.b1}}</button>
+      <a class="btn" href="{{t.cv}}" download target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:25px;border:1.5px solid rgba(241,236,228,0.5);color:#F1ECE4;font:500 16px 'Space Grotesk',sans-serif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>{{t.b2}}</a>
+    </div>
+    <div style="margin-top:32px;display:grid;grid-template-columns:250px 200px;row-gap:18px">
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
+        <div>
+          <div style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:0.14em;color:#E1B866">{{f.k}}</div>
+          <a href="{{f.href}}" target="{{f.tgt}}" rel="noopener" style="display:block;margin-top:5px;font-size:16px;color:#F1ECE4;text-decoration:none;cursor:{{f.cur}}">{{f.v}}</a>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- hint beside the laptop once the light is on -->
+  <div style="position:absolute;left:1030px;top:330px;opacity:{{hintOp}};transition:opacity 0.5s ease;pointer-events:none;display:flex;align-items:center;gap:8px;animation:nudge 1.6s ease-in-out infinite">
+    <svg width="46" height="22" viewBox="0 0 46 22" fill="none" stroke="#F3D9A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 12 C 30 14, 16 12, 4 8"/><path d="M12 2 L3 8 L12 15"/></svg>
+    <div style="font-family:Caveat,cursive;font-size:28px;line-height:1;color:#F3D9A0;transform:rotate(-3deg);text-shadow:0 2px 6px rgba(0,0,0,0.8);white-space:nowrap">{{n.hint}}</div>
+  </div>
+
+  <!-- the switch, built into the desk's control box -->
+  <div style="position:absolute;inset:0;opacity:{{hiOp}};transition:opacity 0.3s ease;pointer-events:none">
+    <div class="slowO" style="position:absolute;left:1107.6px;top:578.7px;width:48px;height:48px;border-radius:50%;border:2px solid rgba(243,217,160,0.95);opacity:{{pulseOp}};animation:swPulse 1.8s ease-out infinite"></div>
+    <div class="slow" style="position:absolute;left:1114.6px;top:587.2px;width:34px;height:31px;border-radius:5px;transform:rotate(13deg);filter:{{plateFilter}};background:linear-gradient(180deg,#686C6C 0%,#46494A 55%,#303334 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),inset 0 -2px 2px rgba(0,0,0,0.55),0 0 0 1px rgba(0,0,0,0.65),0 3px 4px rgba(0,0,0,0.5);perspective:110px">
+      <div style="position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9CCCC,#3A3D3E)"></div><div style="position:absolute;right:3px;bottom:3px;width:3px;height:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9CCCC,#3A3D3E)"></div>
+      <div style="position:absolute;left:7px;top:5px;width:20px;height:21px;border-radius:4px;background:#181A1B;box-shadow:inset 0 2px 3px rgba(0,0,0,0.9),0 1px 0 rgba(255,255,255,0.18)"></div>
+      <div style="position:absolute;left:9px;top:7px;width:16px;height:17px;border-radius:3px;background:linear-gradient(180deg,#F6F7F9 0%,#BFC3CB 48%,#737780 52%,#D2D5DB 100%);box-shadow:0 2px 2px rgba(0,0,0,0.6),inset 0 1px 0 #fff;transform-origin:50% 50%;transform:rotateX({{swTilt}}deg);transition:transform 0.22s cubic-bezier(0.3,0.7,0.3,1)"></div>
+      <div style="position:absolute;left:14px;top:-4px;width:5px;height:5px;border-radius:50%;background:{{led}};box-shadow:0 0 6px 2px {{ledGlow}};border:1px solid rgba(0,0,0,0.55)"></div>
+    </div>
+    <button class="chain" aria-label="{{t.lampAria}}" aria-pressed="{{onAttr}}" onClick="{{toggle}}" style="position:absolute;left:1108.6px;top:579.7px;width:46px;height:46px;border:0;background:transparent;padding:0;pointer-events:auto"></button>
+    <div class="slowO" style="position:absolute;left:981.6px;top:644.7px;opacity:{{pulseOp}};pointer-events:none">
+      <div style="font-family:Caveat,cursive;font-size:30px;line-height:1;color:#F3D9A0;transform:rotate(-4deg);text-shadow:0 2px 6px rgba(0,0,0,0.8);white-space:nowrap">{{t.turnOn}}</div>
+      <svg width="64" height="54" viewBox="0 0 64 54" fill="none" stroke="#F3D9A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:96px;top:-26px" aria-hidden="true"><path d="M2 48 C 24 50, 44 40, 52 12"/><path d="M42 18 L52 8 L58 22"/></svg>
+    </div>
+  </div>
+
+  <!-- bottom bar: the calm grey wall of the other sections -->
+  <div style="position:absolute;left:0;right:0;top:700px;height:60px;background:#D6D1CB;border-top:1px solid rgba(27,31,42,0.18);opacity:{{hiOp}};transition:opacity 0.3s ease">
+    <div style="position:absolute;left:80px;top:21px;font:400 13px 'IBM Plex Mono',monospace;color:#3C3830">{{t.copy}}</div>
+    <div style="position:absolute;left:0;right:0;top:21px;text-align:center;font:400 13px 'IBM Plex Mono',monospace;color:#3C3830"><a class="lnk" href="../legal.html#impressum" target="_blank" rel="noopener">{{t.imp}}</a><span style="margin:0 14px;opacity:0.5">·</span><a class="lnk" href="../legal.html#datenschutz" target="_blank" rel="noopener">{{t.dat}}</a></div>
+    <div style="position:absolute;right:80px;top:18px;display:flex;align-items:center;gap:22px;font:400 13px 'IBM Plex Mono',monospace;color:#3C3830">
+      <span><button class="lg" onClick="{{setDe}}" aria-label="Deutsch" style="{{deSt}}">DE</button><span style="margin:0 8px;opacity:0.5">|</span><button class="lg" onClick="{{setEn}}" aria-label="English" style="{{enSt}}">EN</button></span>
+      <a class="lnk" href="#top" style="display:flex;align-items:center;gap:6px">{{t.top}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+
+  <!-- B: the note flies in from the lamp and settles on the left -->
+  <div style="position:absolute;left:92px;top:22px;width:500px;height:672px;visibility:{{panelVis}};transition:visibility 0s linear {{visDelay}}">
+   <div style="position:absolute;inset:0;transform-origin:50% 0;transform:{{noteT}};opacity:{{pOp}};transition:transform 1s cubic-bezier(0.2,0.85,0.25,1.05),opacity 0.5s ease">
+    <div style="position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#FBF1D6 0%,#F4E7C4 100%);box-shadow:0 30px 50px -14px rgba(0,0,0,0.7),0 0 70px 6px rgba(255,200,120,0.25)"></div>
+    <div style="position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 31px,rgba(90,110,150,0.20) 31px 32px);background-position:0 18px;pointer-events:none"></div>
+    <div style="position:absolute;left:62px;top:0;bottom:0;width:0;border-left:2px solid rgba(190,90,70,0.35)"></div>
+    <div style="position:absolute;left:190px;top:-14px;width:120px;height:34px;background:rgba(236,224,180,0.85);transform:rotate(2deg);box-shadow:0 2px 4px rgba(0,0,0,0.25)"></div>
+    <button class="x" onClick="{{closeContact}}" aria-label="{{n.closeAria}}" style="position:absolute;z-index:5;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:2px solid #2A1D07;background:transparent;display:flex;align-items:center;justify-content:center;color:#2A1D07"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <div style="position:absolute;left:84px;right:36px;top:36px;color:#1F1A10;opacity:{{pOp}};transform:translateY({{pTy}}px);transition:opacity 0.5s ease 0.55s,transform 0.5s ease 0.55s">
+      <div style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:0.18em;color:#7A4A22">{{n.head}}</div>
+      <h2 style="margin:8px 0 0;font-family:Caveat,cursive;font-size:56px;line-height:0.95;font-weight:700;color:#2A1D07">{{n.title}}</h2>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.45;color:#4A3B20">{{n.intro}}</p>
+      <div style="margin-top:20px;font-family:Caveat,cursive;font-size:26px;line-height:1;color:#2A1D07">{{n.about}}</div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+          <button class="stamp" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height:38px;padding:0 16px;border-radius:19px;border:2px {{c.sdash}} {{c.sbd}};background:{{c.sbg}};color:{{c.sfg}};font:600 15px 'Space Grotesk',sans-serif">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:18px">
+        <div style="flex:1;min-width:0">
+          <label for="bn" style="display:flex;align-items:baseline;gap:8px;font-family:Caveat,cursive;font-size:26px;line-height:1;color:#2A1D07">{{n.myName}} <span style="font:500 12px 'IBM Plex Mono',monospace;color:#6B5A3A">{{n.optional}}</span></label>
+          <input id="bn" class="ln" type="text" placeholder="{{n.phName}}" onInput="{{onName}}" style="margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:0;border-bottom:2px solid #2A1D07;background:transparent;padding:0 4px;font:500 17px 'Space Grotesk',sans-serif;color:#1F1A10">
+        </div>
+        <div style="flex:1;min-width:0">
+          <label for="bc" style="display:flex;align-items:baseline;gap:8px;font-family:Caveat,cursive;font-size:26px;line-height:1;color:#2A1D07">{{n.company}} <span style="font:500 12px 'IBM Plex Mono',monospace;color:#6B5A3A">{{n.optional}}</span></label>
+          <input id="bc" class="ln" type="text" placeholder="{{n.phCo}}" onInput="{{onCompany}}" style="margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:0;border-bottom:2px solid #2A1D07;background:transparent;padding:0 4px;font:500 17px 'Space Grotesk',sans-serif;color:#1F1A10">
+        </div>
+      </div>
+      <label for="bm" style="display:block;margin-top:22px;font-family:Caveat,cursive;font-size:26px;line-height:1;color:#2A1D07">{{n.dear}}</label>
+      <textarea id="bm" class="ln" placeholder="{{n.phMsg}}" onInput="{{onMsg}}" style="margin-top:4px;width:100%;box-sizing:border-box;height:96px;border:0;background:transparent;padding:6px 4px;font:500 17px/32px 'Space Grotesk',sans-serif;color:#1F1A10;resize:none"></textarea>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:12px">
+        <a class="btn" href="{{mailHref}}" target="_top" style="display:flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:26px;background:linear-gradient(180deg,#B5593A,#8E452A);color:#fff;font:600 16px 'Space Grotesk',sans-serif;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 8px 14px rgba(120,50,20,0.4)">{{n.send}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" onClick="{{copy}}" aria-label="{{n.copyAria}}" style="width:52px;height:52px;flex:none;border-radius:50%;border:2px solid #2A1D07;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A1D07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        <div style="font-family:Caveat,cursive;font-size:24px;line-height:1;color:#8E452A;opacity:{{copiedOp}};animation:{{copiedAnim}};white-space:nowrap">{{n.copied}}</div>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;line-height:1.4;color:#4A3B20">{{n.privacy}}</div>
+    </div>
+   </div>
+  </div>
+
+  <!-- wireframe: no text -->
+  <div class="fade" style="position:absolute;inset:0;background:#F3EFE7;opacity:{{skOp}};pointer-events:none;z-index:50">
+    <div style="position:absolute;left:80px;top:64px;width:90px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:96px;width:380px;height:0;border-top:7px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:136px;width:330px;height:0;border-top:7px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:176px;width:260px;height:0;border-top:7px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:266px;width:400px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:292px;width:340px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:318px;width:250px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:372px;width:160px;height:50px;border:2.5px dashed #4C4943;border-radius:25.0px;box-sizing:border-box;"></div><div style="position:absolute;left:256px;top:372px;width:190px;height:50px;border:2.5px dashed #4C4943;border-radius:25.0px;box-sizing:border-box;"></div><div style="position:absolute;left:80px;top:462px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:484px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:462px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:484px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:520px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:542px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:520px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:542px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:578px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:80px;top:600px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:578px;width:70px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:330px;top:600px;width:170px;height:0;border-top:4px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:520px;top:60px;width:900px;height:590px;border:2.5px dashed #4C4943;border-radius:14px;box-sizing:border-box;background:linear-gradient(to top right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#4C4943 50%,transparent calc(50% + 1px));"></div><div style="position:absolute;left:787px;top:167px;width:90px;height:90px;border:2.5px dashed #4C4943;border-radius:45px;box-sizing:border-box;"></div><div style="position:absolute;left:1114px;top:586px;width:34px;height:31px;border:2.5px dashed #4C4943;border-radius:5px;box-sizing:border-box;"></div><div style="position:absolute;left:850px;top:297px;width:165px;height:128px;border:2.5px dashed #4C4943;border-radius:4px;box-sizing:border-box;"></div><div style="position:absolute;left:110px;top:730px;width:200px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:560px;top:730px;width:180px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:1130px;top:730px;width:60px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div><div style="position:absolute;left:1230px;top:730px;width:100px;height:0;border-top:3px solid #4C4943;border-radius:3px"></div>
+  </div>
+
+  <!-- pen -->
+  <div style="position:absolute;right:40px;top:26px;display:none;align-items:center;gap:14px;z-index:70;flex-direction:row-reverse">
+    <button class="pen" aria-label="{{t.penAria}}" aria-pressed="{{penOn}}" onMouseDown="{{penDown}}" onMouseUp="{{penUp}}" onMouseLeave="{{penUp}}" onTouchStart="{{penDown}}" onTouchEnd="{{penUp}}" onKeyDown="{{penKeyDown}}" onKeyUp="{{penKeyUp}}" style="width:50px;height:50px;border-radius:50%;border:0;background:#F2B35E;box-shadow:0 10px 22px -6px rgba(0,0,0,0.6),0 0 0 6px {{penRing}};display:flex;align-items:center;justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F232D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
+    </button>
+    <div style="font-family:Caveat,cursive;font-size:25px;line-height:1;color:{{penLabel}};transform:rotate(-3deg)">{{t.pen}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceOn":{"editor":"boolean","default":false},"startOpen":{"editor":"boolean","default":false},"forceSketch":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":760}}'>
+const COPY_EN = {
+  eyebrow: "LET'S TALK", h2a: "Got a role in mind?", h2b: "Let's talk.",
+  lead: "I'm open to Senior Product Designer and Senior UX/UI roles. Write to me, I read every message.",
+  b1: "Contact me", b2: "Download CV (PDF)", cv: "../assets/cv/Kishan_Vithlani_Product_Designer_CV_EN.pdf",
+  imp: "Impressum", dat: "Datenschutz", top: "Back to top", copy: "© 2026 Kishan Vithlani · Designed and built by Kishan",
+  pen: "hold for the wireframe", penAria: "Hold to see this section as a wireframe",
+  lampAria: "Turn the lamp on or off", turnOn: "turn it on", name: "Kishan Vithlani", role: "Product Designer, UX/UI", mail: "Kishan.vithlani1102@gmail.com", city: "Duisburg, Germany"
+};
+const NOTE_EN = { head: "NOTE FOR KISHAN", title: "Let's talk.", intro: "Pick a reason, write a line. Name and company are optional.", about: "I'm writing about…", myName: "My name", company: "Company", optional: "optional", phName: "e.g. Anna Meier", phCo: "e.g. Example GmbH", dear: "Dear Kishan,", phMsg: "A few words are enough.", send: "Send from my mail app", copyAria: "Copy email address", copied: "Copied!", privacy: "Nothing is stored on this site. Your own mail app sends the message.", closeAria: "Close the note", hint: "or click here", hi: "Hi Kishan,", ph: "I would like to talk about …", regards: "Best regards" };
+const NOTE_DE = { head: "NOTIZ AN KISHAN", title: "Sprechen wir.", intro: "Wählen Sie einen Grund und schreiben Sie eine Zeile. Name und Firma sind freiwillig.", about: "Ich schreibe wegen …", myName: "Mein Name", company: "Firma", optional: "freiwillig", phName: "z. B. Anna Meier", phCo: "z. B. Beispiel GmbH", dear: "Lieber Kishan,", phMsg: "Ein paar Worte genügen.", send: "In meiner Mail-App senden", copyAria: "E-Mail-Adresse kopieren", copied: "Kopiert!", privacy: "Auf dieser Seite wird nichts gespeichert. Ihr eigenes Mail-Programm sendet die Nachricht.", closeAria: "Notiz schließen", hint: "oder hier klicken", hi: "Hallo Kishan,", ph: "ich würde gern über … sprechen.", regards: "Viele Grüße" };
+const COPY_DE = {
+  eyebrow: "LASSEN SIE UNS SPRECHEN", h2a: "Haben Sie eine Rolle?", h2b: "Sprechen wir.",
+  lead: "Ich bin offen für Senior-Positionen als Product Designer und UX/UI Designer. Schreiben Sie mir, ich lese jede Nachricht.",
+  b1: "Kontakt aufnehmen", b2: "Lebenslauf (PDF)", cv: "../assets/cv/Kishan_Vithlani_Product_Designer_Lebenslauf_DE.pdf",
+  imp: "Impressum", dat: "Datenschutz", top: "Nach oben", copy: "© 2026 Kishan Vithlani · Gestaltet und gebaut von Kishan",
+  pen: "zum Wireframe gedrückt halten", penAria: "Gedrückt halten, um diesen Bereich als Wireframe zu sehen",
+  lampAria: "Lampe an- oder ausschalten", turnOn: "einschalten", name: "Kishan Vithlani", role: "Product Designer, UX/UI", mail: "Kishan.vithlani1102@gmail.com", city: "Duisburg, Deutschland"
+};
+const FACTS_DE = [
+  { k: "E-MAIL", v: "Kishan.vithlani1102@gmail.com", href: "mailto:Kishan.vithlani1102@gmail.com", tgt: "_top", cur: "pointer" },
+  { k: "STANDORT", v: "Duisburg, Deutschland", cur: "default" },
+  { k: "LINKEDIN", v: "Profil öffnen ↗", href: "https://www.linkedin.com/in/kishan-vithlani-1102/", tgt: "_blank", cur: "pointer" },
+  { k: "SPRACHEN", v: "Englisch, Deutsch (B1)", cur: "default" },
+  { k: "XING", v: "Profil öffnen ↗", href: "https://www.xing.com/profile/Kishan_Vithlani", tgt: "_blank", cur: "pointer" }
+];
+const REASONS_DE = [
+  { label: 'Stellenangebot', subj: 'Stellenangebot' },
+  { label: 'Projekt', subj: 'Projektanfrage' },
+  { label: 'Einfach Hallo sagen', subj: 'Hallo' },
+  { label: 'Lebenslauf anfordern', subj: 'Anfrage Lebenslauf' }
+];
+const LANG = () => { try { return (window.parent && window.parent.KV_LANG) || window.KV_LANG || 'de'; } catch (e) { return window.KV_LANG || 'de'; } };
+const LC = () => LANG() === 'en' ? COPY_EN : COPY_DE;
+const FACTS_EN = [
+  { k: "EMAIL", v: "Kishan.vithlani1102@gmail.com", href: "mailto:Kishan.vithlani1102@gmail.com", tgt: "_top", cur: "pointer" },
+  { k: "BASED IN", v: "Duisburg, Germany", cur: "default" },
+  { k: "LINKEDIN", v: "Open my profile ↗", href: "https://www.linkedin.com/in/kishan-vithlani-1102/", tgt: "_blank", cur: "pointer" },
+  { k: "LANGUAGES", v: "English, Deutsch (B1)", cur: "default" },
+  { k: "XING", v: "Open my profile ↗", href: "https://www.xing.com/profile/Kishan_Vithlani", tgt: "_blank", cur: "pointer" }
+];
+const MAIL = 'Kishan.vithlani1102@gmail.com';
+const REASONS_EN = [
+  { label: 'Job opportunity', subj: 'Job opportunity' },
+  { label: 'Project', subj: 'Project enquiry' },
+  { label: 'Just saying hi', subj: 'Hello' },
+  { label: 'CV request', subj: 'CV request' }
+];
+const NT = () => LANG() === 'en' ? NOTE_EN : NOTE_DE;
+const REASONS_L = () => LANG() === 'en' ? REASONS_EN : REASONS_DE;
+class Component extends DCLogic {
+  isOn() { const s = this.state || {}; return s.on === undefined ? !!this.props.forceOn : s.on; }
+  isOpen() { const s = this.state || {}; return s.open === undefined ? !!this.props.startOpen : s.open; }
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); }
+  renderVals() {
+    window.__kvRerender = () => this.setState({ _lg: (this._lgn = (this._lgn || 0) + 1) });
+    const s = this.state || {};
+    const NTX = NT(), REASONS = REASONS_L();
+    const on = this.isOn(), open = this.isOpen() && on;
+    const pen = !!s.pen || !!this.props.forceSketch;
+    const r = s.reason === undefined ? 0 : s.reason;
+    const name = (s.name || '').trim(), co = (s.company || '').trim(), msg = (s.msg || '').trim();
+    const who = [name, co].filter(Boolean).join(', ');
+    const subject = REASONS[r].subj + (who ? ' · ' + who : '');
+    const body = NTX.hi + '\n\n' + (msg || NTX.ph) + (who ? '\n\n' + NTX.regards + '\n' + who : '');
+    try { document.documentElement.toggleAttribute('data-kvopen', open); } catch (x) {}
+    const openContact = () => {
+      if (this.isOpen() && this.isOn()) return;
+      clearTimeout(this._t1);
+      if (!this.isOn()) { this.setState({ on: true }); this._t1 = setTimeout(() => this.setState({ open: true }), 1100); }
+      else this.setState({ open: true });
+    };
+    return {
+      t: LC(), n: NTX, facts: LANG() === 'en' ? FACTS_EN : FACTS_DE,
+      glowOp: on ? (open ? 1 : 0.8) : 0,
+      scrPE: on && !open ? 'auto' : 'none',
+      leftOp: (open || pen) ? 0 : 1, leftPE: (open || pen) ? 'none' : 'auto',
+      hintOp: on && !open && !pen ? 1 : 0,
+      noteT: open ? 'translate(0px,0px) rotate(-1.6deg) scale(1)' : 'translate(560px,40px) rotate(16deg) scale(0.12)',
+      panelVis: open ? 'visible' : 'hidden', visDelay: open ? '0s' : '1s',
+      pOp: open ? 1 : 0, pTy: open ? 0 : 14,
+      chips: REASONS.map((x, i) => ({
+        label: x.label, pressed: i === r ? 'true' : 'false',
+        sbg: i === r ? '#8E452A' : 'transparent', sfg: i === r ? '#FFF8EA' : '#2A1D07', sbd: i === r ? '#8E452A' : '#7A6C52', sdash: i === r ? 'solid' : 'dashed',
+        pick: () => this.setState({ reason: i })
+      })),
+      mailHref: 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+      onName: (e) => this.setState({ name: e.target.value }),
+      onCompany: (e) => this.setState({ company: e.target.value }),
+      onMsg: (e) => this.setState({ msg: e.target.value }),
+      openContact,
+      closeContact: () => this.setState({ open: false }),
+      copy: () => {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(MAIL); } catch (x) {}
+        this.setState({ copied: true });
+        clearTimeout(this._t2); this._t2 = setTimeout(() => this.setState({ copied: false }), 2600);
+      },
+      copiedOp: s.copied ? 1 : 0, copiedAnim: s.copied ? 'pop 0.35s ease-out both' : 'none',
+      cardAnim: on ? 'screenOn 0.9s ease-out both' : 'none', lampOp: on ? 1 : 0, sleepOp: on ? 0 : 0.96, pulseOp: on ? 0 : 1,
+      swTilt: on ? 24 : -24, plateFilter: on ? 'brightness(1.1)' : 'brightness(0.72)', led: on ? '#FFC873' : '#7A2A1C', ledGlow: on ? 'rgba(255,200,110,0.9)' : 'rgba(0,0,0,0)',
+      onAttr: on ? 'true' : 'false',
+      skOp: pen ? 1 : 0, hiOp: pen ? 0 : 1,
+      penOn: pen ? 'true' : 'false', penRing: pen ? 'rgba(242,179,94,0.5)' : 'rgba(242,179,94,0.0)', penLabel: pen ? 'rgba(0,0,0,0)' : '#F3D9A0',
+      setDe: () => { try { window.parent.KV_setLang('de'); } catch (x) {} }, setEn: () => { try { window.parent.KV_setLang('en'); } catch (x) {} },
+      deSt: 'border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#3C3830;' + (LANG() === 'en' ? '' : 'color:#1B1F2A;font-weight:600;box-shadow:inset 0 -2px 0 #B8893E;'), enSt: 'border:0;background:transparent;padding:0;font:inherit;cursor:pointer;color:#3C3830;' + (LANG() === 'en' ? 'color:#1B1F2A;font-weight:600;box-shadow:inset 0 -2px 0 #B8893E;' : ''),
+      toggle: () => { const n = !this.isOn(); clearTimeout(this._t1); this.setState(n ? { on: true } : { on: false, open: false }); },
+      penDown: () => this.setState({ pen: true }), penUp: () => this.setState({ pen: false }),
+      penKeyDown: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) { if (e.preventDefault) e.preventDefault(); this.setState({ pen: true }); } },
+      penKeyUp: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) this.setState({ pen: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doors 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none}
+@keyframes swingA{0%{transform:rotate(0)}14%{transform:rotate(calc(var(--amp)*1deg))}34%{transform:rotate(calc(var(--amp)*-0.72deg))}54%{transform:rotate(calc(var(--amp)*0.46deg))}74%{transform:rotate(calc(var(--amp)*-0.24deg))}90%{transform:rotate(calc(var(--amp)*0.08deg))}100%{transform:rotate(0)}}
+@keyframes swingB{0%{transform:rotate(0)}14%{transform:rotate(calc(var(--amp)*1deg))}34%{transform:rotate(calc(var(--amp)*-0.72deg))}54%{transform:rotate(calc(var(--amp)*0.46deg))}74%{transform:rotate(calc(var(--amp)*-0.24deg))}90%{transform:rotate(calc(var(--amp)*0.08deg))}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion: reduce){.leaf,.sk,.stage,.panel,.sweep,.glint{transition:none !important}.swing{animation:none !important}}
+.knock:focus-visible{outline:3px solid #B8893E;outline-offset:6px}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#D3CEC7;font-family:'Space Grotesk',sans-serif;color:#1F232D">
+
+  <!-- ROOM -->
+  <div style="position:absolute;inset:0">
+    <div style="position:absolute;left:0;right:0;top:0;height:712px;background:linear-gradient(180deg,#C9C4BD 0%,#D8D3CC 40%,#D0CBC4 100%)"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:712px;background:radial-gradient(70% 55% at 50% 0%,rgba(255,250,240,0.55),rgba(255,250,240,0) 70%)"></div>
+    <!-- skirting board -->
+    <div style="position:absolute;left:0;right:0;top:696px;height:20px;background:linear-gradient(180deg,#F4F1EB 0%,#E4DFD7 60%,#CFC9BF 100%);box-shadow:0 -1px 0 rgba(255,255,255,0.7),0 3px 6px rgba(0,0,0,0.18)"></div>
+    <!-- floor, a little glossy -->
+    <div style="position:absolute;left:0;right:0;top:716px;bottom:0;background:linear-gradient(180deg,#A9A298 0%,#BEB8AD 38%,#C9C3B8 100%)"></div>
+    <div style="position:absolute;left:0;right:0;top:716px;height:60px;background:linear-gradient(180deg,rgba(0,0,0,0.16),rgba(0,0,0,0))"></div>
+
+    <div style="position:absolute;left:0;right:0;top:34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#6A675F">{{t.eyebrow}}</div>
+      <h2 style="margin:0;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-0.03em;color:#17191F">{{t.h2}}</h2>
+      <div style="font-family:Caveat,cursive;font-size:30px;line-height:1;color:#7A5A22;transform:rotate(-1deg)">{{t.sub}}</div>
+    </div>
+
+    <div style="position:absolute;left:72px;right:72px;top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:52px">
+      <sc-for list="{{doors}}" as="d" hint-placeholder-count="4">
+        <div style="position:relative;height:900px">
+
+          <!-- light cone over the door -->
+          <div style="position:absolute;left:50%;margin-left:-190px;top:110px;width:380px;height:470px;background:radial-gradient(ellipse at 50% 22%,rgba(255,248,232,0.95) 0%,rgba(255,248,232,0) 68%);opacity:{{d.glowOp}};transition:opacity 0.5s ease;pointer-events:none"></div>
+
+          <div class="stage" style="position:absolute;inset:0;opacity:{{d.stageOp}};transition:opacity 0.5s ease">
+
+            <!-- photo frame, hanging from a nail: swings in the wind -->
+            <div class="swing" style="--amp:{{d.swAmp}};position:absolute;left:50%;top:150px;margin-left:-84px;width:168px;height:144px;transform-origin:50% 6px;animation:{{d.swAnim}}">
+              <div style="position:absolute;left:50%;top:0;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F5E2A8,#8E6A25);box-shadow:0 1px 2px rgba(0,0,0,0.5)"></div>
+              <svg width="168" height="40" viewBox="0 0 168 40" style="position:absolute;left:0;top:4px" aria-hidden="true"><path d="M84 3L26 30M84 3L142 30" stroke="#6B6A66" stroke-width="1.3" fill="none"/></svg>
+              <div style="position:absolute;left:0;top:28px;width:168px;height:116px;background:linear-gradient(135deg,#3A3F4C,#22252E);padding:7px;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),inset 0 -1px 0 rgba(0,0,0,0.5),0 14px 18px -8px rgba(0,0,0,0.5),0 2px 3px rgba(0,0,0,0.3)">
+                <div style="position:relative;width:100%;height:100%;background:#F4F1EC;padding:8px;box-sizing:border-box;box-shadow:inset 0 2px 5px rgba(0,0,0,0.22)">
+                  <sc-if value="{{d.isUx}}" hint-placeholder-val="{{ true }}"><svg width="100%" height="100%" viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" fill="#F4F1EC"/><rect x="10" y="10" width="62" height="80" rx="4" fill="none" stroke="#7B8396" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="18" y="20" width="46" height="8" fill="#BFC5D2"/><rect x="18" y="34" width="46" height="26" fill="#D5D9E2"/><rect x="18" y="66" width="30" height="8" fill="#BFC5D2"/><path d="M78 50h14m-5-5l5 5-5 5" stroke="#7B8396" stroke-width="1.5" fill="none"/><rect x="98" y="10" width="42" height="80" rx="4" fill="#1E2A44"/><rect x="104" y="18" width="30" height="6" rx="3" fill="#F4F1EC"/><rect x="104" y="30" width="30" height="26" rx="3" fill="#C9A15B"/><rect x="104" y="62" width="30" height="8" rx="4" fill="#F4F1EC"/></svg></sc-if><sc-if value="{{d.isGrowth}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" fill="#F4F1EC"/><path d="M14 84h122" stroke="#8D8A84" stroke-width="1.5"/><rect x="22" y="62" width="16" height="22" fill="#C9D2C4"/><rect x="46" y="50" width="16" height="34" fill="#A7B5A0"/><rect x="70" y="38" width="16" height="46" fill="#8A9B83"/><rect x="94" y="28" width="16" height="56" fill="#6F7F68"/><rect x="118" y="16" width="16" height="68" fill="#4E5C49"/><path d="M26 54L54 42L78 32L102 22L126 12" fill="none" stroke="#2B2F3A" stroke-width="2" stroke-linecap="round"/><circle cx="126" cy="12" r="4" fill="#C9A15B"/></svg></sc-if><sc-if value="{{d.isGraphic}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" fill="#F4F1EC"/><g transform="rotate(-7 50 50)"><rect x="18" y="12" width="56" height="76" fill="#E4C9BB"/><circle cx="46" cy="38" r="14" fill="#9A4A2A"/><rect x="28" y="62" width="36" height="5" fill="#2B2F3A"/><rect x="28" y="72" width="24" height="4" fill="#9A4A2A"/></g><g transform="rotate(6 100 50)"><rect x="70" y="10" width="54" height="78" fill="#2B2F3A"/><rect x="78" y="18" width="38" height="30" fill="#C9A15B"/><path d="M78 62h38M78 72h24" stroke="#F4F1EC" stroke-width="3"/></g></svg></sc-if><sc-if value="{{d.isResearch}}" hint-placeholder-val="{{ false }}"><svg width="100%" height="100%" viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" fill="#F4F1EC"/><rect x="12" y="12" width="70" height="28" rx="8" fill="#D9D0D4"/><rect x="20" y="22" width="40" height="4" fill="#43303A"/><rect x="20" y="30" width="26" height="4" fill="#8B7380"/><rect x="62" y="46" width="76" height="26" rx="8" fill="#43303A"/><rect x="72" y="56" width="44" height="4" fill="#F4F1EC"/><rect x="12" y="80" width="126" height="6" fill="#E4DEE1"/><rect x="12" y="80" width="84" height="6" fill="#43303A"/></svg></sc-if>
+                  <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,0.0) 30%,rgba(255,255,255,0.35) 46%,rgba(255,255,255,0.0) 58%);pointer-events:none"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- door: architrave, recess, leaf, ironmongery -->
+            <div onMouseEnter="{{d.enter}}" onMouseLeave="{{d.leave}}" style="position:absolute;left:50%;top:310px;margin-left:-135px;width:270px;height:402px">
+              <!-- contact shadow and floor reflection -->
+              <div style="position:absolute;left:-14px;right:-14px;bottom:-12px;height:26px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0.38),rgba(0,0,0,0) 70%)"></div>
+              <div style="position:absolute;left:16px;right:16px;top:404px;height:74px;background:{{d.accent}};opacity:0.5;filter:blur(1.5px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0.42),rgba(0,0,0,0));mask-image:linear-gradient(180deg,rgba(0,0,0,0.42),rgba(0,0,0,0))"></div>
+              <!-- architrave (stepped, with bevels) -->
+              <div style="position:absolute;inset:0;border-radius:135px 135px 0 0;background:linear-gradient(90deg,#FFFFFF 0%,#E7E2DA 9%,#F8F5F0 32%,#F3F0EA 68%,#DDD7CE 92%,#F1EEE8 100%);box-shadow:0 0 0 1px rgba(0,0,0,0.09),0 26px 34px -16px rgba(0,0,0,0.5),0 8px 12px -6px rgba(0,0,0,0.25)"></div>
+              <div style="position:absolute;left:7px;right:7px;top:7px;bottom:0;border-radius:128px 128px 0 0;background:linear-gradient(90deg,#DAD4CB,#F4F1EB 30%,#EDE9E2 70%,#CFC9BF);box-shadow:inset 0 2px 3px rgba(255,255,255,0.95),inset 2px 0 2px rgba(255,255,255,0.7),inset -2px 0 3px rgba(0,0,0,0.12)"></div>
+              <!-- recess (what is behind the door) -->
+              <div style="position:absolute;left:16px;right:16px;top:16px;bottom:0;border-radius:119px 119px 0 0;overflow:hidden;background:{{d.inner}};box-shadow:inset 0 10px 22px rgba(0,0,0,0.55),inset 10px 0 20px rgba(0,0,0,0.4),inset -6px 0 14px rgba(0,0,0,0.25)">
+                <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:96px;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:-0.04em">{{d.num}}</div>
+                <!-- the leaf -->
+                <button class="knock leaf" aria-label="{{d.aria}}" onClick="{{d.knock}}" onMouseMove="{{d.move}}" onFocus="{{d.enter}}" onBlur="{{d.leave}}" style="position:absolute;inset:0;padding:0;border:0;display:block;transform-origin:left center;transform:perspective(1100px) rotateY({{d.deg}}deg);transition:transform {{d.dur}} {{d.ease}};background:radial-gradient(120% 60% at 26% 6%,rgba(255,255,255,0.22),rgba(255,255,255,0) 58%),linear-gradient(98deg,rgba(255,255,255,0.20) 0%,rgba(255,255,255,0) 20%,rgba(0,0,0,0) 55%,rgba(0,0,0,0.34) 100%),linear-gradient(180deg,rgba(255,255,255,0.10),rgba(0,0,0,0.20)),{{d.accent}};box-shadow:inset -3px 0 3px rgba(0,0,0,0.35),inset 2px 0 0 rgba(255,255,255,0.18),{{d.leafShadow}};overflow:hidden">
+                  <!-- upper arched panel: raised frame, fluted field -->
+                  <div style="position:absolute;left:20px;right:20px;top:24px;bottom:0;border-radius:98px 98px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.20),inset 0 0 0 4px rgba(0,0,0,0.20),0 1px 0 rgba(255,255,255,0.22),0 -1px 0 rgba(0,0,0,0.3)"></div>
+                  <div style="position:absolute;left:30px;right:30px;top:34px;bottom:0;border-radius:90px 90px 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.10) 0 1px,rgba(0,0,0,0.0) 1px 4px,rgba(0,0,0,0.20) 4px 5px,rgba(0,0,0,0.0) 5px 8px);box-shadow:inset 0 6px 10px rgba(0,0,0,0.38),inset 0 0 0 1px rgba(0,0,0,0.25)"></div>
+                  <!-- light sweep -->
+                  <div class="sweep" style="position:absolute;top:-12%;bottom:-12%;left:{{d.sweepX}}%;width:34%;transform:skewX(-16deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.32),rgba(255,255,255,0));transition:left 1.1s ease;pointer-events:none"></div>
+
+                  <!-- brass nameplate -->
+                  <div style="position:absolute;left:50%;margin-left:-66px;top:126px;width:132px;height:46px;border-radius:4px;background:linear-gradient(135deg,#F6E6B4 0%,#D2AB57 24%,#8E6A25 50%,#DDB96A 74%,#F7E7B6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),inset 1px 0 0 rgba(255,255,255,0.45),inset 0 -2px 2px rgba(80,50,10,0.6),inset -1px 0 1px rgba(80,50,10,0.35),0 4px 6px rgba(0,0,0,0.5),0 1px 0 rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;letter-spacing:0.14em;color:#2A1D07;text-shadow:0 1px 0 rgba(255,238,176,0.9)">
+                    <div style="position:absolute;left:6px;top:6px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C0,#7A5A1E);box-shadow:0 1px 1px rgba(0,0,0,0.5)"></div>
+                    <div style="position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C0,#7A5A1E);box-shadow:0 1px 1px rgba(0,0,0,0.5)"></div>
+                    <div style="position:absolute;left:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C0,#7A5A1E);box-shadow:0 1px 1px rgba(0,0,0,0.5)"></div>
+                    <div style="position:absolute;right:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C0,#7A5A1E);box-shadow:0 1px 1px rgba(0,0,0,0.5)"></div>
+                    <span style="position:relative">{{d.tag}}</span>
+                    <div class="glint" style="position:absolute;inset:0;border-radius:4px;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,0.8) 50%,rgba(255,255,255,0) 62%);background-size:260% 100%;background-position:{{d.glintPos}} 0;transition:background-position 0.9s ease"></div>
+                  </div>
+
+                  <!-- lever handle: rose + cylinder lever -->
+                  <div style="position:absolute;right:38px;top:274px;width:90px;height:13px;border-radius:7px;background:linear-gradient(180deg,#FBEBB8 0%,#E2BF72 30%,#9C7230 62%,#6E4D17 82%,#D9B463 100%);box-shadow:0 5px 6px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.85)"></div>
+                  <div style="position:absolute;right:21px;top:263px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFF4CC 0%,#E4C277 22%,#A67B34 58%,#6C4B16 100%);box-shadow:0 5px 8px rgba(0,0,0,0.55),inset 0 -2px 3px rgba(60,38,6,0.6),inset 0 1px 1px rgba(255,255,255,0.8)">
+                    <div style="position:absolute;left:11px;top:11px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1BF,#B4883B 60%,#7A5518);box-shadow:inset 0 -1px 2px rgba(60,38,6,0.5),0 1px 1px rgba(0,0,0,0.4)"></div>
+                  </div>
+                  <!-- keyhole escutcheon -->
+                  <div style="position:absolute;right:29px;top:318px;width:22px;height:42px;border-radius:11px;background:linear-gradient(135deg,#F6E6B4,#C79D49 40%,#7F5C1F 62%,#E0BC6C);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -2px 2px rgba(70,44,8,0.6),0 4px 5px rgba(0,0,0,0.5)">
+                    <div style="position:absolute;left:7px;top:10px;width:8px;height:8px;border-radius:50%;background:#0D0B08;box-shadow:inset 0 1px 2px rgba(0,0,0,0.9),0 1px 0 rgba(255,236,170,0.7)"></div>
+                    <div style="position:absolute;left:9px;top:16px;width:4px;height:14px;border-radius:0 0 2px 2px;background:#0D0B08;box-shadow:0 1px 0 rgba(255,236,170,0.5)"></div>
+                  </div>
+
+                  <!-- hover tip -->
+                  <div style="position:absolute;left:{{d.tipX}}px;top:{{d.tipY}}px;transform:translate({{d.tipTx}},0);padding:7px 14px;border-radius:999px;background:rgba(23,25,31,0.92);color:#F4F1EC;font-size:14px;white-space:nowrap;opacity:{{d.tipOp}};transition:opacity 0.25s ease;pointer-events:none;box-shadow:0 6px 12px rgba(0,0,0,0.35)">{{d.tip}}</div>
+                </button>
+                <!-- shading across the recess when the leaf swings -->
+              </div>
+              <!-- hinge knuckles -->
+              <div style="position:absolute;left:9px;top:92px;width:9px;height:28px;border-radius:4px;background:linear-gradient(90deg,#8E6A25,#F3DFA3 45%,#9C7230);box-shadow:1px 2px 3px rgba(0,0,0,0.5)"></div>
+              <div style="position:absolute;left:9px;top:226px;width:9px;height:28px;border-radius:4px;background:linear-gradient(90deg,#8E6A25,#F3DFA3 45%,#9C7230);box-shadow:1px 2px 3px rgba(0,0,0,0.5)"></div>
+              <div style="position:absolute;left:9px;top:352px;width:9px;height:28px;border-radius:4px;background:linear-gradient(90deg,#8E6A25,#F3DFA3 45%,#9C7230);box-shadow:1px 2px 3px rgba(0,0,0,0.5)"></div>
+            </div>
+
+            <div style="position:absolute;left:0;right:0;top:736px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#17191F">{{d.title}}</div>
+              <div style="font-size:14px;line-height:1.4;color:#4A4A46;max-width:260px;opacity:{{d.descOp}};transition:opacity 0.3s ease">{{d.desc}}</div>
+              <div style="min-height:40px;display:flex;align-items:center">
+
+                <span style="font-family:Caveat,cursive;font-size:26px;line-height:1;color:#7A5A22;opacity:{{d.hintOp}};transition:opacity 0.25s">{{d.hint}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- what is behind this door (shown on hover, beside the door) -->
+          <div class="panel" style="position:absolute;left:{{d.panelLeft}}px;top:352px;width:440px;z-index:30;opacity:{{d.panelOp}};transform:translateX({{d.panelShift}}px);transition:opacity 0.45s ease,transform 0.45s ease;pointer-events:none">
+            <div style="font-size:38px;line-height:1.05;font-weight:600;letter-spacing:-0.025em;color:#17191F">{{d.pTitle}}</div>
+            <div style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:{{d.link}}">{{d.pKicker}}</div>
+            <div style="margin-top:20px;display:flex;flex-direction:column;gap:13px">
+              <sc-for list="{{d.points}}" as="pt" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:13px;font-size:18px;line-height:1.25;color:#23262E">
+                  <span style="flex:none;width:22px;height:22px;border-radius:50%;background:{{d.accent}};box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 2px 3px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" stroke="#F4F1EC" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span>{{pt.text}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- SKETCH LAYER (shown while the pencil is held) -->
+  <div class="sk" style="position:absolute;inset:0;background:#0C1324;color:#EEF0E9;opacity:{{skOp}};transition:opacity 0.35s ease;pointer-events:none;z-index:40">
+    <div style="position:absolute;left:0;right:0;top:34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#A9B4CC">{{t.eyebrow}}</div>
+      <h2 style="margin:0;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-0.03em">{{t.h2}}</h2>
+      <div style="font-family:Caveat,cursive;font-size:30px;line-height:1;color:#F2B35E">{{t.sub}}</div>
+    </div>
+    <div style="position:absolute;left:72px;right:72px;top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:52px">
+      <sc-for list="{{doors}}" as="d" hint-placeholder-count="4">
+        <div style="position:relative;height:900px">
+          <div style="position:absolute;left:50%;top:178px;margin-left:-84px;width:168px;height:116px;border:2.5px solid #EEF0E9;box-sizing:border-box"><div style="position:absolute;left:10px;right:10px;top:10px;bottom:10px;border:1.5px dashed rgba(238,240,233,0.6)"></div><div style="position:absolute;left:0;right:0;top:44px;text-align:center;font-family:Caveat,cursive;font-size:26px;color:#EEF0E9">{{d.tag}}</div></div>
+          <div style="position:absolute;left:50%;top:310px;margin-left:-135px;width:270px;height:402px;border:2.5px solid #EEF0E9;border-radius:135px 135px 0 0;box-sizing:border-box">
+            <div style="position:absolute;left:34px;right:34px;top:130px;height:46px;border:1.5px solid rgba(238,240,233,0.6)"></div>
+            <div style="position:absolute;left:34px;right:34px;top:210px;bottom:30px;border:1.5px solid rgba(238,240,233,0.6)"></div>
+            <div style="position:absolute;right:34px;top:268px;width:44px;height:8px;border:2px solid #EEF0E9;border-radius:5px"></div>
+          </div>
+          <div style="position:absolute;left:50%;top:709px;margin-left:-135px;width:270px;height:3px;background:{{d.accent}};box-shadow:0 0 12px 2px {{d.accent}}"></div>
+          <div style="position:absolute;left:0;right:0;top:736px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
+            <div style="font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{d.title}}</div>
+            <div style="font-size:14px;line-height:1.4;color:#D5DBE8;max-width:260px">{{d.desc}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- PENCIL: hold to sketch -->
+  <div style="position:absolute;left:56px;top:28px;display:none;align-items:center;gap:14px;z-index:50">
+    <button aria-label="{{t.pencilAria}}" aria-pressed="{{penOn}}" onMouseDown="{{pencilDown}}" onMouseUp="{{pencilUp}}" onMouseLeave="{{pencilUp}}" onTouchStart="{{pencilDown}}" onTouchEnd="{{pencilUp}}" onKeyDown="{{pencilKeyDown}}" onKeyUp="{{pencilKeyUp}}" style="width:64px;height:64px;border-radius:50%;border:0;background:#F2B35E;box-shadow:0 10px 24px -6px rgba(14,21,48,0.55),0 0 0 6px {{penRing}};display:flex;align-items:center;justify-content:center">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F232D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
+    </button>
+    <div style="font-family:Caveat,cursive;font-size:28px;line-height:1;color:{{penLabel}};transform:rotate(-3deg)">{{t.pencil}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"forceSketch":{"editor":"boolean","default":false},"forceOpen":{"editor":"number","default":-1},"forceHover":{"editor":"number","default":-1},"$preview":{"width":1440,"height":900}}'>
+const COPY_EN = {
+  eyebrow: "SKILLS & SELECTED WORK", h2: "Magic happens behind the doors", sub: "Hover to peek. Then knock, twice.",
+  enter: "Enter this door →", windy: "Whoa, that wind! Knock again.", tip: "Knock twice, I'm listening",
+  pencil: "hold to sketch", pencilAria: "Hold to turn the page into a sketch", knockAria: "Knock twice to open: ",
+  doors: [
+    { title: "UX/UI & Product", desc: "Interfaces, flows and design systems, from research to handoff.",
+      kicker: "FROM FIRST SKETCH TO HANDOFF",
+      points: ["User flows & wireframes", "Interface design in Figma", "Design systems & components", "Clickable prototypes for testing", "Clean handoff to developers"] },
+    { title: "Growth & Data", desc: "Tracking, analytics and tests that turn behaviour into better pages.",
+      kicker: "WATCH WHAT PEOPLE DO, THEN IMPROVE IT",
+      points: ["Tracking & analytics set-up (GA4)", "Behaviour insights with Microsoft Clarity", "A/B tests on pages and banners", "Conversion-focused landing pages", "Findings that turn into next steps"] },
+    { title: "Graphic & Print", desc: "Packaging, print media and infographics, shown as mockups.",
+      kicker: "MADE TO BE SEEN AND HELD",
+      points: ["Product design: packaging, lighters, polo shirt", "Print media: posters, brochures, magazine ads", "Infographics: banners and social posts", "One look across screen and print"] },
+    { title: "Research", desc: "Surveys, user studies and the thesis work behind the apps.",
+      kicker: "QUESTIONS BEFORE ANSWERS",
+      points: ["Surveys & user studies", "Usability findings that shape the design", "Thesis work, M.Sc. Web Science", "Research internship experience"] }
+  ]
+};
+const COPY_DE = {
+  eyebrow: "KOMPETENZEN & AUSGEWÄHLTE ARBEITEN", h2: "Hinter diesen Türen passiert die Magie", sub: "Fahren Sie darüber, um hineinzuspähen. Dann zweimal anklopfen.",
+  enter: "Zu dieser Tür →", windy: "Huch, was für ein Wind! Klopfen Sie nochmal.", tip: "Zweimal klopfen, ich höre zu",
+  pencil: "zum Skizzieren gedrückt halten", pencilAria: "Gedrückt halten, um die Seite in eine Skizze zu verwandeln", knockAria: "Zweimal klopfen zum Öffnen: ",
+  doors: [
+    { title: "UX/UI & Produkt", tag: "UX/UI", desc: "Oberflächen, Abläufe und Designsysteme, von der Recherche bis zur Übergabe.",
+      kicker: "VON DER ERSTEN SKIZZE BIS ZUR ÜBERGABE",
+      points: ["User Flows & Wireframes", "Interface-Design in Figma", "Designsysteme & Komponenten", "Klickbare Prototypen für Tests", "Saubere Übergabe an die Entwicklung"] },
+    { title: "Growth & Daten", tag: "GROWTH", desc: "Tracking, Analysen und Tests, die aus Nutzerverhalten bessere Seiten machen.",
+      kicker: "BEOBACHTEN, WAS MENSCHEN TUN, DANN VERBESSERN",
+      points: ["Tracking & Analytics einrichten (GA4)", "Verhaltensanalysen mit Microsoft Clarity", "A/B-Tests für Seiten und Banner", "Conversion-orientierte Landingpages", "Erkenntnisse, die zu nächsten Schritten werden"] },
+    { title: "Grafik & Druck", tag: "DRUCK", desc: "Flyer, Broschüren, Magazincover und Messestände.",
+      kicker: "GEMACHT, UM GESEHEN UND GEHALTEN ZU WERDEN",
+      points: ["Flyer & Broschüren", "Magazincover", "Messestände", "Ein Look für Bildschirm und Druck"] },
+    { title: "Forschung", tag: "FORSCHUNG", desc: "Umfragen, Nutzerstudien und die Abschlussarbeit hinter den Apps.",
+      kicker: "ERST FRAGEN, DANN ANTWORTEN",
+      points: ["Umfragen & Nutzerstudien", "Usability-Erkenntnisse, die das Design prägen", "Abschlussarbeit, M.Sc. Web Science", "Erfahrung aus einem Forschungspraktikum"] }
+  ]
+};
+const LANG = () => { try { return (window.parent && window.parent.KV_LANG) || window.KV_LANG || 'de'; } catch (e) { return window.KV_LANG || 'de'; } };
+const LC = () => LANG() === 'en' ? COPY_EN : COPY_DE;
+const DOOR_STATIC = [
+  { num: "01", accent: "#1E2A44", inner: "linear-gradient(180deg,#FFF1D6 0%,#B98F4E 100%)", link: "#1E2A44", href: "#ux", tag: "UX/UI", isUx: true },
+  { num: "02", accent: "#5E7058", inner: "linear-gradient(180deg,#FFF1D6 0%,#9FB093 100%)", link: "#4E5C49", href: "#growth", tag: "GROWTH", isGrowth: true },
+  { num: "03", accent: "#8E452A", inner: "linear-gradient(180deg,#FFF1D6 0%,#D59A7A 100%)", link: "#8E452A", href: "#graphic", tag: "PRINT", isGraphic: true },
+  { num: "04", accent: "#43303A", inner: "linear-gradient(180deg,#FFF1D6 0%,#AD94A1 100%)", link: "#43303A", href: "#research", tag: "RESEARCH", isResearch: true }
+];
+const AMP = [3.6, 2.0, 1.1, 0.6];
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const c = LC();
+    window.__kvDoor = {
+      open: (i) => { this.setState({ open: i, ajar: -1, knockIdx: -1, onLink: false, hover: -1 }); },
+      close: () => { this.setState({ open: -1, ajar: -1, knockIdx: -1, onLink: false }); },
+      knock: (i) => { this.setState({ open: -1, ajar: i, hover: -1 }); }
+    };
+    window.__kvRerender = () => this.setState({ _lg: (this._lgn = (this._lgn || 0) + 1) });
+    const fo = Number(this.props.forceOpen);
+    const open = s.open === undefined ? (isNaN(fo) ? -1 : fo) : s.open;
+    const fh = Number(this.props.forceHover);
+    const hover = (s.hover !== undefined && s.hover >= 0) ? s.hover : (isNaN(fh) ? -1 : fh);
+    const ajar = s.ajar === undefined ? -1 : s.ajar;
+    const knockIdx = s.knockIdx === undefined ? -1 : s.knockIdx;
+    const wind = s.wind || { i: -1, tick: 0 };
+    const tp = s.tip || { i: -1, x: 119, y: 96 };
+    const pencil = !!s.pencil || !!this.props.forceSketch;
+    const any = hover >= 0;
+    const doors = DOOR_STATIC.map((d, i) => {
+      const isOpen = open === i, isAjar = ajar === i, hov = hover === i;
+      const dist = wind.i < 0 ? -1 : Math.abs(i - wind.i);
+      return {
+        ...d, tag: c.doors[i].tag || d.tag, title: c.doors[i].title, desc: c.doors[i].desc,
+        pTitle: c.doors[i].title, pKicker: c.doors[i].kicker, points: c.doors[i].points.map((text) => ({ text })),
+        aria: c.knockAria + c.doors[i].title,
+        deg: isOpen ? -58 : (isAjar ? -7 : 0),
+        dur: isOpen ? '0.8s' : (isAjar ? '0.3s' : '0.18s'),
+        ease: isOpen ? 'cubic-bezier(0.3,0.7,0.2,1)' : (isAjar ? 'ease-out' : 'cubic-bezier(0.6,0,1,0.6)'),
+        leafShadow: isOpen ? '18px 0 26px rgba(0,0,0,0.4)' : '0 0 0 rgba(0,0,0,0)',
+        stageOp: (any && !hov) ? 0.04 : 1,
+        glowOp: hov ? 1 : (any ? 0 : 0.5),
+        sweepX: hov ? 130 : -60,
+        glintPos: hov ? '-30%' : '130%',
+        descOp: hov ? 0 : 1,
+        tip: c.tip, tipOp: (hov && !isOpen && knockIdx !== i) ? 1 : 0,
+        panelLeft: i < 2 ? 142.5 + 135 + 38 : 142.5 - 135 - 38 - 440,
+        panelOp: (hov && !isOpen) ? 1 : 0,
+        panelShift: hov ? 0 : (i < 2 ? -16 : 16),
+        swAmp: dist < 0 ? 0 : AMP[Math.min(dist, 3)],
+        swAnim: dist < 0 ? 'none' : ((wind.tick % 2 ? 'swingA' : 'swingB') + ' 2.1s ease-out ' + (dist * 0.1) + 's 1 both'),
+        linkOp: isOpen ? 1 : 0, linkPe: isOpen ? 'auto' : 'none',
+        hint: c.windy, hintOp: (knockIdx === i && !isOpen) ? 1 : 0,
+        tipX: (tp.i === i) ? tp.x : 119, tipY: (tp.i === i) ? tp.y : 96,
+        tipTx: ((tp.i === i ? tp.x : 119) > 120) ? 'calc(-100% - 16px)' : '16px',
+        move: (e) => {
+          if (!e) return;
+          const el = e.currentTarget || e.target; if (!el || !el.getBoundingClientRect) return;
+          const r = el.getBoundingClientRect(); if (!r.width) return;
+          const x = Math.max(8, Math.min(230, (e.clientX - r.left) / r.width * 238));
+          const y = Math.max(20, Math.min(366, (e.clientY - r.top) / r.height * 386 + 22));
+          this.setState({ tip: { i, x, y }, hover: i });
+        },
+        enterClick: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.parent.KV_enterDoor(i); } catch (x) {} },
+        linkIn: () => this.setState({ onLink: true }),
+        linkOut: () => this.setState({ onLink: false }),
+        enter: () => this.setState({ hover: i }),
+        leave: () => { if ((this.state || {}).hover === i) this.setState({ hover: -1 }); },
+        knock: () => {
+          const st = this.state || {};
+          if (st.open === i) { this.setState({ open: -1 }); return; }
+          const now = Date.now();
+          if (st.knockIdx === i && now - (st.knockAt || 0) < 4000) {
+            // second knock: the door swings open and we walk straight in (no extra button)
+            let inside = false;
+            try { if (window.parent && window.parent.KV_enterDoor) { window.parent.KV_enterDoor(i, true); inside = true; } } catch (x) {}
+            if (inside) return;
+            this.setState({ open: i, ajar: -1, knockIdx: -1, onLink: false });
+            const tick = () => {
+              const q = this.state || {};
+              if (q.open !== i) return;
+              if (q.hover === i || q.onLink) { setTimeout(tick, 1500); return; }
+              this.setState({ open: -1 });
+            };
+            setTimeout(tick, 4500);
+            return;
+          }
+          const w = st.wind || { tick: 0 };
+          this.setState({ open: -1, ajar: i, knockIdx: i, knockAt: now, wind: { i, tick: (w.tick || 0) + 1 } });
+          setTimeout(() => { if ((this.state || {}).ajar === i) this.setState({ ajar: -1 }); }, 650);
+          setTimeout(() => { const q = this.state || {}; if (q.knockIdx === i && q.knockAt === now) this.setState({ knockIdx: -1 }); }, 2400);
+        }
+      };
+    });
+    const down = () => this.setState({ pencil: true });
+    const up = () => this.setState({ pencil: false });
+    return {
+      t: c, doors,
+      skOp: pencil ? 1 : 0,
+      penOn: pencil ? 'true' : 'false',
+      penLabel: pencil ? '#F2B35E' : '#7A5A22',
+      penRing: pencil ? 'rgba(242,179,94,0.5)' : 'rgba(242,179,94,0.0)',
+      pencilDown: down, pencilUp: up,
+      pencilKeyDown: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) { if (e.preventDefault) e.preventDefault(); down(); } },
+      pencilKeyUp: (e) => { if (e && (e.key === ' ' || e.key === 'Enter')) up(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

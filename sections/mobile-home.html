@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile home</title>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#EEEAE4;color:#1B1F2A;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.w{padding:0 20px}
+.eye{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#6B6558}
+/* hero */
+.hero{margin:12px;border-radius:28px;background:radial-gradient(500px 300px at 85% 0,#2c4a7a,#0c1624 70%);color:#F4F1EC;padding:40px 22px 34px;position:relative;overflow:hidden}
+.hero .eye{color:#D2AB57}
+.hero h1{margin:14px 0 0;font-size:46px;line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.hero h1 em{font-style:normal;color:#F2B35E}
+.hero p{margin:16px 0 0;font-size:17px;line-height:1.5;color:#C9D2E2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font:500 12px 'IBM Plex Mono',monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:25px;font-weight:600;font-size:16px;border:0}
+.b1{background:#F2B35E;color:#17191F;margin-top:24px}
+/* sections */
+.sec{padding:56px 0 0}
+.sec h2{margin:10px 20px 0;font-size:32px;line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.sec .lead{margin:12px 20px 0;font-size:16px;line-height:1.5;color:#3C3830}
+.eye.p{padding:0 20px}
+/* doors */
+.doors{display:grid;gap:16px;margin:24px 12px 0}
+.door{display:block;width:100%;text-align:left;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--bg);color:var(--fg);box-shadow:0 24px 34px -22px rgba(20,22,30,.6)}
+.door .im{display:block;height:150px;background-size:cover;background-position:center;position:relative}
+.door .im:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+.door .tx{display:block;padding:6px 20px 22px}
+.door .n{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--ac)}
+.door b{display:block;margin-top:6px;font-size:26px;letter-spacing:-.02em;font-weight:600}
+.door .d{display:block;margin-top:8px;font-size:15px;line-height:1.45;opacity:.88}
+.door .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ac);color:var(--fgb);font-weight:600;font-size:15px}
+/* journey */
+.tl{margin:26px 20px 0;padding-left:26px;border-left:3px solid #C9C2B4;display:grid;gap:26px}
+.tl>div{position:relative}.tl>div:before{content:"";position:absolute;left:-36px;top:3px;width:17px;height:17px;border-radius:50%;background:#EEEAE4;border:4px solid #B8893E}
+.tl .y{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8E452A}
+.tl b{display:block;margin-top:4px;font-size:19px;line-height:1.25}.tl .o{display:block;font-size:14px;color:#6B6558;margin-top:2px}
+.tl p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3C3830}
+/* certs */
+.certs{display:grid;gap:12px;margin:24px 20px 0}
+.cert{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 0 0 1px rgba(27,31,42,.08)}
+.cert i{flex:none;width:44px;height:44px;border-radius:12px;background:#1E2A44;color:#F4F1EC;display:flex;align-items:center;justify-content:center;font:500 13px 'IBM Plex Mono',monospace;font-style:normal}
+.cert b{display:block;font-size:16px;line-height:1.25}.cert span{display:block;margin-top:3px;font-size:13px;color:#6B6558}
+/* contact */
+.contact{margin:56px 12px 0;border-radius:28px;background:#15181F;color:#F4F1EC;padding:36px 22px 30px}
+.contact h2{margin:10px 0 0;font-size:32px;line-height:1.08;letter-spacing:-.03em}
+.contact p{margin:14px 0 0;font-size:16px;line-height:1.5;color:#C9D2E2}
+.contact .eye{color:#D2AB57}
+.rows{margin-top:22px;display:grid;gap:14px}.rows div{font-size:15px}.rows small{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9AA3B8;margin-bottom:3px}
+.rows a{text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.foot{padding:26px 20px 34px;font-size:13px;color:#6B6558;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #B8893E;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="eye" data-i="eyebrow"></div>
+  <h1 data-h="h1"></h1>
+  <p data-i="lead"></p>
+  <div class="chips"><span data-i="c1"></span><span data-i="c2"></span><span data-i="c3"></span></div>
+  <a class="btn b1" href="#doors" data-i="cta"></a>
+</section>
+
+<section class="sec" id="doors">
+  <div class="eye p" data-i="doorsEye"></div>
+  <h2 data-i="doorsH"></h2>
+  <p class="lead" data-i="doorsP"></p>
+  <div class="doors" id="doorList"></div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="eye p" data-i="jEye"></div>
+  <h2 data-i="jH"></h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section class="sec" id="certs">
+  <div class="eye p" data-i="cEye"></div>
+  <h2 data-i="cH"></h2>
+  <div class="certs" id="certList"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eye" data-i="kEye"></div>
+  <h2 data-i="kH"></h2>
+  <p data-i="kP"></p>
+  <div class="rows">
+    <div><small data-i="kMail"></small><a href="mailto:Kishan.vithlani1102@gmail.com">Kishan.vithlani1102@gmail.com</a></div>
+    <div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/kishan-vithlani-1102/" target="_blank" rel="noopener" data-i="open"></a></div>
+    <div><small>XING</small><a href="https://www.xing.com/profile/Kishan_Vithlani" target="_blank" rel="noopener" data-i="open"></a></div>
+    <div><small data-i="kBase"></small><span>Duisburg, Germany</span></div>
+    <div><small data-i="kLang"></small><span data-i="langs"></span></div>
+  </div>
+  <a class="btn b1" href="mailto:Kishan.vithlani1102@gmail.com" data-i="kBtn"></a>
+</section>
+<div class="foot"><span>&copy; 2026 Kishan Vithlani</span><span><a href="#" data-i="imp"></a> · <a href="#" data-i="dat"></a></span></div>
+</main>
+<script>
+(function(){
+  var L='de'; try{ L=(window.parent&&window.parent.KV_LANG)||new URLSearchParams(location.search).get('lang')||'de'; }catch(e){}
+  var T={
+    de:{eyebrow:'Der Designer hinter dem Bildschirm',h1:'Hi, ich bin <em>Kishan</em> Vithlani.',lead:'Product Designer (UX/UI) bei Copart Deutschland. Ich höre nicht beim Launch auf: Ich schaue, was Menschen wirklich tun, und verbessere dann.',c1:'Designer seit 2017',c2:'M.Sc. Web Science',c3:'Figma · GA4 · Clarity',cta:'Ausgewählte Projekte ↓',
+      doorsEye:'Skills & ausgewählte Projekte',doorsH:'Hinter den Türen passiert die Magie',doorsP:'Tippe auf eine Tür und tritt ein.',enter:'Tür öffnen →',
+      jEye:'Werdegang',jH:'Die Geschichte bisher',cEye:'Zertifikate',cH:'Immer am Lernen, nie fertig.',
+      kEye:'Lass uns sprechen',kH:'Eine Rolle im Kopf? Schreib mir.',kP:'Ich bin offen für Senior Product Designer und Senior UX/UI Rollen. Ich lese jede Nachricht.',kMail:'E-MAIL',kBase:'STANDORT',kLang:'SPRACHEN',langs:'Englisch, Deutsch (B1)',open:'Profil öffnen ↗',kBtn:'Kontakt aufnehmen',imp:'Impressum',dat:'Datenschutz'},
+    en:{eyebrow:'The designer behind the screen',h1:'Hi, I\u2019m <em>Kishan</em> Vithlani.',lead:'Product Designer (UX/UI) at Copart Deutschland. I don\u2019t stop at launch: I watch what people actually do, then improve it.',c1:'Designing since 2017',c2:'M.Sc. Web Science',c3:'Figma · GA4 · Clarity',cta:'Selected work ↓',
+      doorsEye:'Skills & selected work',doorsH:'Magic happens behind the doors',doorsP:'Tap a door and step inside.',enter:'Open the door →',
+      jEye:'Journey',jH:'The story so far',cEye:'Certificates',cH:'Always learning, never finished.',
+      kEye:'Let\u2019s talk',kH:'Got a role in mind? Write to me.',kP:'I\u2019m open to Senior Product Designer and Senior UX/UI roles. I read every message.',kMail:'EMAIL',kBase:'BASED IN',kLang:'LANGUAGES',langs:'English, Deutsch (B1)',open:'Open my profile ↗',kBtn:'Contact me',imp:'Legal notice',dat:'Privacy'}
+  };
+  var DOORS={
+    de:[['UX/UI & Produkt','Interfaces, Flows und Design Systems, von der Recherche bis zur Übergabe.'],['Growth & Daten','Tracking, Analytics und Tests, die Verhalten in bessere Seiten verwandeln.'],['Grafik & Druck','Verpackung, Printmedien und Infografiken, gezeigt als Mockups.'],['Forschung','Umfragen, Nutzerstudien und die Thesis-Arbeit hinter den Apps.']],
+    en:[['UX/UI & Product','Interfaces, flows and design systems, from research to handoff.'],['Growth & Data','Tracking, analytics and tests that turn behaviour into better pages.'],['Graphic & Print','Packaging, print media and infographics, shown as mockups.'],['Research','Surveys, user studies and the thesis work behind the apps.']]};
+  var IMG=['../assets/door-ux/website-then-now.jpg','../assets/door-growth/growth-story.jpg','../assets/door-graphic/posters_poster.jpg','../assets/door-research/pushpak.jpg'];
+  var COL=[['#1E2A44','#F4F1EC','#D2AB57','#17191F'],['#1F3A2E','#F4F1EC','#D2AB57','#17191F'],['#2B2A30','#F4F1EC','#D2AB57','#17191F'],['#0E1220','#F4F1EC','#F2B35E','#17191F']];
+  var TL={
+    de:[['02.2023 – heute','Product Designer (UX/UI), Growth & Marketing','Copart Deutschland GmbH, Düsseldorf','Website-Relaunch auf Basis dessen, was Microsoft Clarity zeigte. Cookie-Banner neu gestaltet: Zustimmung fast verdoppelt.'],
+        ['10.2017 – 10.2022','M.Sc. Web Science','Universität Koblenz-Landau','Masterarbeit: Pushpak, ein gamifiziertes Fahrrad-App-Konzept, mit Interviews und zwei Nutzerbefragungen.'],
+        ['01.2017 – 08.2017','Diplom, Grafik & Semantic Web Design','Pune','Erste Projekte in Web und Grafik. Hier beginnt „Designer seit 2017“.'],
+        ['08.2012 – 06.2016','B.E. Information Technology','Bachelor of Engineering','Bachelorarbeit 11.2015 bis 03.2016. Nebenbei Grafik- und Webdesign am Arena Institute, Rajkot.']],
+    en:[['02.2023 – now','Product Designer (UX/UI), Growth & Marketing','Copart Deutschland GmbH, Düsseldorf','Relaunched the website around what Microsoft Clarity showed. Redesigned the cookie banner: acceptance almost doubled.'],
+        ['10.2017 – 10.2022','M.Sc. Web Science','University of Koblenz-Landau','Thesis: Pushpak, a gamified cycling app concept, with interviews and two user surveys.'],
+        ['01.2017 – 08.2017','Diploma, Graphic & Semantic Web Design','Pune','Several small projects: first steps in web and graphic design. Where \u201Cdesigning since 2017\u201D starts.'],
+        ['08.2012 – 06.2016','B.E. in Information Technology','Bachelor of Engineering','Bachelor\u2019s thesis 11.2015 to 03.2016. Side course in graphics and web design at Arena Institute, Rajkot.']]};
+  var CE=[['Web Developer Bootcamp','Udemy · 05/2020'],['Digital Design Masterclass for Graphic Designers','Udemy · 09/2020'],['Qt 5 C++ GUI Development for Beginners','Udemy · 09/2021'],['UI/UX Design with Figma','Udemy · 11/2022']];
+  var t=T[L==='en'?'en':'de'], lg=L==='en'?'en':'de';
+  document.documentElement.lang=lg;
+  [].forEach.call(document.querySelectorAll('[data-i]'),function(e){ e.textContent=t[e.getAttribute('data-i')]; });
+  [].forEach.call(document.querySelectorAll('[data-h]'),function(e){ e.innerHTML=t[e.getAttribute('data-h')]; });
+  var dl=document.getElementById('doorList');
+  DOORS[lg].forEach(function(d,i){
+    var b=document.createElement('button'); b.className='door rv'; b.type='button'; b.setAttribute('aria-label',d[0]);
+    b.style.setProperty('--bg',COL[i][0]);b.style.setProperty('--fg',COL[i][1]);b.style.setProperty('--ac',COL[i][2]);b.style.setProperty('--fgb',COL[i][3]);
+    b.innerHTML='<span class="im" style="background-image:url('+IMG[i]+')"></span><span class="tx"><span class="n">0'+(i+1)+'</span><b>'+d[0].replace('&','&amp;')+'</b><span class="d">'+d[1]+'</span><span class="go">'+t.enter+'</span></span>';
+    b.addEventListener('click',function(){ try{ window.parent.KV_enterDoor(i); }catch(e){} });
+    dl.appendChild(b);
+  });
+  var tl=document.getElementById('tl');
+  TL[lg].forEach(function(x){ var d=document.createElement('div'); d.className='rv'; d.innerHTML='<span class="y">'+x[0]+'</span><b>'+x[1]+'</b><span class="o">'+x[2]+'</span><p>'+x[3]+'</p>'; tl.appendChild(d); });
+  var cl=document.getElementById('certList');
+  CE.forEach(function(c,i){ var d=document.createElement('div'); d.className='cert rv'; d.innerHTML='<i>0'+(i+1)+'</i><div><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'; cl.appendChild(d); });
+  // reveal on scroll (the parent page scrolls, so ask it where we are)
+  function reveal(){ var vh=window.innerHeight; try{ vh=window.parent.innerHeight; }catch(e){}
+    var off=0; try{ off=window.frameElement.getBoundingClientRect().top; }catch(e){}
+    [].forEach.call(document.querySelectorAll('.rv:not(.in)'),function(e){ if(e.getBoundingClientRect().top+off<vh-40) e.classList.add('in'); }); }
+  function size(){ try{ window.frameElement.style.height=document.documentElement.scrollHeight+'px'; }catch(e){} }
+  window.__kvRerender=function(){ location.reload(); };
+  window.addEventListener('load',function(){ size(); reveal(); });
+  setInterval(function(){ size(); reveal(); },300);
+  try{ window.parent.addEventListener('scroll',reveal,{passive:true}); }catch(e){}
+  // anchor links scroll the parent
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href')==='#') { if(a) e.preventDefault(); return; } e.preventDefault(); var el=document.querySelector(a.getAttribute('href')); if(!el) return; try{ var fr=window.frameElement.getBoundingClientRect().top+window.parent.scrollY; window.parent.scrollTo({top:fr+el.getBoundingClientRect().top-70,behavior:'smooth'}); }catch(x){} });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Growth &amp; Data door: the page behind the door</title>
+<link rel="stylesheet" href="./door-mobile.css">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="fonts/local.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce){.proj,.sk,.fl{transition:none !important;animation:none !important}}
+.sk:focus-visible,.cta:focus-visible,.back:focus-visible{outline:3px solid #B8893E;outline-offset:3px}
+</style>
+<style>
+.hv{position:relative;height:460px}
+.hc{position:absolute;display:flex;flex-direction:column;width:404px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 40px -20px rgba(23,25,31,.55),0 3px 6px rgba(23,25,31,.15);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer;outline-offset:4px}
+.hc img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hc .hl{order:-1;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#FBF9F4;font-size:14px;font-weight:600;color:#1F3A2E}
+.hc .hl b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#B8893E}
+.hc .hl i{margin-left:auto;font-style:normal;transition:transform .3s}
+.hc1{left:0;top:0;transform:rotate(-4deg);z-index:1;animation:hf 7s ease-in-out infinite}
+.hc2{left:98px;top:92px;transform:rotate(2.5deg);z-index:2;animation:hf 8s ease-in-out -2s infinite}
+.hc3{left:30px;top:184px;transform:rotate(-1.5deg);z-index:3;animation:hf 9s ease-in-out -4s infinite}
+@keyframes hf{50%{translate:0 -9px}}
+.hc:hover,.hc:focus-visible{transform:rotate(0) scale(1.05);z-index:5;box-shadow:0 40px 50px -22px rgba(23,25,31,.65),0 3px 6px rgba(23,25,31,.2)}
+.hc:hover .hl i,.hc:focus-visible .hl i{transform:translateX(5px)}
+.proj.hit{animation:hit 1.4s ease .5s}
+@keyframes hit{0%,100%{box-shadow:inset 0 0 0 1px rgba(31,58,46,.10),0 26px 40px -24px rgba(23,25,31,.45)}35%{box-shadow:inset 0 0 0 3px #B8893E,0 26px 40px -24px rgba(23,25,31,.45)}}
+@media (prefers-reduced-motion:reduce){.hc{animation:none!important}.proj.hit{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;width:100%;max-width:1440px;margin:0 auto;background:#E4EDDD;font-family:'Space Grotesk',sans-serif;color:#17191F;overflow-x:clip">
+
+  <!-- soft window light -->
+  <div style="position:absolute;left:0;right:0;top:0;height:900px;background:radial-gradient(60% 70% at 78% 0%,rgba(255,248,230,0.85),rgba(255,248,230,0) 70%);pointer-events:none"></div>
+
+  <!-- top bar -->
+  <header style="position:relative;display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 72px">
+    <a class="back" href="#" onClick="{{goBack}}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 14px;border-radius:22px;background:#1F3A2E;color:#F4F1EC;font-size:15px;font-weight:600;box-shadow:0 10px 18px -10px rgba(10,30,20,0.7)">
+      <svg width="18" height="22" viewBox="0 0 22 28" aria-hidden="true"><path d="M2 27V12a9 9 0 0 1 18 0v15z" fill="none" stroke="#D2AB57" stroke-width="2"/><circle cx="15" cy="18" r="1.8" fill="#D2AB57"/></svg>
+      <span>{{t.back}}</span>
+    </a>
+    
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 520px;column-gap:56px;padding:34px 72px 56px;align-items:center">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.18em;color:#5A564E">{{t.eyebrow}}</div>
+      <h1 style="margin:16px 0 0;font-size:66px;line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:#17191F">{{t.h1}}</h1>
+      <p style="margin:22px 0 0;max-width:640px;font-size:20px;line-height:1.5;color:#33342F">{{t.lead}}</p>
+      <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap">
+        <a class="cta" href="#projects" style="display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:#1F3A2E;color:#F4F1EC;font-size:16px;font-weight:600;box-shadow:0 12px 20px -10px rgba(10,30,20,0.7)">{{t.cta1}}</a>
+        <a class="cta" href="mailto:Kishan.vithlani1102@gmail.com" style="display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;border:2px solid #1F3A2E;color:#1F3A2E;font-size:16px;font-weight:600">{{t.cta2}}</a>
+      </div>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+          <span style="padding:7px 13px;border-radius:999px;background:rgba(31,58,46,0.08);font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#1F3A2E">{{f.text}}</span>
+        </sc-for>
+      </div>
+    </div>
+    <!-- three real designs: click one and the page glides to its project frame -->
+    <div class="hv" role="group" aria-label="Three growth stories. Click one to jump to it">
+      <a class="hc hc1" href="#p-0" data-t="0" aria-label="Go to story 01, website relaunch as a growth story"><img src="../assets/door-growth/growth-story.jpg" alt="Clarity and GA4 dashboards on a laptop, company data blurred" width="1440" height="810"><span class="hl"><b>01</b> Relaunch <i>&#8594;</i></span></a>
+      <a class="hc hc2" href="#p-1" data-t="1" aria-label="Go to story 02, cookie banner experiment"><img src="../assets/door-growth/cookie-story.jpg" alt="Cookie banner and OneTrust consent dashboard, website names blurred" width="1440" height="810"><span class="hl"><b>02</b> Cookie banner <i>&#8594;</i></span></a>
+      <a class="hc hc3" href="#p-2" data-t="2" aria-label="Go to story 03, mobile relaunch"><img src="../assets/door-growth/mobile-story.jpg" alt="Old and new mobile page side by side, website names blurred" width="1440" height="810"><span class="hl"><b>03</b> Mobile relaunch <i>&#8594;</i></span></a>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section aria-label="Results at a glance" style="position:relative;padding:0 72px">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px">
+      <sc-for list="{{tiles}}" as="m" hint-placeholder-count="4">
+        <div style="padding:24px 26px 22px;border-radius:12px;background:#FBF9F4;box-shadow:inset 0 0 0 1px rgba(31,58,46,0.10),0 18px 26px -18px rgba(23,25,31,0.4)">
+          <div style="font-size:54px;line-height:1;font-weight:600;letter-spacing:-0.04em;color:#1F3A2E">{{m.big}}</div>
+          <div style="margin-top:10px;font-size:17px;font-weight:600;line-height:1.25">{{m.label}}</div>
+          <div style="margin-top:6px;font-size:14px;line-height:1.4;color:#4A4A46">{{m.ctx}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#5A564E">{{t.foot}}</div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="position:relative;padding:76px 72px 0">
+    <h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hProcess}}</h2>
+    <div style="margin-top:26px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:18px">
+      <div style="position:absolute;left:18px;right:18px;top:17px;height:2px;background:linear-gradient(90deg,#1F3A2E,#B8893E)"></div>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+        <div style="position:relative">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1F3A2E;color:#F4F1EC;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:14px;box-shadow:0 0 0 6px #E4EDDD">{{s.n}}</div>
+          <div style="margin-top:14px;font-size:19px;font-weight:600">{{s.title}}</div>
+          <div style="margin-top:6px;font-size:14.5px;line-height:1.45;color:#3E3E3A">{{s.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SKILL FILTER -->
+  <section style="position:relative;padding:76px 72px 0">
+    <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hSkills}}</h2>
+      <span style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22;transform:rotate(-1deg)">{{t.skillHint}}</span>
+    </div>
+    <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+      <sc-for list="{{skills}}" as="k" hint-placeholder-count="9">
+        <button class="sk" aria-pressed="{{k.pressed}}" onClick="{{k.pick}}" style="min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #1F3A2E;background:{{k.bg}};color:{{k.fg}};font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;transition:background 0.2s,color 0.2s">
+          <span>{{k.label}}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0.75">{{k.count}}</span>
+        </button>
+      </sc-for>
+      <button class="sk" onClick="{{clear}}" style="min-height:44px;padding:0 14px;border:0;background:transparent;color:#5A564E;font-size:14px;text-decoration:underline;opacity:{{clearOp}}">{{t.clear}}</button>
+    </div>
+    <div style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;color:#4A4A46"><span style="color:#17191F;font-weight:500">{{t.tools}}</span> {{t.toolsList}}</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="position:relative;padding:84px 72px 0">
+    <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 30px"><h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{t.hProjects}}</h2><span style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22;transform:rotate(-1deg)">{{t.stackHint}}</span></div>
+    <div style="display:flex;flex-direction:column;gap:200px;padding-bottom:80px">
+      <sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+        <span class="pa" id="p-{{p.idx}}" style="display:block;height:0;margin:0 0 -200px"></span>
+        <article class="proj" style="position:sticky;top:{{p.top}}px;z-index:{{p.z}};transform-origin:50% 0;transform:scale(var(--sc,1));filter:{{p.filt}};transition:filter 0.35s ease;min-height:712px;box-sizing:border-box;display:grid;grid-template-columns:560px minmax(0,1fr);column-gap:44px;padding:30px;border-radius:16px;background:#FBF9F4;box-shadow:inset 0 0 0 1px rgba(31,58,46,0.10),0 26px 40px -24px rgba(23,25,31,0.45)">
+          <div aria-hidden="true" style="position:absolute;inset:0;border-radius:16px;background:#17191F;opacity:var(--dk,0);pointer-events:none;z-index:3"></div>
+          <div>
+            <div style="position:relative;width:560px;height:340px;border-radius:12px;overflow:hidden;background:{{p.vbg}};box-shadow:inset 0 0 0 1px rgba(31,58,46,0.10)">
+              <sc-if value="{{p.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="pv" data-s="{{p.vsrc}}" data-p="{{p.vposter}}" autoplay muted loop playsinline preload="auto" aria-label="{{p.valt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{p.vfit}};background:{{p.vbg}}"></video></sc-if><sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ false }}"><img data-i="{{p.imgsrc}}" alt="{{p.valt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:{{p.vbg}}"></sc-if>
+              <sc-if value="{{p.chip}}" hint-placeholder-val="{{ true }}"><div style="position:absolute;right:14px;top:14px;padding:5px 12px;border-radius:999px;background:#F8F5EE;border:1.5px {{p.chipDash}} #1F3A2E;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;color:#1F3A2E">{{p.chipText}}</div></sc-if>
+            </div>
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{p.skills}}" as="s" hint-placeholder-count="4">
+                <span style="padding:6px 12px;border-radius:999px;background:{{s.bg}};color:{{s.fg}};font-size:13px;font-weight:500;transition:background 0.2s,color 0.2s">{{s.label}}</span>
+              </sc-for>
+            </div>
+            <div style="margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:#4A4A46">{{t.toolsShort}} {{p.tools}}</div>
+          </div>
+          <div style="min-width:0">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.16em;color:#7A5A22">{{p.n}} · {{p.label}}</div>
+            <h3 style="margin:10px 0 0;font-size:38px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">{{p.title}}</h3>
+            <div style="margin-top:10px;font-size:15px;line-height:1.45;color:#4A4A46">{{p.meta}}</div>
+            <div style="margin-top:22px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#8E452A;padding-top:3px">{{t.problem}}</div>
+                <div style="font-size:16px;line-height:1.5;color:{{p.phCol}}">{{p.problem}}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#1F3A2E;padding-top:3px">{{t.solution}}</div>
+                <div style="font-size:16px;line-height:1.5;color:{{p.phCol}}">{{p.solution}}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;color:#4E5C49;padding-top:3px">{{t.result}}</div>
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:12px">
+                    <sc-for list="{{p.results}}" as="r" hint-placeholder-count="3">
+                      <div style="padding:10px 16px 11px;border-radius:10px;background:{{r.bg}};border:1.5px {{r.dash}} {{r.bd}}">
+                        <div style="font-size:{{r.size}}px;line-height:1;font-weight:600;letter-spacing:-0.03em;color:{{r.fg}}">{{r.big}}</div>
+                        <div style="margin-top:6px;font-size:13px;line-height:1.3;color:#3E3E3A;max-width:190px">{{r.small}}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top:10px;font-size:13px;line-height:1.45;color:#5A564E">{{p.note}}</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.06em;color:#5A564E">{{p.link}}</div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="position:relative;margin:84px 72px 0;padding:54px 56px;border-radius:18px;background:#1F3A2E;color:#F4F1EC;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;box-shadow:0 30px 50px -26px rgba(10,30,20,0.8)">
+    <div>
+      <h2 style="margin:0;font-size:42px;line-height:1.08;font-weight:600;letter-spacing:-0.03em">{{t.ctaH}}</h2>
+      <p style="margin:14px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:#D5DBE8">{{t.ctaP}}</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:280px">
+      <a class="cta" href="mailto:Kishan.vithlani1102@gmail.com" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;background:#D2AB57;color:#1B1405;font-size:16px;font-weight:600">{{t.ctaMail}}</a>
+      <a class="cta" href="https://www.linkedin.com/in/kishan-vithlani-1102/" style="display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;border:2px solid #F4F1EC;color:#F4F1EC;font-size:16px;font-weight:600">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 72px 60px;font-size:15px">
+    <a class="back" href="#" onClick="{{goBack}}" style="color:#1F3A2E;font-weight:600;min-height:44px;display:flex;align-items:center">← {{t.back}}</a>
+    <span class="nxw" style="display:flex;align-items:center;gap:12px"><a class="nxt" href="#" data-next="2" style="font-family:Caveat,cursive;font-size:28px;color:#7A5A22">{{t.next}}</a></span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+const COPY = {
+  back: "Back to the doors",
+  eyebrow: "DOOR 02 · GROWTH & DATA",
+  h1: "Growth & Data: I read the numbers, find the friction and design the fix.",
+  lead: "I use Microsoft Clarity, GA4, OneTrust, Optimizely and PageSpeed Insights to see where visitors get stuck, then design, ship and measure the change. Below are five growth stories. The first one is the website relaunch.",
+  cta1: "See the growth stories ↓", cta2: "Email me",
+  foot: "Mobile users, relative and rough figures: mobile relaunch versus before, measured within about a month. Conversion rose after the relaunch and may be partly due to it. Figures marked in red are placeholders to confirm.",
+  hProcess: "How I run a growth loop", hSkills: "Skills, and where I used them", skillHint: "Pick a skill, the stories light up.",
+  clear: "Show all", tools: "Tools:", toolsList: "Microsoft Clarity · Google Analytics 4 · OneTrust · Optimizely · PageSpeed Insights · Lighthouse · Figma · Drupal · Jira",
+  toolsShort: "TOOLS:", hProjects: "Five growth stories", stackHint: "Scroll down: each story slides over the last one. Scroll up to unwrap.",
+  problem: "WHAT THE DATA SHOWED", solution: "WHAT I CHANGED", result: "RESULT",
+  ctaH: "Hiring for a role where design and data meet?",
+  ctaP: "I design for the user and check it against the numbers. Write to me and we can talk about your product.",
+  ctaMail: "Kishan.vithlani1102@gmail.com",
+  next: "Next door: Graphic & Print →"
+};
+const FACTS = ["Clarity · GA4", "OneTrust · Optimizely", "PageSpeed · Lighthouse", "Design + data"];
+const TILES = [
+  { big: "+40%", label: "Scroll depth", ctx: "Website relaunch, mobile users" },
+  { big: "≥10%", label: "Conversion up", ctx: "Returning members buying cars at auction" },
+  { big: "Almost 2×", label: "Cookie banner acceptance", ctx: "New banner versus the old one, OneTrust" },
+  { big: "100%", label: "Lighthouse accessibility", ctx: "Website relaunch, ahead of the EAA" }
+];
+const STEPS = [
+  { title: "Measure", text: "Set up GA4 and Clarity so every question has a number." },
+  { title: "Find friction", text: "Heatmaps, recordings and funnels show where people stop." },
+  { title: "Hypothesis", text: "One clear guess: change this, because users do that." },
+  { title: "Design & test", text: "Build it in Figma, ship it, or A/B test it in Optimizely." },
+  { title: "Learn & repeat", text: "Read the result, keep what works, start the next loop." }
+];
+const SKILLS = [
+  { id: "heat", label: "Heatmaps & session recordings" },
+  { id: "ga4", label: "Web analytics (GA4)" },
+  { id: "cro", label: "Conversion optimisation" },
+  { id: "ab", label: "A/B testing (Optimizely)" },
+  { id: "consent", label: "Consent banner UX (OneTrust)" },
+  { id: "perf", label: "Performance & accessibility checks" },
+  { id: "mobile", label: "Mobile-first design" },
+  { id: "cms", label: "CMS-ready design (Drupal)" }
+];
+const PH = "#8E452A";
+const PROJECTS = [
+  { n: "01", label: "WEBSITE RELAUNCH · GROWTH STORY", title: "Relaunch as a growth story for a car selling platform", video: true, vsrc: '../assets/door-growth/growth-story.mp4', vposter: '../assets/door-growth/growth-story.jpg', vbg: '#E3EFDD', vfit: 'cover', valt: 'Microsoft Clarity scroll, click and attention heatmaps and a Google Analytics 4 overview, shown on a laptop with company data blurred',
+    skills: ["heat", "ga4", "cro", "mobile", "perf", "cms"], tools: "Microsoft Clarity · GA4 · Figma · Drupal",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · analytics data blurred for confidentiality",
+    problem: "After the first relaunch, visitors still spent little time on the site. Clarity showed oversized images, poor mobile optimisation, too much scrolling, unclear flows and hard back navigation.",
+    solution: "I reworked images and content, relaunched the mobile experience, added reading time to blog posts and built reusable Drupal sections. Then I checked the same pages in Clarity and GA4 again.",
+    results: [{ big: "+40%", small: "scroll depth" }, { big: "+1 min", small: "time on site" }, { big: "≥10%", small: "conversion, returning members buying cars" }, { big: "100%", small: "Lighthouse accessibility" }],
+    note: "Mobile users, relative and rough figures, measured within about a month. Conversion means more traffic. The improved user experience resulted in more buying on the auction platform and more selling through the car selling platform. It may be partly due to the relaunch.", link: "" },
+  { n: "02", label: "EXPERIMENT · CONSENT", title: "Cookie banner as an experiment", video: true, vsrc: '../assets/door-growth/cookie-story.mp4', vposter: '../assets/door-growth/cookie-story.jpg', vbg: '#E3EFDD', vfit: 'cover', valt: 'The old and the new cookie banner, then the OneTrust consent dashboard, with website names blurred', chipText: "BEFORE / AFTER", chipDash: "solid",
+    skills: ["consent", "cro", "ga4"], tools: "OneTrust · GA4",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · OneTrust consent banner",
+    problem: "The old banner was plain: no logo, dull text. Many visitors ignored it, which cost us measurement data.",
+    solution: "I added a car-industry headline and the company logo, and kept Accept and Reject equally easy to choose, so the banner stays fair.",
+    results: [{ big: "Almost 2×", small: "banner acceptance rate almost doubled" }],
+    note: "Measured in the OneTrust consent dashboard. Website names are blurred. No exact figures are given.", link: "" },
+  { n: "03", label: "MOBILE · FOLLOW-UP", title: "Mobile relaunch, the follow-up", video: true, vsrc: '../assets/door-growth/mobile-story.mp4', vposter: '../assets/door-growth/mobile-story.jpg', vbg: '#E3EFDD', vfit: 'cover', valt: 'The old mobile page needed a very long scroll. The relaunched mobile page is much shorter. Website names are blurred.', chipText: "MOBILE", chipDash: "solid",
+    skills: ["heat", "mobile", "cro", "cms"], tools: "Microsoft Clarity · Figma · Drupal",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · mobile users",
+    problem: "Earlier, the mobile page needed much longer scrolling, and scroll depth was missing altogether. The Clarity scroll heatmap shows the long page on the left of the video.",
+    solution: "I rebuilt the mobile page so the form and the call to action come first, with shorter sections and less to scroll. The right side of the video is the relaunched page.",
+    results: [{ big: "+40%", small: "scroll depth, mobile users" }, { big: "Shorter", small: "far less scrolling than before" }],
+    note: "Mobile users, rough figure, measured within about a month. Website names are blurred in the video.", link: "" },
+  { n: "04", label: "ACCESSIBILITY", title: "Accessibility with PageSpeed Insights", img: '../assets/door-growth/psi_pair.jpg', vbg: '#D9E7D5', valt: 'Two PageSpeed Insights reports on laptop screens, with the Accessibility score circled and magnified. Website names and images are blurred.', chipText: "EAA", chipDash: "solid",
+    skills: ["perf", "mobile"], tools: "PageSpeed Insights · Lighthouse · Figma",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany · ahead of the European Accessibility Act",
+    problem: "The EAA makes accessible websites a requirement, and I wanted proof, not a feeling.",
+    solution: "I ran PageSpeed Insights and Lighthouse, fixed what they flagged and designed new components with accessibility built in.",
+    results: [{ big: "100", small: "Accessibility score in the latest PageSpeed report" }, { big: "96", small: "Accessibility score in the second report" }],
+    note: "Placeholder: please confirm which report is the earlier one before this goes live. Website names and images are blurred.", link: "" },
+  { n: "05", label: "A/B TESTING", title: "A/B testing with Optimizely", img: '../assets/door-growth/optimizely_test.jpg', vbg: '#D9E7D5', valt: 'The Optimizely experiments list on a laptop screen, showing all five A/B tests. Company and project names and other names are blurred.', chipText: "TEST", chipDash: "solid",
+    skills: ["ab", "cro", "ga4"], tools: "Optimizely · GA4",
+    meta: "Product Designer (UX/UI) · Online vehicle auction platform, Germany",
+    problem: "The goal of the tests: find out whether an updated design, content structure and messaging bring higher user engagement and conversion rates than the current version.",
+    solution: "I set up A/B tests in Optimizely for the Engine Damage pages (new layout, new sections, extended FAQs), the How-it-works page (CTA button and sub heading) and the Total Loss page (sub heading). Three of them are running.",
+    results: [{ big: "5", small: "A/B tests in Optimizely" }, { big: "3", small: "tests running now" }, { big: "[result]", small: "Winner and lift, once a test has ended", ph: true }],
+    note: "Placeholder: no test result is in yet, so I have not written one. Which tests you built yourself I took from the screenshot, please confirm.", link: "" }
+];
+class Component extends DCLogic {
+  componentDidMount() {
+    this._on = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => { this._raf = 0; this.stack(); });
+    };
+    this._hero = (e) => {
+      const a = e.target.closest && e.target.closest('a.hc'); if (!a) return;
+      e.preventDefault();
+      const i = +a.getAttribute('data-t'), an = document.getElementById('p-' + i), card = document.querySelectorAll('.proj')[i];
+      if (!an || !card) return;
+      const stick = parseFloat(getComputedStyle(card).top) || 84;
+      const to = Math.max(0, an.getBoundingClientRect().top + window.scrollY - stick + 2), from = window.scrollY;
+      const done = () => { card.classList.remove('hit'); void card.offsetWidth; card.classList.add('hit'); };
+      if (this._mq && this._mq.matches) { window.scrollTo({ top: to, behavior: 'instant' }); done(); return; }
+      const dur = Math.min(1900, 900 + Math.abs(to - from) * 0.28), t0 = performance.now();
+      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const step = (now) => { const k = Math.min(1, (now - t0) / dur); window.scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' }); if (k < 1) requestAnimationFrame(step); else done(); };
+      requestAnimationFrame(step);
+    };
+    document.addEventListener('click', this._hero);
+    window.addEventListener('scroll', this._on, { passive: true });
+    window.addEventListener('resize', this._on);
+    this._on();
+    try {
+      this._mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this._rm = () => { Array.prototype.slice.call(document.querySelectorAll('video.pv')).forEach((v) => { if (this._mq.matches) v.pause(); else v.play().catch(() => {}); }); };
+      this._rm(); this._mq.addEventListener('change', this._rm);
+    } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { document.removeEventListener('click', this._hero); } catch (e) {}
+    window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on);
+    try { this._mq.removeEventListener('change', this._rm); } catch (e) {}
+  }
+  stack() {
+    const els = Array.prototype.slice.call(document.querySelectorAll('.proj'));
+    const vh = window.innerHeight || 900;
+    els.forEach((el, i) => {
+      const nx = els[i + 1]; let q = 0;
+      if (nx) {
+        const nt = nx.getBoundingClientRect().top;
+        const stuck = parseFloat(getComputedStyle(nx).top) || 84;
+        q = Math.max(0, Math.min(1, (vh - nt) / Math.max(1, vh - stuck)));
+      }
+      el.style.setProperty('--sc', (1 - 0.05 * q).toFixed(4));
+      el.style.setProperty('--dk', (0.2 * q).toFixed(3));
+    });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const f = s.f || '';
+    const sk = SKILLS.map((k) => {
+      const on = f === k.id;
+      return { ...k, count: PROJECTS.filter((p) => p.skills.includes(k.id)).length, pressed: on ? 'true' : 'false',
+        bg: on ? '#1F3A2E' : 'transparent', fg: on ? '#F4F1EC' : '#1F3A2E',
+        pick: () => this.setState({ f: on ? '' : k.id }) };
+    });
+    const projects = PROJECTS.map((p, idx) => {
+      const match = !f || p.skills.includes(f);
+      const ph = !!p.ph;
+      return {
+        ...p, idx: idx, hasVideo: !!p.video, hasImg: !!p.img, imgsrc: p.img || '', vsrc: p.vsrc || '../assets/door-growth/growth-story.mp4', vposter: p.vposter || '../assets/door-growth/growth-story.jpg', vfit: p.vfit || 'cover', vbg: p.vbg || '#EFE9DC', valt: p.valt || 'Vehicle detail page shown on a laptop and a phone, scrolling through the redesigned page with the sticky bidding box', a1: !!p.a1, a2: !!p.a2, a3: !!p.a3, a4: !!p.a4, a5: !!p.a5,
+        chip: !!p.chipText, chipDash: p.chipDash || 'solid',
+        top: 84 + idx * 12, z: idx + 1, filt: match ? 'none' : 'grayscale(1) contrast(0.85)',
+        phCol: ph ? PH : '#23262E',
+        skills: p.skills.map((id) => {
+          const sd = SKILLS.find((x) => x.id === id); const hit = f === id;
+          return { label: sd.label, bg: hit ? '#1F3A2E' : 'rgba(31,58,46,0.08)', fg: hit ? '#F4F1EC' : '#1F3A2E' };
+        }),
+        results: p.results.map((r) => ({ ...r,
+          bg: r.ph ? 'transparent' : 'rgba(31,58,46,0.06)', bd: r.ph ? PH : 'rgba(31,58,46,0.0)', dash: r.ph ? 'dashed' : 'solid',
+          fg: r.ph ? PH : '#1F3A2E', size: String(r.big).length > 6 ? 24 : 38 }))
+      };
+    });
+    return {
+      goBack: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.parent.KV_closeDoor(); } catch (x) {} },
+      goNext: (e) => { if (e && e.preventDefault) e.preventDefault(); try { window.parent.KV_enterDoor(2); } catch (x) {} },
+      t: COPY, facts: FACTS.map((text) => ({ text })),
+      tiles: TILES, steps: STEPS.map((x, i) => ({ ...x, n: String(i + 1) })),
+      skills: sk, projects, clear: () => this.setState({ f: '' }), clearOp: f ? 1 : 0,
+      doorNav: [
+        { label: "UX/UI & Product", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Growth & Data", col: '#F4F1EC', bg: '#1F3A2E', fw: 600 },
+        { label: "Graphic & Print", col: '#4A4A46', bg: 'transparent', fw: 500 },
+        { label: "Research", col: '#4A4A46', bg: 'transparent', fw: 500 }
+      ]
+    };
+  }
+}
+</script>
+
+<script src="./door-extras.js"></script>
+</body>
+</html>
